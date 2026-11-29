@@ -1,0 +1,1758 @@
+{
+ "Premier League": [
+  [
+   "Q9616",
+   "Chelsea Football Club",
+   "Chelsea F.C.",
+   30
+  ],
+  [
+   "Q18741",
+   "Tottenham Hotspur Football Club",
+   "Tottenham Hotspur F.C.",
+   28
+  ],
+  [
+   "Q18716",
+   "Newcastle United Football Club",
+   "Newcastle United F.C.",
+   22
+  ],
+  [
+   "Q50602",
+   "Manchester City Football Club",
+   "Manchester City F.C.",
+   21
+  ],
+  [
+   "Q18711",
+   "Aston Villa Football Club",
+   "Aston Villa F.C.",
+   19
+  ],
+  [
+   "Q9617",
+   "Arsenal Fútbol Club",
+   "Arsenal F.C.",
+   18
+  ],
+  [
+   "Q1130849",
+   "Liverpool Fútbol Club",
+   "Liverpool F.C.",
+   17
+  ],
+  [
+   "Q19467",
+   "Crystal Palace Football Club",
+   "Crystal Palace F.C.",
+   16
+  ],
+  [
+   "Q18656",
+   "Manchester United Football Club",
+   "Manchester United F.C.",
+   15
+  ],
+  [
+   "Q19453",
+   "Brighton & Hove Albion Football Club",
+   "Brighton & Hove Albion F.C.",
+   15
+  ],
+  [
+   "Q19490",
+   "Nottingham Forest Football Club",
+   "Nottingham Forest F.C.",
+   15
+  ],
+  [
+   "Q9653",
+   "Ipswich Town Football Club",
+   "Ipswich Town F.C.",
+   13
+  ],
+  [
+   "Q19477",
+   "Hull City Association Football Club",
+   "Hull City A.F.C.",
+   13
+  ],
+  [
+   "Q1128631",
+   "Leeds United Association Football Club",
+   "Leeds United F.C.",
+   13
+  ],
+  [
+   "Q18739",
+   "Sunderland Association Football Club",
+   "Sunderland A.F.C.",
+   11
+  ],
+  [
+   "Q19568",
+   "AFC Bournemouth",
+   "AFC Bournemouth",
+   9
+  ],
+  [
+   "Q18708",
+   "Fulham Football Club",
+   "Fulham F.C.",
+   7
+  ],
+  [
+   "Q19571",
+   "Brentford Football Club",
+   "Brentford F.C.",
+   6
+  ],
+  [
+   "Q5794",
+   "Everton F.C.",
+   "Everton F.C.",
+   5
+  ],
+  [
+   "Q19580",
+   "Coventry City Football Club",
+   "Coventry City F.C.",
+   5
+  ]
+ ],
+ "LaLiga": [
+  [
+   "Q8760",
+   "Real Club Deportivo de A Coruña",
+   "Deportivo de A Coruña",
+   33
+  ],
+  [
+   "Q8780",
+   "Real Club Deportivo Espanyol de Barcelona",
+   "RCD Espanyol de Barcelona",
+   30
+  ],
+  [
+   "Q8687",
+   "Athletic Club",
+   "Athletic Club",
+   28
+  ],
+  [
+   "Q10315",
+   "Real Sociedad de Fútbol",
+   "Real Sociedad",
+   23
+  ],
+  [
+   "Q7156",
+   "Fútbol Club Barcelona",
+   "FC Barcelona",
+   19
+  ],
+  [
+   "Q8701",
+   "Atlético de Madrid",
+   "Atlético Madrid",
+   18
+  ],
+  [
+   "Q8682",
+   "Real Madrid Club de Fútbol",
+   "Real Madrid Club de Fútbol",
+   17
+  ],
+  [
+   "Q8723",
+   "Real Betis Balompié",
+   "Real Betis Balompié",
+   16
+  ],
+  [
+   "Q12297",
+   "Villarreal Club de Fútbol",
+   "Villarreal CF",
+   14
+  ],
+  [
+   "Q223620",
+   "Deportivo Alavés",
+   "Deportivo Alavés",
+   14
+  ],
+  [
+   "Q8749",
+   "Real Club Celta de Vigo",
+   "RC Celta de Vigo",
+   8
+  ],
+  [
+   "Q8806",
+   "Getafe Club de Fútbol",
+   "Getafe CF",
+   8
+  ],
+  [
+   "Q10286",
+   "Club Atlético Osasuna",
+   "Club Atlético Osasuna",
+   8
+  ],
+  [
+   "Q10329",
+   "Sevilla Fútbol Club",
+   "Sevilla FC",
+   7
+  ],
+  [
+   "Q12236",
+   "Racing de Santander",
+   "Racing de Santander",
+   7
+  ],
+  [
+   "Q10512",
+   "Elche Club de Fútbol",
+   "Elche CF",
+   6
+  ],
+  [
+   "Q8823",
+   "Levante Unión Deportiva",
+   "Levante UD",
+   5
+  ],
+  [
+   "Q8857",
+   "Málaga Club de Fútbol",
+   "Málaga CF",
+   5
+  ],
+  [
+   "Q10333",
+   "Valencia Club de Fútbol",
+   "Valencia CF",
+   5
+  ],
+  [
+   "Q10300",
+   "Rayo Vallecano",
+   "Rayo Vallecano",
+   4
+  ]
+ ],
+ "Serie A": [
+  [
+   "Q2074",
+   "Genoa Cricket & Football Club",
+   "Genoa CFC",
+   30
+  ],
+  [
+   "Q1422",
+   "Juventus",
+   "Juventus FC",
+   25
+  ],
+  [
+   "Q1543",
+   "A.C. Milan",
+   "AC Milan",
+   20
+  ],
+  [
+   "Q2052",
+   "ACF Fiorentina",
+   "ACF Fiorentina",
+   16
+  ],
+  [
+   "Q2739",
+   "A.S. Roma",
+   "AS Roma",
+   14
+  ],
+  [
+   "Q1900",
+   "Cagliari Calcio",
+   "Cagliari Calcio",
+   13
+  ],
+  [
+   "Q2641",
+   "Società Sportiva Calcio Napoli",
+   "SSC Napoli",
+   12
+  ],
+  [
+   "Q631",
+   "Inter de Milán",
+   "Inter Milan",
+   11
+  ],
+  [
+   "Q2768",
+   "Torino Football Club",
+   "Torino FC",
+   11
+  ],
+  [
+   "Q1893",
+   "Bologna Football Club 1909",
+   "Bologna F.C. 1909",
+   10
+  ],
+  [
+   "Q1886",
+   "Atalanta Bergamasca Calcio",
+   "Atalanta BC",
+   10
+  ],
+  [
+   "Q2798",
+   "Udinese Calcio",
+   "Udinese Calcio",
+   10
+  ],
+  [
+   "Q2609",
+   "Società Sportiva Lazio",
+   "SS Lazio",
+   9
+  ],
+  [
+   "Q1120838",
+   "Calcio Como 1907",
+   "Como 1907",
+   8
+  ],
+  [
+   "Q845043",
+   "Frosinone Calcio",
+   "Frosinone Calcio",
+   7
+  ],
+  [
+   "Q501245",
+   "Venezia F.C.",
+   "Venezia F.C.",
+   5
+  ],
+  [
+   "Q8603",
+   "Unione Sportiva Sassuolo Calcio",
+   "US Sassuolo Calcio",
+   4
+  ],
+  [
+   "Q13391",
+   "U.S. Lecce",
+   "US Lecce",
+   4
+  ],
+  [
+   "Q289482",
+   "A.C. Monza",
+   "AC Monza",
+   3
+  ],
+  [
+   "Q2693",
+   "Parma Calcio 1913",
+   "Parma Calcio 1913",
+   2
+  ]
+ ],
+ "Bundesliga": [
+  [
+   "Q15789",
+   "F. C. Bayern Múnich",
+   "FC Bayern Munich",
+   18
+  ],
+  [
+   "Q702455",
+   "RB Leipzig",
+   "RB Leipzig",
+   16
+  ],
+  [
+   "Q41420",
+   "Borussia Dortmund",
+   "Borussia Dortmund",
+   13
+  ],
+  [
+   "Q4512",
+   "VfB Stuttgart",
+   "VfB Stuttgart",
+   12
+  ],
+  [
+   "Q104761",
+   "Bayer 04 Leverkusen",
+   "Bayer 04 Leverkusen",
+   12
+  ],
+  [
+   "Q32494",
+   "FC Schalke 04",
+   "Schalke 04",
+   10
+  ],
+  [
+   "Q38245",
+   "Eintracht Frankfurt",
+   "Eintracht Frankfurt",
+   9
+  ],
+  [
+   "Q51976",
+   "Werder Bremen",
+   "SV Werder Bremen",
+   9
+  ],
+  [
+   "Q15755",
+   "F. C. Augsburgo",
+   "FC Augsburg",
+   8
+  ],
+  [
+   "Q101959",
+   "Borussia Mönchengladbach",
+   "Borussia Mönchengladbach",
+   7
+  ],
+  [
+   "Q104770",
+   "F. C. Colonia",
+   "1. FC Köln",
+   7
+  ],
+  [
+   "Q22707",
+   "TSG 1899 Hoffenheim",
+   "TSG 1899 Hoffenheim",
+   6
+  ],
+  [
+   "Q51974",
+   "Hamburgo S.V.",
+   "Hamburger SV",
+   6
+  ],
+  [
+   "Q106394",
+   "SC Friburgo",
+   "SC Freiburg",
+   3
+  ],
+  [
+   "Q141971",
+   "F. C. Unión Berlín",
+   "1. FC Union Berlin",
+   3
+  ],
+  [
+   "Q97905916",
+   "FC Augsburg",
+   "FC Augsburg",
+   2
+  ],
+  [
+   "Q692691",
+   "SV Elversberg",
+   "SV Elversberg",
+   2
+  ],
+  [
+   "Q105254",
+   "1. FSV Mainz 05",
+   "1. FSV Mainz 05",
+   1
+  ]
+ ],
+ "Ligue 1": [
+  [
+   "Q483020",
+   "Paris Saint-Germain FC",
+   "Paris Saint-Germain FC",
+   24
+  ],
+  [
+   "Q132885",
+   "Olympique de Marsella",
+   "Olympique de Marseille",
+   13
+  ],
+  [
+   "Q191843",
+   "Racing Club de Lens",
+   "R.C. Lens",
+   12
+  ],
+  [
+   "Q704",
+   "Olympique de Lyon",
+   "Olympique Lyonnais",
+   10
+  ],
+  [
+   "Q19509",
+   "Stade Rennais Football Club",
+   "Stade Rennais F.C.",
+   10
+  ],
+  [
+   "Q180305",
+   "A.S. Monaco F.C.",
+   "AS Monaco FC",
+   10
+  ],
+  [
+   "Q126334",
+   "Racing Estrasburgo",
+   "RC Strasbourg Alsace",
+   9
+  ],
+  [
+   "Q185163",
+   "OGC Niza",
+   "OGC Nice",
+   8
+  ],
+  [
+   "Q19518",
+   "Toulouse Football Club",
+   "Toulouse FC",
+   7
+  ],
+  [
+   "Q19516",
+   "Lille Olympique Sporting Club",
+   "Lille OSC",
+   5
+  ],
+  [
+   "Q182876",
+   "Association de la Jeunesse Auxerroise",
+   "AJ Auxerre",
+   4
+  ],
+  [
+   "Q328658",
+   "Le Havre Athletic Club Football Association",
+   "Le Havre AC",
+   4
+  ],
+  [
+   "Q845137",
+   "Angers SCO",
+   "Angers SCO",
+   4
+  ],
+  [
+   "Q1051013",
+   "Paris FC",
+   "Paris FC",
+   4
+  ],
+  [
+   "Q210864",
+   "Le Mans Football Club",
+   "Le Mans F.C.",
+   3
+  ],
+  [
+   "Q48911",
+   "Football Club Lorient-Bretagne Sud",
+   "F.C. Lorient",
+   2
+  ],
+  [
+   "Q218372",
+   "Stade Brestois 29",
+   "Stade Brestois 29",
+   2
+  ]
+ ],
+ "Primeira Liga": [
+  [
+   "Q131499",
+   "Sport Lisboa e Benfica",
+   "S.L. Benfica",
+   12
+  ],
+  [
+   "Q128446",
+   "Fútbol Club Oporto",
+   "FC Porto",
+   11
+  ],
+  [
+   "Q75729",
+   "Sporting Clube de Portugal",
+   "Sporting CP",
+   8
+  ],
+  [
+   "Q75684",
+   "Sporting Clube de Braga",
+   "S.C. Braga",
+   6
+  ],
+  [
+   "Q216459",
+   "Clube Desportivo Nacional",
+   "C.D. Nacional",
+   2
+  ],
+  [
+   "Q223450",
+   "Vitória Sport Clube",
+   "Vitória S.C.",
+   2
+  ],
+  [
+   "Q634829",
+   "Grupo Desportivo Estoril Praia",
+   "G.D. Estoril Praia",
+   2
+  ],
+  [
+   "Q1387105",
+   "F.C. Famalicão",
+   "FC Famalicão",
+   2
+  ],
+  [
+   "Q838134",
+   "Clube de Futebol Estrela da Amadora",
+   "C.F. Estrela da Amadora",
+   2
+  ],
+  [
+   "Q1023227",
+   "Clube Desportivo de Tondela",
+   "CD Tondela",
+   2
+  ],
+  [
+   "Q1046440",
+   "Casa Pia Atlético Clube",
+   "Casa Pia A.C.",
+   2
+  ],
+  [
+   "Q1386869",
+   "F.C. Arouca",
+   "F.C. Arouca",
+   2
+  ],
+  [
+   "Q216503",
+   "Club Sport Marítimo",
+   "C.S. Marítimo",
+   1
+  ],
+  [
+   "Q622432",
+   "Rio Ave Futebol Clube",
+   "Rio Ave F.C.",
+   1
+  ],
+  [
+   "Q740637",
+   "Clube Desportivo Santa Clara",
+   "C.D. Santa Clara",
+   1
+  ],
+  [
+   "Q926438",
+   "Gil Vicente Futebol Clube",
+   "Gil Vicente F.C.",
+   1
+  ],
+  [
+   "Q1386850",
+   "Futebol Clube de Alverca",
+   "F.C. Alverca",
+   1
+  ]
+ ],
+ "Eredivisie": [
+  [
+   "Q81888",
+   "Ajax de Ámsterdam",
+   "AFC Ajax",
+   18
+  ],
+  [
+   "Q11938",
+   "PSV Eindhoven",
+   "PSV Eindhoven",
+   15
+  ],
+  [
+   "Q134241",
+   "Feyenoord Rotterdam",
+   "Feyenoord Rotterdam",
+   13
+  ],
+  [
+   "Q875120",
+   "Cambuur Leeuwarden",
+   "SC Cambuur",
+   11
+  ],
+  [
+   "Q19603",
+   "Football Club Twente",
+   "FC Twente",
+   8
+  ],
+  [
+   "Q191264",
+   "AZ Alkmaar",
+   "AZ Alkmaar",
+   8
+  ],
+  [
+   "Q318348",
+   "NEC Nijmegen",
+   "N.E.C.",
+   7
+  ],
+  [
+   "Q269151",
+   "PEC Zwolle",
+   "PEC Zwolle",
+   6
+  ],
+  [
+   "Q1071713",
+   "Telstar",
+   "SC Telstar",
+   6
+  ],
+  [
+   "Q749589",
+   "Go Ahead Eagles",
+   "Go Ahead Eagles",
+   6
+  ],
+  [
+   "Q24680",
+   "FC Utrecht",
+   "FC Utrecht",
+   5
+  ],
+  [
+   "Q24711",
+   "FC Groningen",
+   "FC Groningen",
+   5
+  ],
+  [
+   "Q370712",
+   "Excelsior Rotterdam",
+   "Excelsior Rotterdam",
+   5
+  ],
+  [
+   "Q24904",
+   "ADO Den Haag",
+   "ADO Den Haag",
+   4
+  ],
+  [
+   "Q200321",
+   "SC Heerenveen",
+   "SC Heerenveen",
+   3
+  ],
+  [
+   "Q209895",
+   "Sparta Rotterdam",
+   "Sparta Rotterdam",
+   3
+  ],
+  [
+   "Q854167",
+   "Fortuna Sittard",
+   "Fortuna Sittard",
+   3
+  ]
+ ],
+ "MLS": [
+  [
+   "Q118945347",
+   "San Diego FC",
+   "San Diego FC",
+   36
+  ],
+  [
+   "Q16836317",
+   "Atlanta United FC",
+   "Atlanta United FC",
+   35
+  ],
+  [
+   "Q66642491",
+   "St. Louis City SC",
+   "St. Louis City SC",
+   35
+  ],
+  [
+   "Q391353",
+   "Real Salt Lake",
+   "Real Salt Lake",
+   33
+  ],
+  [
+   "Q204220",
+   "Red Bull New York",
+   "Red Bull New York",
+   31
+  ],
+  [
+   "Q204357",
+   "Los Angeles Galaxy",
+   "LA Galaxy",
+   31
+  ],
+  [
+   "Q457163",
+   "Columbus Crew",
+   "Columbus Crew",
+   31
+  ],
+  [
+   "Q642408",
+   "Colorado Rapids",
+   "Colorado Rapids",
+   31
+  ],
+  [
+   "Q18380286",
+   "Los Ángeles Football Club",
+   "Los Angeles FC",
+   31
+  ],
+  [
+   "Q309095",
+   "New England Revolution",
+   "New England Revolution",
+   30
+  ],
+  [
+   "Q327238",
+   "Toronto FC",
+   "Toronto FC",
+   30
+  ],
+  [
+   "Q308683",
+   "Chicago Fire",
+   "Chicago Fire FC",
+   29
+  ],
+  [
+   "Q167615",
+   "Club de Foot Montréal",
+   "CF Montréal",
+   29
+  ],
+  [
+   "Q15214308",
+   "Orlando City Soccer Club",
+   "Orlando City SC",
+   29
+  ],
+  [
+   "Q16844931",
+   "Inter de Miami",
+   "Inter Miami CF",
+   29
+  ],
+  [
+   "Q238593",
+   "D.C. United",
+   "D.C. United",
+   27
+  ],
+  [
+   "Q196107",
+   "Vancouver Whitecaps",
+   "Vancouver Whitecaps FC",
+   27
+  ],
+  [
+   "Q329812",
+   "Sporting Kansas City",
+   "Sporting Kansas City",
+   27
+  ],
+  [
+   "Q642291",
+   "FC Dallas",
+   "FC Dallas",
+   27
+  ],
+  [
+   "Q689874",
+   "Philadelphia Union",
+   "Philadelphia Union",
+   26
+  ],
+  [
+   "Q13361030",
+   "New York City FC",
+   "New York City FC",
+   26
+  ],
+  [
+   "Q20855983",
+   "FC Cincinnati",
+   "FC Cincinnati",
+   26
+  ],
+  [
+   "Q632511",
+   "Seattle Sounders FC",
+   "Seattle Sounders FC",
+   25
+  ],
+  [
+   "Q1031200",
+   "Portland Timbers",
+   "Portland Timbers",
+   25
+  ],
+  [
+   "Q19828435",
+   "Minnesota United Football Club",
+   "Minnesota United FC",
+   25
+  ],
+  [
+   "Q328313",
+   "Houston Dynamo",
+   "Houston Dynamo FC",
+   24
+  ],
+  [
+   "Q78944434",
+   "Charlotte FC",
+   "Charlotte FC",
+   24
+  ],
+  [
+   "Q60643348",
+   "Austin FC",
+   "Austin FC",
+   24
+  ],
+  [
+   "Q575370",
+   "San Jose Earthquakes",
+   "San Jose Earthquakes",
+   23
+  ],
+  [
+   "Q47518754",
+   "Nashville Soccer Club",
+   "Nashville SC",
+   21
+  ]
+ ],
+ "Liga MX": [
+  [
+   "Q768253",
+   "Club de Fútbol Monterrey",
+   "Club de Fútbol Monterrey",
+   4
+  ],
+  [
+   "Q459090",
+   "Club de Fútbol América",
+   "Club América",
+   3
+  ],
+  [
+   "Q503321",
+   "Club Deportivo Guadalajara",
+   "C.D. Guadalajara",
+   3
+  ],
+  [
+   "Q606210",
+   "Querétaro Fútbol Club",
+   "Querétaro F.C.",
+   3
+  ],
+  [
+   "Q736937",
+   "Club de Fútbol Pachuca",
+   "CF Pachuca",
+   3
+  ],
+  [
+   "Q745246",
+   "Club Santos Laguna",
+   "Santos Laguna",
+   3
+  ],
+  [
+   "Q1103168",
+   "Club Tijuana",
+   "Club Tijuana",
+   3
+  ],
+  [
+   "Q1023532",
+   "Club Atlas de Guadalajara",
+   "Atlas F.C.",
+   2
+  ],
+  [
+   "Q1143000",
+   "Club Universidad Nacional",
+   "Pumas UNAM",
+   2
+  ],
+  [
+   "Q849823",
+   "Tigres de la UANL",
+   "Tigres UANL",
+   2
+  ],
+  [
+   "Q646596",
+   "Puebla Fútbol Club",
+   "Puebla F.C.",
+   1
+  ],
+  [
+   "Q845859",
+   "Club de Futbol Cruz Azul",
+   "Cruz Azul",
+   1
+  ],
+  [
+   "Q670186",
+   "Deportivo Toluca",
+   "Toluca FC",
+   1
+  ],
+  [
+   "Q13408349",
+   "Atlético de San Luis",
+   "Atletico de San Luis",
+   1
+  ],
+  [
+   "Q20051399",
+   "FC Juárez",
+   "FC Juárez",
+   1
+  ]
+ ],
+ "Saudi Pro League": [
+  [
+   "Q309480",
+   "Al-Ittihad",
+   "Al Ittihad FC",
+   14
+  ],
+  [
+   "Q482764",
+   "Al-Nassr",
+   "Al-Nassr",
+   14
+  ],
+  [
+   "Q73965",
+   "Al-Hilal",
+   "Al Hilal SFC",
+   12
+  ],
+  [
+   "Q286191",
+   "Al-Qadsiah Football Club",
+   "Al Qadsiah FC",
+   9
+  ],
+  [
+   "Q44441",
+   "Al-Ahli",
+   "Al Ahli FC",
+   8
+  ],
+  [
+   "Q2636005",
+   "Al-Shabab",
+   "Al-Shabab Football Club",
+   8
+  ],
+  [
+   "Q12247491",
+   "Neom SC",
+   "Neom SC",
+   7
+  ],
+  [
+   "Q72844",
+   "Al-Ettifaq",
+   "Al-Ettifaq FC",
+   6
+  ],
+  [
+   "Q2701659",
+   "Al-Fateh SC",
+   "Al Fateh SC",
+   6
+  ],
+  [
+   "Q7069287",
+   "Diriyah Club",
+   "Al-Diriyah Club",
+   6
+  ],
+  [
+   "Q2829334",
+   "Al-Faisaly",
+   "Al-Faisaly FC",
+   3
+  ],
+  [
+   "Q2620016",
+   "Abha",
+   "Abha",
+   3
+  ],
+  [
+   "Q2655899",
+   "Al-Riyadh SC",
+   "Al-Riyadh SC",
+   2
+  ],
+  [
+   "Q20081435",
+   "Al-Fayha FC",
+   "Al-Feiha FC",
+   2
+  ],
+  [
+   "Q2027718",
+   "Al-Khaleej Club",
+   "Al-Khaleej FC",
+   1
+  ],
+  [
+   "Q2470164",
+   "Al-Ta'ee",
+   "Al-Tai FC",
+   1
+  ],
+  [
+   "Q2613971",
+   "Al-Taawon FC",
+   "Al-Taawon FC",
+   1
+  ]
+ ],
+ "Brasileirão": [
+  [
+   "Q17479",
+   "Clube de Regatas do Flamengo",
+   "Clube de Regatas do Flamengo",
+   14
+  ],
+  [
+   "Q188277",
+   "Cruzeiro Esporte Clube",
+   "Cruzeiro E.C.",
+   13
+  ],
+  [
+   "Q80964",
+   "Sociedade Esportiva Palmeiras",
+   "Sociedade Esportiva Palmeiras",
+   8
+  ],
+  [
+   "Q270995",
+   "Clube Atlético Mineiro",
+   "Clube Atlético Mineiro",
+   8
+  ],
+  [
+   "Q80955",
+   "Santos Futebol Clube",
+   "Santos F.C.",
+   7
+  ],
+  [
+   "Q35933",
+   "Sport Club Corinthians Paulista",
+   "S.C. Corinthians Paulista",
+   6
+  ],
+  [
+   "Q80958",
+   "Botafogo de Futebol e Regatas",
+   "Botafogo F.R.",
+   6
+  ],
+  [
+   "Q80987",
+   "Fluminense Football Club",
+   "Fluminense F.C.",
+   6
+  ],
+  [
+   "Q80845",
+   "Sport Club Internacional",
+   "S.C. Internacional",
+   5
+  ],
+  [
+   "Q221695",
+   "Grêmio Foot-Ball Porto Alegrense",
+   "Grêmio FBPA",
+   5
+  ],
+  [
+   "Q5014111",
+   "Club de Regatas Vasco da Gama",
+   "CR Vasco da Gama",
+   4
+  ],
+  [
+   "Q38568",
+   "São Paulo Futebol Clube",
+   "São Paulo FC",
+   3
+  ],
+  [
+   "Q198032",
+   "Esporte Clube Bahia",
+   "Esporte Clube Bahia",
+   3
+  ],
+  [
+   "Q506832",
+   "Clube Atlético Paranaense",
+   "Club Athletico Paranaense",
+   3
+  ],
+  [
+   "Q478317",
+   "Coritiba Foot Ball Club",
+   "Coritiba F.C.",
+   2
+  ],
+  [
+   "Q188841",
+   "Fortaleza Esporte Clube",
+   "Fortaleza E.C.",
+   1
+  ],
+  [
+   "Q198034",
+   "Atlético Clube Goianiense",
+   "Atlético Clube Goianiense",
+   1
+  ],
+  [
+   "Q1534448",
+   "Goiânia Esporte Clube",
+   "Goiânia Esporte Clube",
+   1
+  ],
+  [
+   "Q2536715",
+   "Chapecoense",
+   "Associação Chapecoense de Futebol",
+   1
+  ]
+ ],
+ "Liga Profesional": [
+  [
+   "Q214940",
+   "Club Estudiantes de La Plata",
+   "Estudiantes de La Plata",
+   16
+  ],
+  [
+   "Q15799",
+   "Club Atlético River Plate",
+   "Club Atlético River Plate",
+   9
+  ],
+  [
+   "Q170703",
+   "Boca Juniors",
+   "Boca Juniors",
+   8
+  ],
+  [
+   "Q276533",
+   "Racing Club",
+   "Racing Club",
+   7
+  ],
+  [
+   "Q151907",
+   "Club Atlético Platense",
+   "Club Atlético Platense",
+   3
+  ],
+  [
+   "Q214978",
+   "Club Atlético Independiente",
+   "Club Atlético Independiente",
+   3
+  ],
+  [
+   "Q215163",
+   "Club Atlético Vélez Sarsfield",
+   "Club Atlético Vélez Sarsfield",
+   3
+  ],
+  [
+   "Q327172",
+   "Club Atlético Huracán",
+   "Club Atlético Huracán",
+   3
+  ],
+  [
+   "Q757470",
+   "Atlético Tucumán",
+   "Atlético Tucumán",
+   3
+  ],
+  [
+   "Q971490",
+   "Club Atlético Aldosivi",
+   "Club Atlético Aldosivi",
+   3
+  ],
+  [
+   "Q18640",
+   "Club de Gimnasia y Esgrima La Plata",
+   "Club de Gimnasia y Esgrima La Plata",
+   2
+  ],
+  [
+   "Q59962",
+   "Club Atlético Belgrano",
+   "Club Atlético Belgrano",
+   1
+  ],
+  [
+   "Q220621",
+   "Asociación Atlética Argentinos Juniors",
+   "Argentinos Juniors",
+   1
+  ],
+  [
+   "Q692646",
+   "Club Atlético Banfield",
+   "Club Atlético Banfield",
+   1
+  ],
+  [
+   "Q2454482",
+   "Club Sportivo Independiente Rivadavia",
+   "Independiente Rivadavia",
+   1
+  ],
+  [
+   "Q4382304",
+   "Deportivo Riestra",
+   "Deportivo Riestra",
+   1
+  ],
+  [
+   "Q1022939",
+   "Talleres de Córdoba",
+   "Talleres de Córdoba",
+   1
+  ],
+  [
+   "Q318307",
+   "Club Atlético Rosario Central",
+   "Club Atlético Rosario Central",
+   1
+  ],
+  [
+   "Q324589",
+   "Club Atlético Lanús",
+   "Club Atlético Lanús",
+   1
+  ]
+ ],
+ "Liga Uruguaya": [
+  [
+   "Q499616",
+   "Club Nacional de Football",
+   "Club Nacional de Football",
+   7
+  ],
+  [
+   "Q16320",
+   "Club Atlético Peñarol",
+   "Club Atlético Peñarol",
+   5
+  ],
+  [
+   "Q217644",
+   "Club Atlético Juventud de Las Piedras",
+   "Juventud de Las Piedras",
+   2
+  ],
+  [
+   "Q872702",
+   "Montevideo Wanderers Fútbol Club",
+   "Montevideo Wanderers Fútbol Club",
+   2
+  ],
+  [
+   "Q844238",
+   "Defensor Sporting Club",
+   "Defensor Sporting Club",
+   1
+  ],
+  [
+   "Q1022910",
+   "Boston River S.A.D.",
+   "Boston River",
+   1
+  ],
+  [
+   "Q1023199",
+   "Deportivo Maldonado",
+   "Deportivo Maldonado",
+   1
+  ]
+ ],
+ "Süper Lig": [
+  [
+   "Q6601875",
+   "Fenerbahçe Spor Kulübü",
+   "Fenerbahçe Istanbul",
+   46
+  ],
+  [
+   "Q172567",
+   "Beşiktaş Jimnastik Kulübü",
+   "Beşiktaş J.K.",
+   23
+  ],
+  [
+   "Q495299",
+   "Galatasaray Spor Kulübü",
+   "Galatasaray S.K.",
+   20
+  ],
+  [
+   "Q192641",
+   "Trabzonspor",
+   "Trabzonspor",
+   14
+  ],
+  [
+   "Q138230",
+   "Kasımpaşa SK",
+   "Kasımpaşa S.K.",
+   13
+  ],
+  [
+   "Q513840",
+   "Konyaspor",
+   "Konyaspor",
+   13
+  ],
+  [
+   "Q824850",
+   "Gaziantep Büyükşehir Belediyespor",
+   "Gaziantep F.K.",
+   13
+  ],
+  [
+   "Q118919",
+   "Eyüpspor",
+   "Eyüpspor",
+   10
+  ],
+  [
+   "Q1423118",
+   "Göztepe SK",
+   "Göztepe S.K.",
+   10
+  ],
+  [
+   "Q272712",
+   "Çaykur Rizespor Kulübü",
+   "Çaykur Rizespor",
+   9
+  ],
+  [
+   "Q857938",
+   "İstanbul Başakşehir CF",
+   "İstanbul Başakşehir F.K.",
+   9
+  ],
+  [
+   "Q430107",
+   "Samsunspor",
+   "Samsunspor FC",
+   8
+  ],
+  [
+   "Q19613395",
+   "Çorum FK",
+   "Çorum FK",
+   8
+  ],
+  [
+   "Q513237",
+   "Kocaelispor",
+   "Kocaelispor",
+   6
+  ],
+  [
+   "Q1636019",
+   "Alanyaspor",
+   "Alanyaspor",
+   6
+  ],
+  [
+   "Q641373",
+   "Gençlerbirliği Spor Kulübü",
+   "Gençlerbirliği S.K.",
+   1
+  ]
+ ],
+ "Liga Colombiana": [
+  [
+   "Q332605",
+   "Atlético Nacional",
+   "Atlético Nacional",
+   6
+  ],
+  [
+   "Q391984",
+   "Millonarios Fútbol Club",
+   "Millonarios",
+   3
+  ],
+  [
+   "Q332532",
+   "Deportes Tolima",
+   "Deportes Tolima",
+   2
+  ],
+  [
+   "Q332524",
+   "Junior de Barranquilla",
+   "Junior de Barranquilla",
+   2
+  ],
+  [
+   "Q391987",
+   "América de Cali",
+   "América de Cali",
+   2
+  ],
+  [
+   "Q663400",
+   "Deportivo Cali",
+   "Deportivo Cali",
+   2
+  ],
+  [
+   "Q332527",
+   "Deportivo Independiente Medellín",
+   "Deportivo Independiente Medellín",
+   1
+  ],
+  [
+   "Q47533",
+   "Once Caldas",
+   "Once Caldas",
+   1
+  ],
+  [
+   "Q332668",
+   "Club Deportivo La Equidad Seguros",
+   "La Equidad",
+   1
+  ],
+  [
+   "Q332858",
+   "Deportivo Pasto",
+   "Deportivo Pasto",
+   1
+  ],
+  [
+   "Q952393",
+   "Alianza Petrolera",
+   "Alianza Petrolera F.C.",
+   1
+  ],
+  [
+   "Q1424072",
+   "Independiente Santa Fe",
+   "Independiente Santa Fe",
+   1
+  ],
+  [
+   "Q124310966",
+   "Alianza Fútbol Club (Colombia)",
+   "Alianza Fútbol Club",
+   1
+  ]
+ ],
+ "Primera Chile": [
+  [
+   "Q737753",
+   "Club Universidad de Chile",
+   "Club Universidad de Chile",
+   3
+  ],
+  [
+   "Q207373",
+   "Club Social y Deportivo Colo-Colo",
+   "Club Social y Deportivo Colo-Colo",
+   2
+  ],
+  [
+   "Q427446",
+   "Club Deportivo Universidad Católica",
+   "Club Deportivo Universidad Católica",
+   2
+  ],
+  [
+   "Q719722",
+   "Club Deportivo O'Higgins",
+   "O'Higgins F.C.",
+   2
+  ],
+  [
+   "Q758689",
+   "Audax Italiano",
+   "Audax Italiano",
+   1
+  ]
+ ],
+ "Liga Belga": [
+  [
+   "Q190561",
+   "Standard Lieja",
+   "Standard Liège",
+   16
+  ],
+  [
+   "Q190916",
+   "Club Brujas",
+   "Club Brugge K.V.",
+   16
+  ],
+  [
+   "Q196160",
+   "Royale Union Saint-Gilloise",
+   "Royale Union Saint-Gilloise",
+   16
+  ],
+  [
+   "Q113000",
+   "RKV Malinas",
+   "KV Mechelen",
+   15
+  ],
+  [
+   "Q187528",
+   "Royal Sporting Club Anderlecht",
+   "R.S.C. Anderlecht",
+   14
+  ],
+  [
+   "Q916199",
+   "Oud-Heverlee Leuven",
+   "Oud-Heverlee Leuven",
+   14
+  ],
+  [
+   "Q732002",
+   "Royal Antwerp Football Club",
+   "Royal Antwerp F.C.",
+   13
+  ],
+  [
+   "Q849544",
+   "KVC Westerlo",
+   "K.V.C. Westerlo",
+   13
+  ],
+  [
+   "Q216032",
+   "KRC Genk",
+   "K.R.C. Genk",
+   11
+  ],
+  [
+   "Q138248",
+   "Sint-Truidense",
+   "Sint-Truidense V.V.",
+   9
+  ],
+  [
+   "Q364698",
+   "Círculo de Brujas",
+   "Cercle Brugge K.S.V.",
+   9
+  ],
+  [
+   "Q19585",
+   "Royal Charleroi Sporting Club",
+   "Royal Charleroi S.C.",
+   8
+  ],
+  [
+   "Q618620",
+   "KV Courtrai",
+   "K.V. Kortrijk",
+   8
+  ],
+  [
+   "Q18232",
+   "KAA Gent",
+   "KAA Gent",
+   6
+  ],
+  [
+   "Q376635",
+   "SV Zulte Waregem",
+   "S.V. Zulte Waregem",
+   3
+  ],
+  [
+   "Q536651",
+   "RAAL La Louvière",
+   "RAAL La Louvière",
+   2
+  ],
+  [
+   "Q1065328",
+   "FC Verbroedering Dender EH",
+   "F.C. Verbroedering Dender Eendracht Hekelgem",
+   1
+  ]
+ ]
+}

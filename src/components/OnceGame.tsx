@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { playerGame } from "@/lib/game/games";
+import { ALL_PLAYERS, PLAYERS } from "@/lib/game/games";
 import { dayNumber, keyToDate } from "@/lib/game/daily";
 import { dailyMeta } from "@/lib/game/daily-games";
 import { buildOnce, fitsSlot, FORMATION } from "@/lib/game/once";
@@ -18,8 +18,9 @@ import { levelSeed, poolFor } from "@/lib/difficulty";
 import { OnceCard } from "./OnceCard";
 
 interface OState { done: boolean; won: boolean; slots: (string | null)[]; strikes: number; summary?: string }
-const players = playerGame.items as Player[];
-const reliable = players.filter((p) => !p.check);
+// Para validar vale toda la base ampliada; para generar las consignas, solo la base original (no cambian los retos).
+const players = ALL_PLAYERS;
+const reliable = PLAYERS.filter((p) => !p.check);
 const byId = new Map(players.map((p) => [p.id, p]));
 const last = (n: string) => n.split(" ").slice(-1)[0];
 const lastCount = new Map<string, number>();

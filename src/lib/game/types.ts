@@ -37,6 +37,8 @@ export interface Player extends Entity {
   birthDate: string;
   /** Clubes de toda su carrera (de la trayectoria), para consignas tipo "Jugó en…". */
   clubs?: string[];
+  /** Viene de la base ampliada (no se usa para generar retos). */
+  extra?: boolean;
 }
 
 export interface Coach extends Entity {

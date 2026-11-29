@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { playerGame } from "@/lib/game/games";
+import { PLAYERS } from "@/lib/game/games";
 import { dayNumber, keyToDate } from "@/lib/game/daily";
 import { dailyMeta } from "@/lib/game/daily-games";
 import { buildBingo, BINGO_DECK, BINGO_SIZE } from "@/lib/game/bingo";
@@ -14,7 +14,7 @@ import { useLevel } from "./Difficulty";
 import { levelSeed, poolFor } from "@/lib/difficulty";
 
 interface BState { done: boolean; won: boolean; placed: (string | null)[]; idx: number; strikes: number; summary?: string }
-const players = playerGame.items as Player[];
+const players: Player[] = PLAYERS;
 const byId = new Map(players.map((p) => [p.id, p]));
 const LINES = [
   [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],

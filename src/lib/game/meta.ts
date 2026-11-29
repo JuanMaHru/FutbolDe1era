@@ -1,3 +1,4 @@
+import countriesExtra from "../../data/countries-extra.json" with { type: "json" };
 export type Confederation = "CONMEBOL" | "UEFA" | "CONCACAF" | "CAF" | "AFC";
 
 export const COUNTRIES: Record<string, { name: string; flag: string; confed: Confederation }> = {
@@ -54,6 +55,11 @@ export const COUNTRIES: Record<string, { name: string; flag: string; confed: Con
   UKR: { name: "Ucrania", flag: "🇺🇦", confed: "UEFA" },
   USA: { name: "Estados Unidos", flag: "🇺🇸", confed: "CONCACAF" },
 };
+
+// Países de la base ampliada (generados por tools/expand_build.py).
+for (const [code, c] of Object.entries(countriesExtra as Record<string, { name: string; flag: string; confed: Confederation }>)) {
+  if (!COUNTRIES[code]) COUNTRIES[code] = c;
+}
 
 export type Region = "Sudamérica" | "Europa" | "Norteamérica" | "Asia" | "Selecciones";
 
