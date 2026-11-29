@@ -126,9 +126,62 @@ function keeperPlace(side: KeeperSide, high: boolean): KeeperPlace {
   return high ? { x: 100 + s * 16, y: 70, rot: s * 52, pose: "dive" } : { x: 100 + s * 12, y: 83, rot: s * 78, pose: "dive" };
 }
 
+/* ---------- Hinchada ---------- */
+const SKIN = ["#e8b88f", "#c98e62", "#8d5a3b", "#f1cfae", "#6b4228"];
+const rnd = (i: number) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const ROWS = [{ y: 31, s: 1.15, step: 7.4, off: 0 }, { y: 22.5, s: 1, step: 6.6, off: 3.2 }, { y: 14.5, s: 0.86, step: 5.8, off: 1.4 }, { y: 7.5, s: 0.74, step: 5.2, off: 3.6 }];
+/** Tribuna con hinchas que festejan (saltan, brazos arriba, papelitos) o se lamentan (manos a la cabeza). */
+function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
+  const cls = mood === true ? "cheer" : mood === false ? "sad" : "";
+  const fans: React.ReactNode[] = [];
+  let n = 0;
+  // De atrás hacia adelante (las filas de adelante tapan a las de atrás).
+  for (const r of [...ROWS].reverse()) {
+    for (let x = -3 + r.off; x < 204; x += r.step) {
+      const i = n++;
+      const c = rnd(i) < 0.42 ? kit[0] : rnd(i) < 0.75 ? kit[1] : "#2b3346";
+      const jit = (rnd(i + 99) - 0.5) * 1.6;
+      fans.push(
+        <g key={i} transform={`translate(${(x + jit).toFixed(1)} ${r.y}) scale(${r.s})`}>
+          <g className="fan" style={{ animationDelay: `${(rnd(i + 7) * 0.35).toFixed(2)}s` }}>
+            <path className="arms-up" d="M-2.3 1.6 L-4 -3.4 M2.3 1.6 L4 -3.4" stroke={c} strokeWidth="1.3" strokeLinecap="round" />
+            <path className="arms-head" d="M-2.3 1.8 L-2.4 -1.8 M2.3 1.8 L2.4 -1.8" stroke={c} strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M-3.2 6 Q-3.1 1.2 0 1.2 Q3.1 1.2 3.2 6 Z" fill={c} />
+            <circle cy="-0.8" r="1.75" fill={SKIN[Math.floor(rnd(i + 3) * SKIN.length)]} />
+          </g>
+        </g>,
+      );
+    }
+  }
+  return (
+    <g className={`crowd ${cls}`}>
+      <rect width="200" height="37" fill="rgba(0,0,0,0.15)" />
+      {fans}
+      {/* Banderas */}
+      {[8, 180].map((x, k) => (
+        <g key={x} transform={`translate(${x} ${6 + (k % 2) * 4})`}>
+          <line x1="0" y1="0" x2="0" y2="16" stroke="#cfd5df" strokeWidth="0.6" />
+          <g className="flag" style={{ animationDelay: `${k * 0.2}s` }}>
+            <rect x="0" y="0" width="12" height="3.2" fill={kit[0]} /><rect x="0" y="3.2" width="12" height="3.2" fill={kit[1]} /><rect x="0" y="6.4" width="12" height="3.2" fill={kit[0]} />
+          </g>
+        </g>
+      ))}
+      {/* Papelitos */}
+      {mood === true && Array.from({ length: 34 }, (_, k) => (
+        <rect key={`p${k}`} className="papel" x={rnd(k + 300) * 200} y="-4" width="1.4" height="1" fill={k % 3 === 0 ? "#fff" : k % 2 ? kit[0] : kit[1]}
+          style={{ animationDelay: `${(rnd(k + 500) * 1.2).toFixed(2)}s`, animationDuration: `${(1.4 + rnd(k + 700)).toFixed(2)}s` }} />
+      ))}
+    </g>
+  );
+}
+
 export function GoalScene({
-  keeper = "idle", place, ball, ballFrom = [100, 122], result, wall, wallJump, keeperColor = "#c8f03c", wallKit, targets, onTarget, small, aim, run,
+  keeper = "idle", place, ball, ballFrom = [100, 122], result, wall, wallJump, keeperColor = "#c8f03c", wallKit, targets, onTarget, small, aim, run, crowdKit, cheer,
 }: {
+  /** Colores de la hinchada propia. */
+  crowdKit?: [string, string];
+  /** Reacción de la hinchada: true festeja, false se lamenta (por defecto, según el resultado). */
+  cheer?: boolean | null;
   /** Mano a mano: sin punto penal y con líneas de velocidad. */
   run?: boolean;
   /** Mira sobre la zona elegida (antes de patear). */
@@ -156,18 +209,26 @@ export function GoalScene({
   // La pelota sale después de un instante para que se vea el recorrido.
   const [fly, setFly] = useState(false);
   useEffect(() => { if (!to) { setFly(false); return; } const t = setTimeout(() => setFly(true), 30); return () => clearTimeout(t); }, [to?.[0], to?.[1]]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [bx, by] = fly && to ? to : ballFrom;
-  const bscale = fly && to ? 0.5 : 1;
+  // Después del remate: si fue gol, la pelota cae al fondo de la red; si no, rebota hacia afuera.
+  const inGoal = !!to && to[0] > 34 && to[0] < 166 && to[1] < 82;
+  const after: [number, number] | null = !to || result === null || result === undefined ? null
+    : result ? (inGoal ? [to[0], 75] : null)
+    : inGoal ? [to[0] + (to[0] < 100 ? -26 : 26), 104] : null;
+  const [bx, by] = fly && to ? after ?? to : ballFrom;
+  const bscale = fly && to ? (after && !result ? 0.75 : 0.5) : 1;
+  // Pelota en la red: detrás del arquero y la barrera. Atajada o rechazo: adelante.
+  const ballFront = result === false;
+  const mood = cheer === undefined ? (result === undefined ? null : result) : cheer;
+  const ballEl = (
+    <g className="sc-ball" style={{ transform: `translate(${bx}px, ${by}px) scale(${bscale})`, transition: after ? "transform .45s cubic-bezier(.3,.6,.4,1)" : undefined }}>
+      <g className={fly ? "sc-spin" : ""}><BallShape id={id} /></g>
+    </g>
+  );
   const wk = wallKit ?? ["#d23a3a", "#ffffff"];
   return (
     <svg viewBox="0 0 200 140" className={`scene goal-scene ${small ? "small" : ""} ${result === true ? "sc-goal" : result === false ? "sc-miss" : ""}`} aria-hidden={!targets}>
       <defs>
         <linearGradient id={`st${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#070a12" /><stop offset="1" stopColor="#1a2236" /></linearGradient>
-        <pattern id={`cr${id}`} width="7" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="1.6" cy="1.6" r="1.25" fill="#9aa6c2" fillOpacity="0.28" />
-          <circle cx="5.1" cy="3.8" r="1.25" fill="var(--accent)" fillOpacity="0.35" />
-          <circle cx="5.2" cy="1.2" r="0.9" fill="#fff" fillOpacity="0.12" />
-        </pattern>
         <radialGradient id={`fl${id}`} cx="0.5" cy="0" r="0.9"><stop offset="0" stopColor="#fff" stopOpacity="0.32" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
         <linearGradient id={`ad${id}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="var(--accent)" /><stop offset="0.5" stopColor="#ffffff" stopOpacity="0.85" /><stop offset="1" stopColor="var(--accent)" /></linearGradient>
         <pattern id={`net${id}`} width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5 L2.5 0 L5 2.5 L2.5 5 Z" fill="none" stroke="#fff" strokeOpacity="0.4" strokeWidth="0.35" /></pattern>
@@ -176,7 +237,7 @@ export function GoalScene({
       </defs>
       {/* Tribuna */}
       <rect width="200" height="46" fill={`url(#st${id})`} />
-      <rect width="200" height="38" fill={`url(#cr${id})`} />
+      <Crowd kit={crowdKit ?? ["#22a95b", "#ffffff"]} mood={mood ?? null} />
       <ellipse cx="18" cy="0" rx="55" ry="34" fill={`url(#fl${id})`} />
       <ellipse cx="182" cy="0" rx="55" ry="34" fill={`url(#fl${id})`} />
       {/* Cartel LED */}
@@ -210,6 +271,7 @@ export function GoalScene({
       {/* Palos */}
       <path d="M35.2 83 V19.2 H167.2 V83" fill="none" stroke="#8d97a6" strokeWidth="3.2" strokeLinejoin="round" />
       <path d="M34 83 V18 H166 V83" fill="none" stroke="#fdfdfd" strokeWidth="3.2" strokeLinejoin="round" />
+      {!ballFront && ballEl}
       {/* Arquero */}
       <ellipse className="sc-keeper" cx="0" cy="0" rx="12" ry="2.4" fill="#000" opacity="0.3" style={{ transform: `translate(${kp.x}px, ${(kp.y > 80 ? kp.y : 83) + 1}px) scale(${kp.scale ?? 1})` }} />
       <g className="sc-keeper" style={{ transform: `translate(${kp.x}px, ${kp.y}px) rotate(${kp.rot ?? 0}deg) scale(${kp.scale ?? 1})` }}>
@@ -228,9 +290,7 @@ export function GoalScene({
       )}
       {/* Pelota */}
       {!fly && <ellipse cx={ballFrom[0]} cy={ballFrom[1] + 5.5} rx="5.6" ry="1.6" fill="#000" opacity="0.35" />}
-      <g className="sc-ball" style={{ transform: `translate(${bx}px, ${by}px) scale(${bscale})` }}>
-        <g className={fly ? "sc-spin" : ""}><BallShape id={id} /></g>
-      </g>
+      {ballFront && ballEl}
       {aim && (
         <g className="sc-aim" style={{ transform: `translate(${GOAL_XY[aim][0]}px, ${GOAL_XY[aim][1]}px)` }}>
           <circle r="7" fill="none" stroke="#fff" strokeWidth="1.2" />

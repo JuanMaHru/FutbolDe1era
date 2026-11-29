@@ -1083,3 +1083,20 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .trivia-timer span.drain { width: 100%; transition: none; animation: drain linear forwards; }
 @keyframes drain { from { width: 100%; } to { width: 0%; } }
 .moment-wrap .trivia-timer span { background: var(--mk); }
+
+/* ---------- Hinchada ---------- */
+.crowd .fan { transform-box: fill-box; transform-origin: 50% 100%; animation: fan-idle 2.4s ease-in-out infinite; }
+.crowd .arms-up, .crowd .arms-head { opacity: 0; transition: opacity .2s; }
+@keyframes fan-idle { 50% { transform: translateY(-0.4px); } }
+.crowd.cheer .fan { animation: fan-jump .38s ease-in-out infinite alternate; }
+.crowd.cheer .arms-up { opacity: 1; }
+@keyframes fan-jump { from { transform: translateY(0); } to { transform: translateY(-2.4px); } }
+.crowd.sad .fan { animation: fan-sad .6s ease-out forwards; }
+.crowd.sad .arms-head { opacity: 1; }
+@keyframes fan-sad { to { transform: translateY(1px) scaleY(.94); } }
+.crowd .flag { transform-box: fill-box; transform-origin: 0 50%; animation: flag-wave 1.6s ease-in-out infinite; }
+.crowd.cheer .flag { animation-duration: .5s; }
+@keyframes flag-wave { 50% { transform: skewY(8deg) scaleX(.9); } }
+.crowd .papel { animation: papel-fall linear infinite; }
+@keyframes papel-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(52px) rotate(540deg); } }
+.crowd .papel { transform-box: fill-box; transform-origin: center; }

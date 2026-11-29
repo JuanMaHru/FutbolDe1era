@@ -112,7 +112,7 @@ const Quality = ({ q, good = "🎯 Le pegaste justo.", bad = "😬 Le pegaste ma
   q === null ? null : <p className={`aim-note ${q ? "ok" : "bad"}`}>{q ? good : bad}</p>;
 
 /* ---------- Penal: patear ---------- */
-export function PenaltyShoot({ d, bonus, onDone, shots, fame = 50, rival, title = "¡Penal!" }: MomentProps & { title?: string }) {
+export function PenaltyShoot({ d, bonus, onDone, shots, fame = 50, rival, title = "¡Penal!", team }: MomentProps & { title?: string }) {
   const [read, setRead] = useState(false);
   const tendency = useMemo(() => (Math.random() < 0.5 ? "L" : "R") as "L" | "R", []);
   const showHint = useMemo(() => Math.random() < 0.5 + bonus * 2, [bonus]);
@@ -150,7 +150,7 @@ export function PenaltyShoot({ d, bonus, onDone, shots, fame = 50, rival, title 
     <div className="moment">
       <MomentHead kind="penalty" chips={[title !== "¡Penal!" && title.replace(/:.*/, ""), showHint && `👀 Se tira a ${side2(tendency)}`]} />
       <Scouted kind="penalty" shots={shots} />
-      <GoalScene keeper={keeper} ball={shot ?? undefined} result={res} keeperColor={keeperKitOf(rival)} aim={aim && !shot ? aim : undefined}
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} keeper={keeper} ball={shot ?? undefined} result={res} keeperColor={keeperKitOf(rival)} aim={aim && !shot ? aim : undefined}
         targets={aim ? undefined : ["TL", "CH", "TR", "BL", "C", "BR"]} onTarget={choose} />
       <ReadNote on={read} />
       <Quality q={q} />
@@ -196,7 +196,7 @@ export function PenaltySave({ d, bonus, onDone, team, title = "Penal en contra" 
   return (
     <div className="moment">
       <MomentHead kind="penalty-save" chips={[title !== "Penal en contra" && title.replace(/:.*/, ""), `🦶 ${shooter.foot === "zurdo" ? "Zurdo" : "Derecho"}`, bonus > 0 && `👀 Suele ir a tu ${shooter.fav === "L" ? "izquierda" : "derecha"}`]} />
-      <GoalScene keeper={dive ?? "idle"} ball={ball} result={res} keeperColor={keeperKitOf(team)} />
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} cheer={res === null ? null : !res} keeper={dive ?? "idle"} ball={ball} result={res} keeperColor={keeperKitOf(team)} />
       <Quality q={q} good="⚡ Reaccionaste a tiempo." bad="🐢 Saliste tarde." />
       {!side ? (
         <div className="zone-grid three">
@@ -210,7 +210,7 @@ export function PenaltySave({ d, bonus, onDone, team, title = "Penal en contra" 
 }
 
 /* ---------- Tiro libre: patear (elegir + potencia) ---------- */
-export function FreeKick({ d, bonus, foot, onDone, shots, fame = 50, rival }: MomentProps) {
+export function FreeKick({ d, bonus, foot, onDone, shots, fame = 50, rival, team }: MomentProps) {
   const [jumped, setJumped] = useState(false);
   const [read, setRead] = useState(false);
   const [shownKeeper, setShownKeeper] = useState<"L" | "R" | null>(null);
@@ -259,7 +259,7 @@ export function FreeKick({ d, bonus, foot, onDone, shots, fame = 50, rival }: Mo
     <div className="moment">
       <MomentHead kind="freekick" chips={[`🧤 Cargado a ${side2(keeperSide)}`]} />
       <Scouted kind="freekick" shots={shots} />
-      <GoalScene keeper={shownKeeper ?? "idle"} place={shownKeeper ? undefined : { x: keeperSide === "L" ? 88 : 112, y: 82 }} ball={shownKeeper && choice ? choice : undefined}
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} keeper={shownKeeper ?? "idle"} place={shownKeeper ? undefined : { x: keeperSide === "L" ? 88 : 112, y: 82 }} ball={shownKeeper && choice ? choice : undefined}
         wall wallJump={jumped} wallKit={kitOf(rival)} result={res} keeperColor={keeperKitOf(rival)} />
       <ReadNote on={read} />
       {!choice ? (
@@ -303,7 +303,7 @@ export function FreeKickSave({ d, bonus, onDone, team, rival }: MomentProps) {
   return (
     <div className="moment">
       <MomentHead kind="freekick-save" chips={[`🦶 ${shooterFoot === "zurdo" ? "Zurdo" : "Derecho"}`]} />
-      <GoalScene keeper={pick === "far" ? "R" : pick === "wall" || pick === "under" ? "L" : "idle"} ball={pick ? ball : undefined} wall wallKit={kitOf(team)} result={res} keeperColor={keeperKitOf(team)} />
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} cheer={res === null ? null : !res} keeper={pick === "far" ? "R" : pick === "wall" || pick === "under" ? "L" : "idle"} ball={pick ? ball : undefined} wall wallKit={kitOf(team)} result={res} keeperColor={keeperKitOf(team)} />
       <Quality q={q} good="⚡ Reaccionaste a tiempo." bad="🐢 Saliste tarde." />
       {!cover ? (
         <div className="zone-grid three">
@@ -330,7 +330,7 @@ const PLACE_OF: Record<string, KeeperPlace> = {
   tirado: { x: 114, y: 96, rot: 78, scale: 1.15, pose: "dive" },
 };
 const FINISH_TO: Record<string, GoalZone> = { cruzado: "BR", palo: "BL", vaselina: "CH", gambeta: "C" };
-export function Placement({ d, bonus, onDone, shots, fame = 50, rival }: MomentProps) {
+export function Placement({ d, bonus, onDone, shots, fame = 50, rival, team }: MomentProps) {
   const [read, setRead] = useState(false);
   const st = useMemo(() => KEEPER_STATES[Math.floor(Math.random() * KEEPER_STATES.length)], []);
   const [res, setRes] = useState<boolean | null>(null);
@@ -353,7 +353,7 @@ export function Placement({ d, bonus, onDone, shots, fame = 50, rival }: MomentP
   return (
     <div className="moment">
       <MomentHead kind="placement" chips={[`🧤 ${st.chip}`]} />
-      <GoalScene run place={place} ball={target} ballFrom={[100, 128]} result={res} keeperColor={keeperKitOf(rival)} />
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} run place={place} ball={target} ballFrom={[100, 128]} result={res} keeperColor={keeperKitOf(rival)} />
       <Scouted kind="placement" shots={shots} />
       <ReadNote on={read} />
       <Quality q={q} good="🎯 La definiste justo." bad="😬 Le pegaste mal." />
@@ -471,7 +471,7 @@ function TimingScene({ kind, result, team, rival }: { kind: string; result: bool
   const us = kitOf(team, ["#22a95b", "#ffffff"]), them = kitOf(rival);
   if (kind === "save") {
     const z: GoalZone = side === "L" ? "BL" : "BR";
-    return <GoalScene small keeper={result === null ? "idle" : result ? side : side === "L" ? "R" : "L"} ball={result === null ? undefined : z} ballFrom={[110, 112]} result={result === null ? null : !result} keeperColor={keeperKitOf(team)} />;
+    return <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} small keeper={result === null ? "idle" : result ? side : side === "L" ? "R" : "L"} ball={result === null ? undefined : z} ballFrom={[110, 112]} result={result === null ? null : !result} cheer={result} keeperColor={keeperKitOf(team)} />;
   }
   if (kind === "header") {
     return (
@@ -497,7 +497,7 @@ function TimingScene({ kind, result, team, rival }: { kind: string; result: bool
   }
   // Definición
   const z: GoalZone = side === "L" ? "BL" : "TR";
-  return <GoalScene small keeper={result === null ? "idle" : result ? (side === "L" ? "R" : "L") : side} ball={result === null ? undefined : result ? z : [side === "L" ? 22 : 178, 40]} ballFrom={[96, 120]} result={result} keeperColor={keeperKitOf(rival)} />;
+  return <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} small keeper={result === null ? "idle" : result ? (side === "L" ? "R" : "L") : side} ball={result === null ? undefined : result ? z : [side === "L" ? 22 : 178, 40]} ballFrom={[96, 120]} result={result} keeperColor={keeperKitOf(rival)} />;
 }
 
 /* ---------- Cabezazo: te tiran el centro (córner o tiro libre de un compañero) ---------- */
@@ -507,7 +507,7 @@ const HEAD_SETUPS = [
   { text: "El arquero cubre el segundo palo.", chip: "Cubre el segundo palo", place: { x: 130, y: 82, pose: "ready" }, odds: { piso: 0.36, palo: 0.62, cruzado: 0.18 } },
 ] as const;
 const HEAD_TO: Record<string, GoalZone> = { piso: "C", palo: "BL", cruzado: "BR" };
-export function HeaderMoment({ d, bonus, onDone, rival }: MomentProps) {
+export function HeaderMoment({ d, bonus, onDone, rival, team }: MomentProps) {
   const st = useMemo(() => HEAD_SETUPS[Math.floor(Math.random() * HEAD_SETUPS.length)], []);
   const from = useMemo(() => {
     const r = Math.random();
@@ -528,7 +528,7 @@ export function HeaderMoment({ d, bonus, onDone, rival }: MomentProps) {
   return (
     <div className="moment">
       <MomentHead kind="header" chips={[from, `🧤 ${st.chip}`]} />
-      <GoalScene small place={st.place as KeeperPlace} ball={ball} ballFrom={[60, 100]} result={res} keeperColor={keeperKitOf(rival)} />
+      <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} small place={st.place as KeeperPlace} ball={ball} ballFrom={[60, 100]} result={res} keeperColor={keeperKitOf(rival)} />
       <Quality q={q} good="💪 Saltaste justo." bad="😬 La agarraste mal." />
       {!aim ? (
         <div className="zone-grid three">
