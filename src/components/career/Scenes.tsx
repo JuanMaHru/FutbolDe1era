@@ -132,6 +132,8 @@ const rnd = (i: number) => { const x = Math.sin(i * 12.9898) * 43758.5453; retur
 const ROWS = [{ y: 31, s: 1.15, step: 7.4, off: 0 }, { y: 22.5, s: 1, step: 6.6, off: 3.2 }, { y: 14.5, s: 0.86, step: 5.8, off: 1.4 }, { y: 7.5, s: 0.74, step: 5.2, off: 3.6 }];
 /** Tribuna con hinchas que festejan (saltan, brazos arriba, papelitos) o se lamentan (manos a la cabeza). */
 function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
+  // Desenfocada y un poco más oscura, como si la cámara enfocara la jugada: se ve el festejo sin distraer.
+  const fid = useId().replace(/:/g, "");
   const cls = mood === true ? "cheer" : mood === false ? "sad" : "";
   const fans: React.ReactNode[] = [];
   let n = 0;
@@ -155,7 +157,9 @@ function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
   }
   return (
     <g className={`crowd ${cls}`}>
+      <defs><filter id={`blur${fid}`} x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="0.75" /></filter></defs>
       <rect width="200" height="37" fill="rgba(0,0,0,0.15)" />
+      <g filter={`url(#blur${fid})`} opacity="0.85">
       {fans}
       {/* Banderas */}
       {[8, 180].map((x, k) => (
@@ -171,6 +175,8 @@ function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
         <rect key={`p${k}`} className="papel" x={rnd(k + 300) * 200} y="-4" width="1.4" height="1" fill={k % 3 === 0 ? "#fff" : k % 2 ? kit[0] : kit[1]}
           style={{ animationDelay: `${(rnd(k + 500) * 1.2).toFixed(2)}s`, animationDuration: `${(1.4 + rnd(k + 700)).toFixed(2)}s` }} />
       ))}
+      </g>
+      <rect width="200" height="37" fill="#0b1020" opacity="0.28" />
     </g>
   );
 }
