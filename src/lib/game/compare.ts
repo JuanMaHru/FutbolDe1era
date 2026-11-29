@@ -68,7 +68,8 @@ export const playerAttributes: Attribute<Player>[] = [
     key: "number",
     nearHint: "±3 números", nearShort: "±3", numeric: true,
     label: "Dorsal",
-    compare: (g, t) => numeric(g.number, t.number, 3),
+    // Base ampliada: si no sabemos el dorsal, se muestra "?" sin pista.
+    compare: (g, t) => (g.number ? numeric(g.number, t.number, 3) : { status: "miss", display: "?" }),
   },
 ];
 

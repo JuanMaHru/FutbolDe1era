@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BRAND, GAMES, type GuessGameId } from "@/lib/game/games";
+import { useExtraPlayers } from "@/lib/game/extra";
 import { dateKey, dayNumber, dayToKey, keyToDate, pickDaily, randomPick } from "@/lib/game/daily";
 import { EMOJI, points, shareText } from "@/lib/game/scoring";
 import type { Attribute, Cell, Entity } from "@/lib/game/types";
@@ -47,7 +48,10 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
   const [fresh, setFresh] = useState<string | null>(null); // id del último intento (para animarlo)
   const timers = useRef<number[]>([]);
 
-  const byId = useMemo(() => new Map<string, Item>(game.items.map((i: Item) => [i.id, i])), [game]);
+  // En "Jugador" también se puede arriesgar con la base ampliada (el objetivo sigue saliendo de la base original).
+  const extra = useExtraPlayers(gameId === "jugador") as unknown as Item[];
+  const items = useMemo(() => (extra.length ? [...game.items, ...extra.filter((e) => !game.items.some((i: Item) => i.id === e.id))] : game.items), [game, extra]);
+  const byId = useMemo(() => new Map<string, Item>(items.map((i: Item) => [i.id, i])), [items]);
 
   const load = useCallback(() => {
     const today = dateKey();
@@ -280,7 +284,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
         </section>
       )}
 
-      {!done && <GuessInput items={game.items} used={used} placeholder={`${t("game.placeholder")} ${game.noun}…`} onPick={onPick} />}
+      {!done && <GuessInput items={items} used={used} placeholder={`${t("game.placeholder")} ${game.noun}…`} onPick={onPick} />}
 
       <div className={`grid-wrap ${shake ? "shake" : ""}`}>
         {rows.length > 0 && (

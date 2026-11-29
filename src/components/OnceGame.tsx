@@ -1,6 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ALL_PLAYERS, PLAYERS } from "@/lib/game/games";
+import { PLAYERS } from "@/lib/game/games";
+import { useExtraPlayers } from "@/lib/game/extra";
+import { POSITIONS } from "@/lib/game/meta";
 import { dayNumber, keyToDate } from "@/lib/game/daily";
 import { dailyMeta } from "@/lib/game/daily-games";
 import { buildOnce, fitsSlot, FORMATION } from "@/lib/game/once";
@@ -19,7 +21,7 @@ import { OnceCard } from "./OnceCard";
 
 interface OState { done: boolean; won: boolean; slots: (string | null)[]; strikes: number; summary?: string }
 // Para validar vale toda la base ampliada; para generar las consignas, solo la base original (no cambian los retos).
-const players = ALL_PLAYERS;
+const players = PLAYERS;
 const reliable = PLAYERS.filter((p) => !p.check);
 const byId = new Map(players.map((p) => [p.id, p]));
 const last = (n: string) => n.split(" ").slice(-1)[0];
@@ -42,6 +44,12 @@ export function OnceGame({ day }: { day?: number }) {
   const [flash, setFlash] = useState<{ i: number; ok: boolean } | null>(null);
   const [confetti, setConfetti] = useState(0);
   const toast = useToast();
+  // Base ampliada: se suma a la búsqueda y a la validación (no cambia las consignas del día).
+  const extra = useExtraPlayers();
+  const all = useMemo(() => {
+    for (const p of extra) if (!byId.has(p.id)) { byId.set(p.id, p); lastCount.set(last(p.name), (lastCount.get(last(p.name)) ?? 0) + 1); }
+    return extra.length ? [...players, ...extra.filter((p) => !players.some((q) => q.id === p.id))] : players;
+  }, [extra]);
 
   const date = g.key ? keyToDate(g.key) : new Date();
   const conds = useMemo(() => (g.key ? buildOnce(reliable, 31337 + dayNumber(g.key), date) : []), [g.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -56,6 +64,11 @@ export function OnceGame({ day }: { day?: number }) {
   const onPick = (p: Player) => {
     if (s.done || current < 0) return;
     const ok = fitsSlot(p, FORMATION[current].line, conds[current], date);
+    // Si no sabemos su dorsal, no es justo sacarle tarjeta.
+    if (!ok && p.extra && !p.number && conds[current].id.startsWith("num-") && (POSITIONS[p.position]?.line === FORMATION[current].line || p.lines?.includes(FORMATION[current].line as never))) {
+      toast.show(`🤷 No tenemos el dorsal de ${p.name}: probá con otro`);
+      return;
+    }
     const slots = [...s.slots];
     let strikes = s.strikes;
     if (ok) {
@@ -151,7 +164,7 @@ export function OnceGame({ day }: { day?: number }) {
             <span className="tag tag-accent">{LINE_LABEL[FORMATION[current].line]}</span>
             <b>{conds[current].icon} {conds[current].label}</b>
           </div>
-          <GuessInput items={players} used={used} placeholder={`Un ${LINE_LABEL[FORMATION[current].line].toLowerCase()} que cumpla…`} onPick={onPick} />
+          <GuessInput items={all} used={used} placeholder={`Un ${LINE_LABEL[FORMATION[current].line].toLowerCase()} que cumpla…`} onPick={onPick} />
         </div>
       )}
 

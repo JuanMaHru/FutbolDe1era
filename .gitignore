@@ -8,3 +8,5 @@ standalone/dist
 .crests.cjs
 tools/.wdcache/
 __pycache__/
+tools/expand_raw.json
+tools/expand_other.json

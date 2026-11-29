@@ -39,6 +39,9 @@ export interface Player extends Entity {
   clubs?: string[];
   /** Viene de la base ampliada (no se usa para generar retos). */
   extra?: boolean;
+  /** Líneas en las que también juega (base ampliada). */
+  lines?: ("ARQ" | "DEF" | "MED" | "DEL")[];
+  fame?: number;
 }
 
 export interface Coach extends Entity {

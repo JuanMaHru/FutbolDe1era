@@ -1,1 +1,337 @@
-{}
+{
+"SVK": {
+"name": "Eslovaquia",
+"flag": "🇸🇰",
+"confed": "UEFA"
+},
+"ISR": {
+"name": "Israel",
+"flag": "🇮🇱",
+"confed": "AFC"
+},
+"COD": {
+"name": "República Democrática del Congo",
+"flag": "🇨🇩",
+"confed": "CAF"
+},
+"UZB": {
+"name": "Uzbekistán",
+"flag": "🇺🇿",
+"confed": "AFC"
+},
+"WAL": {
+"name": "Gales",
+"flag": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+"confed": "UEFA"
+},
+"BFA": {
+"name": "Burkina Faso",
+"flag": "🇧🇫",
+"confed": "CAF"
+},
+"NIR": {
+"name": "Irlanda del Norte",
+"flag": "🇬🇧",
+"confed": "UEFA"
+},
+"GAM": {
+"name": "Gambia",
+"flag": "🇬🇲",
+"confed": "CAF"
+},
+"MLI": {
+"name": "Mali",
+"flag": "🇲🇱",
+"confed": "CAF"
+},
+"XKS": {
+"name": "Kosovo",
+"flag": "🇽🇰",
+"confed": "UEFA"
+},
+"ALB": {
+"name": "Albania",
+"flag": "🇦🇱",
+"confed": "UEFA"
+},
+"ANG": {
+"name": "Angola",
+"flag": "🇦🇴",
+"confed": "CAF"
+},
+"IRL": {
+"name": "Irlanda",
+"flag": "🇮🇪",
+"confed": "UEFA"
+},
+"ISL": {
+"name": "Islandia",
+"flag": "🇮🇸",
+"confed": "UEFA"
+},
+"CUW": {
+"name": "Curazao",
+"flag": "🇨🇼",
+"confed": "CONCACAF"
+},
+"PAN": {
+"name": "Panamá",
+"flag": "🇵🇦",
+"confed": "CONCACAF"
+},
+"AUS": {
+"name": "Australia",
+"flag": "🇦🇺",
+"confed": "AFC"
+},
+"CHN": {
+"name": "República Popular China",
+"flag": "🇨🇳",
+"confed": "AFC"
+},
+"EQG": {
+"name": "Guinea Ecuatorial",
+"flag": "🇬🇶",
+"confed": "CAF"
+},
+"SUR": {
+"name": "Surinam",
+"flag": "🇸🇷",
+"confed": "CONMEBOL"
+},
+"DOM": {
+"name": "República Dominicana",
+"flag": "🇩🇴",
+"confed": "CONCACAF"
+},
+"MNE": {
+"name": "Montenegro",
+"flag": "🇲🇪",
+"confed": "UEFA"
+},
+"GNB": {
+"name": "Guinea-Bisáu",
+"flag": "🇬🇼",
+"confed": "CAF"
+},
+"GLP": {
+"name": "Guadalupe",
+"flag": "🇬🇵",
+"confed": "CONCACAF"
+},
+"IRN": {
+"name": "Irán",
+"flag": "🇮🇷",
+"confed": "AFC"
+},
+"MKD": {
+"name": "Macedonia del Norte",
+"flag": "🇲🇰",
+"confed": "UEFA"
+},
+"IDN": {
+"name": "Indonesia",
+"flag": "🇮🇩",
+"confed": "AFC"
+},
+"CPV": {
+"name": "Cabo Verde",
+"flag": "🇨🇻",
+"confed": "CAF"
+},
+"RWA": {
+"name": "Ruanda",
+"flag": "🇷🇼",
+"confed": "CAF"
+},
+"ARM": {
+"name": "Armenia",
+"flag": "🇦🇲",
+"confed": "AFC"
+},
+"TUN": {
+"name": "Túnez",
+"flag": "🇹🇳",
+"confed": "CAF"
+},
+"MTN": {
+"name": "Mauritania",
+"flag": "🇲🇷",
+"confed": "CAF"
+},
+"RUS": {
+"name": "Rusia",
+"flag": "🇷🇺",
+"confed": "UEFA"
+},
+"CTA": {
+"name": "República Centroafricana",
+"flag": "🇨🇫",
+"confed": "CAF"
+},
+"HAI": {
+"name": "Haití",
+"flag": "🇭🇹",
+"confed": "CONCACAF"
+},
+"KSA": {
+"name": "Arabia Saudí",
+"flag": "🇸🇦",
+"confed": "AFC"
+},
+"JOR": {
+"name": "Jordania",
+"flag": "🇯🇴",
+"confed": "AFC"
+},
+"FIN": {
+"name": "Finlandia",
+"flag": "🇫🇮",
+"confed": "UEFA"
+},
+"LBY": {
+"name": "Libia",
+"flag": "🇱🇾",
+"confed": "CAF"
+},
+"SDN": {
+"name": "Sudán",
+"flag": "🇸🇩",
+"confed": "CAF"
+},
+"TAN": {
+"name": "Tanzania",
+"flag": "🇹🇿",
+"confed": "CAF"
+},
+"CHA": {
+"name": "Chad",
+"flag": "🇹🇩",
+"confed": "CAF"
+},
+"BLR": {
+"name": "Bielorrusia",
+"flag": "🇧🇾",
+"confed": "UEFA"
+},
+"LUX": {
+"name": "Luxemburgo",
+"flag": "🇱🇺",
+"confed": "UEFA"
+},
+"RSA": {
+"name": "Sudáfrica",
+"flag": "🇿🇦",
+"confed": "CAF"
+},
+"TRI": {
+"name": "Trinidad y Tobago",
+"flag": "🇹🇹",
+"confed": "CONCACAF"
+},
+"JAM": {
+"name": "Jamaica",
+"flag": "🇯🇲",
+"confed": "CONCACAF"
+},
+"HON": {
+"name": "Honduras",
+"flag": "🇭🇳",
+"confed": "CONCACAF"
+},
+"CRC": {
+"name": "Costa Rica",
+"flag": "🇨🇷",
+"confed": "CONCACAF"
+},
+"GUA": {
+"name": "Guatemala",
+"flag": "🇬🇹",
+"confed": "CONCACAF"
+},
+"AZE": {
+"name": "Azerbaiyán",
+"flag": "🇦🇿",
+"confed": "AFC"
+},
+"PSE": {
+"name": "Palestina",
+"flag": "🇵🇸",
+"confed": "AFC"
+},
+"MDA": {
+"name": "Moldavia",
+"flag": "🇲🇩",
+"confed": "UEFA"
+},
+"SLV": {
+"name": "El Salvador",
+"flag": "🇸🇻",
+"confed": "CONCACAF"
+},
+"ZIM": {
+"name": "Zimbabue",
+"flag": "🇿🇼",
+"confed": "CAF"
+},
+"TOG": {
+"name": "Togo",
+"flag": "🇹🇬",
+"confed": "CAF"
+},
+"GUY": {
+"name": "Guyana",
+"flag": "🇬🇾",
+"confed": "CONMEBOL"
+},
+"BEN": {
+"name": "Benín",
+"flag": "🇧🇯",
+"confed": "CAF"
+},
+"GRN": {
+"name": "Granada",
+"flag": "🇬🇩",
+"confed": "CONCACAF"
+},
+"IRQ": {
+"name": "Irak",
+"flag": "🇮🇶",
+"confed": "AFC"
+},
+"MAS": {
+"name": "Malasia",
+"flag": "🇲🇾",
+"confed": "AFC"
+},
+"UGA": {
+"name": "Uganda",
+"flag": "🇺🇬",
+"confed": "CAF"
+},
+"CGO": {
+"name": "Congo",
+"flag": "🇨🇬",
+"confed": "CAF"
+},
+"MLT": {
+"name": "Malta",
+"flag": "🇲🇹",
+"confed": "UEFA"
+},
+"SLE": {
+"name": "Sierra Leona",
+"flag": "🇸🇱",
+"confed": "CAF"
+},
+"QAT": {
+"name": "Catar",
+"flag": "🇶🇦",
+"confed": "AFC"
+},
+"BUL": {
+"name": "Bulgaria",
+"flag": "🇧🇬",
+"confed": "UEFA"
+}
+}

@@ -12,7 +12,8 @@ export const FORMATION: { line: Line; x: number; y: number }[] = [
 ];
 
 const notLine = (c: Condition) => !c.id.startsWith("line-");
-export const fitsSlot = (p: Player, line: Line, c: Condition, today: Date) => POSITIONS[p.position]?.line === line && c.test(p, today);
+export const fitsSlot = (p: Player, line: Line, c: Condition, today: Date) =>
+  (POSITIONS[p.position]?.line === line || !!p.lines?.includes(line as never)) && c.test(p, today);
 
 /** Genera consignas del día que tengan solución completa (11 jugadores distintos). */
 export function buildOnce(players: Player[], seed: number, today: Date): Condition[] {
