@@ -1080,3 +1080,6 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .mhead-verb { max-width: 42%; }
 .sc-speed { animation: sc-speed .5s linear infinite; }
 @keyframes sc-speed { 50% { opacity: .35; } }
+.trivia-timer span.drain { width: 100%; transition: none; animation: drain linear forwards; }
+@keyframes drain { from { width: 100%; } to { width: 0%; } }
+.moment-wrap .trivia-timer span { background: var(--mk); }

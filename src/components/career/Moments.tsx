@@ -397,7 +397,9 @@ export function PassMoment({ d, bonus, onDone, mode, team, rival }: MomentProps 
   };
   return (
     <div className="moment">
-      <MomentHead kind={mode} chips={[`⏱ ${left}s`]} />
+      <MomentHead kind={mode} />
+      {/* Barra que se vacía en el tiempo justo (igual que en las demás jugadas con tiempo). */}
+      <div className="trivia-timer"><span className="drain" style={{ animationDuration: `${T}s`, animationPlayState: pick === null ? "running" : "paused" }} /></div>
       <PitchScene>
         {layout.defs.map(([x, y], i) => <PlayerToken key={`d${i}`} x={x} y={y} color={them[0]} trim={them[1]} />)}
         {layout.spots.map(([x, y], i) => (
