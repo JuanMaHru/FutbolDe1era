@@ -1,0 +1,75 @@
+lun (\d+/\d+)	Mon $1	seg $1
+mar (\d+/\d+)	Tue $1	ter $1
+mié (\d+/\d+)	Wed $1	qua $1
+jue (\d+/\d+)	Thu $1	qui $1
+vie (\d+/\d+)	Fri $1	sex $1
+sáb (\d+/\d+)	Sat $1	sáb $1
+dom (\d+/\d+)	Sun $1	dom $1
+Ya tenés ⭐ (\d+) de reputación	You already have ⭐ $1 reputation	Você já tem ⭐ $1 de reputação
+⭐ (\d+) de reputación	⭐ $1 reputation	⭐ $1 de reputação
+(\d+) de (\d+) intentos	$1 of $2 guesses	$1 de $2 tentativas
+(\d+) intentos	$1 guesses	$1 tentativas
+(\d+) errores	$1 mistakes	$1 erros
+(\d+) vidas	$1 lives	$1 vidas
+(\d+) s por jugada	$1 s per play	$1 s por jogada
+con (\d+) errores	after $1 misses	com $1 erros
+con (\d+) error	after $1 miss	com $1 erro
+(\d+) tarjetas	$1 cards	$1 cartões
+(\d+) tarjeta	$1 card	$1 cartão
+Con (\d+) tarjetas?	With $1 cards	Com $1 cartões
+([^:]{2,30}): (.+), (no coincide|cerca|coincide), el objetivo es (mayor|menor)	$1: $2, $3, the target is $4	$1: $2, $3, o alvo é $4
+([^:]{2,30}): (.+), (no coincide|cerca|coincide)	$1: $2, $3	$1: $2, $3
+mayor	higher	maior
+menor	lower	menor
+(Ataque|Medio|Defensa|Arquero): (.+)	$1: $2	$1: $2
+Un (ataque|medio|defensa|arquero) que cumpla…	A player for $1 who fits…	Um jogador de $1 que cumpra…
+ataque	attack	ataque
+medio	midfield	meio
+defensa	defense	defesa
+arquero	goalkeeper	goleiro
+🟨 (.+) no cumple la consigna	🟨 $1 doesn't meet the clue	🟨 $1 não cumpre a regra
+🤷 No tenemos el dorsal de (.+): probá con otro	🤷 We don't have $1's number: try someone else	🤷 Não temos o número de $1: tente outro
+Llegaste a (\d+)/11\. En las casillas vacías te dejamos un ejemplo\.	You reached $1/11. We left an example in the empty spots.	Você chegou a $1/11. Nas casas vazias deixamos um exemplo.
+¿Más o menos que (.+)\?	More or less than $1?	Mais ou menos que $1?
+¿(.+) vale más o menos que (.+)\?	Is $1 worth more or less than $2?	$1 vale mais ou menos que $2?
+¿(.+) llegó a valer más o menos que (.+)\?	Was $1 ever worth more or less than $2?	$1 chegou a valer mais ou menos que $2?
+¿(.+) es más grande o más joven que (.+)\?	Is $1 older or younger than $2?	$1 é mais velho ou mais novo que $2?
+¿(.+) es más alto o más bajo que (.+)\?	Is $1 taller or shorter than $2?	$1 é mais alto ou mais baixo que $2?
+¿(.+) jugó más o menos partidos con su selección que (.+)\?	Did $1 play more or fewer games for his national team than $2?	$1 jogou mais ou menos partidas pela seleção que $2?
+¿(.+) hizo más o menos goles con su selección que (.+)\?	Did $1 score more or fewer goals for his national team than $2?	$1 fez mais ou menos gols pela seleção que $2?
+¿(.+) pasó por más o menos clubes que (.+)\?	Did $1 play for more or fewer clubs than $2?	$1 passou por mais ou menos clubes que $2?
+¿(.+) se fundó antes o después que (.+)\?	Was $1 founded before or after $2?	$1 foi fundado antes ou depois do $2?
+¿El estadio de (.+) tiene más o menos capacidad que el de (.+)\?	Does $1's stadium hold more or fewer people than $2's?	O estádio do $1 tem mais ou menos capacidade que o do $2?
+(\d+) partidos	$1 caps	$1 jogos
+(\d+) goles	$1 goals	$1 gols
+(\d+) clubes	$1 clubs	$1 clubes
+(\d+) años	$1 years	$1 anos
+(\d+) seguidas	$1 in a row	$1 seguidas
+Un compañero de (.+)…	A teammate of $1…	Um companheiro de $1…
+❌ (.+) no jugó con (.+)	❌ $1 didn't play with $2	❌ $1 não jogou com $2
+(.+) no jugó con (.+)	$1 didn't play with $2	$1 não jogou com $2
+(.+) y (.+) no coincidieron en ningún club	$1 and $2 never played at the same club	$1 e $2 nunca coincidiram em nenhum clube
+(\d+) en el medio	$1 in between	$1 no meio
+(\d+) sobres o figuritas para pegar	$1 packs or stickers to stick	$1 pacotes ou figurinhas para colar
+🎁 Abrir sobre \((\d+) pendientes?\)	🎁 Open pack ($1 left)	🎁 Abrir pacote ($1 pendentes)
+Para pegar \((\d+)\)	To stick ($1)	Para colar ($1)
+(\d+) repetidas?	$1 duplicates	$1 repetidas
+Hoy DT de (.+)	Now coaching $1	Hoje técnico do $1
+Jugaron en (.+)	Played for $1	Jogaram no $1
+Son de (.+)	From $1	São de $1
+Juegan en (.+)	Play in $1	Jogam na $1
+(.+) · Fútbol de Primera	$1 · Fútbol de Primera	$1 · Fútbol de Primera
+(.+) (\d{4}) \((.+)\)	$1 $2 ($3)	$1 $2 ($3)
+(.+) (\d{4})	$1 $2	$1 $2
+(\d+)/(\d+) casillas · (\d+) líneas? · (\d+) errore?s?	$1/$2 squares · $3 lines · $4 mistakes	$1/$2 casas · $3 linhas · $4 erros
+✗ (.+) no es “(.+)”	✗ $1 isn't “$2”	✗ $1 não é “$2”
+Sumate a mi liga "(.+)" en Fútbol de Primera ⚽	Join my league "$1" on Fútbol de Primera ⚽	Entre na minha liga "$1" no Fútbol de Primera ⚽
+Código: (.+)	Code: $1	Código: $1
+Listo: se descargó tu copia \((\d+) datos\)\.	Done: your backup was downloaded ($1 items).	Pronto: sua cópia foi baixada ($1 itens).
+Alias copiado: transferí (.+) desde Mercado Pago 💙	Alias copied: send $1 from Mercado Pago 💙	Alias copiado: transfira $1 pelo Mercado Pago 💙
+· (.+) lugares	· $1 seats	· $1 lugares
+(.+) lugares	$1 seats	$1 lugares
+Juega en (.+)	Plays in $1	Joga na $1
+Jugó en (.+)	Played for $1	Jogou no $1
+Selección de (.+)	$1 (national team)	$1 (seleção)
+Selección (.+)	$1 (national team)	$1 (seleção)

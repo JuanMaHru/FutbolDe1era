@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LANGS, getLang, initLang, setLang, t, type Lang } from "@/lib/i18n";
+import { applyLang } from "@/lib/translate-dom";
 import { SOCIAL } from "@/lib/site";
 import { isMuted, play, setMuted } from "@/lib/sound";
 import { IconInstagram, IconSound, IconTikTok, IconX } from "./Icons";
@@ -28,6 +29,7 @@ export function Header() {
   useEffect(() => {
     initLang();
     setL(getLang());
+    if (getLang() !== "es") applyLang(getLang());
     setM(isMuted());
     const th = currentTheme();
     setThemeName(th);
@@ -60,7 +62,7 @@ export function Header() {
           </div>
           <div className="topbar-right">
             <DonateButton />
-            <div className="langs" role="group" aria-label="Idioma">
+            <div className="langs" role="group" aria-label="Idioma" data-notranslate>
               {LANGS.map((l) => (
                 <button
                   key={l.code}
@@ -75,6 +77,7 @@ export function Header() {
                     }
                     setLang(l.code);
                     setL(l.code);
+                    applyLang(l.code);
                   }}
                 >
                   <span aria-hidden>{l.flag}</span> {l.label}

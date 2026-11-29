@@ -6,8 +6,8 @@ import { read, write } from "./storage";
 
 export const LANGS = [
   { code: "es", label: "ES", name: "Español", flag: "🇦🇷", ready: true },
-  { code: "pt", label: "PT", name: "Português", flag: "🇧🇷", ready: false },
-  { code: "en", label: "EN", name: "English", flag: "🇬🇧", ready: false },
+  { code: "pt", label: "PT", name: "Português", flag: "🇧🇷", ready: true },
+  { code: "en", label: "EN", name: "English", flag: "🇬🇧", ready: true },
 ] as const;
 export type Lang = (typeof LANGS)[number]["code"];
 

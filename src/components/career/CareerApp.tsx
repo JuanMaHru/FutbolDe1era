@@ -33,6 +33,13 @@ export const clubColors = (club: string): [string, string] => {
   return [a, b];
 };
 
+/** Aviso mientras el Modo Carrera se traduce (el resto del sitio ya está en inglés y portugués). */
+function LangNote() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { setShow(read<string>("lang", "es") !== "es"); }, []);
+  return show ? <p className="card small lang-note">🌐 El Modo Carrera todavía está en español: lo estamos traduciendo.</p> : null;
+}
+
 export function CareerApp() {
   const [s, setS] = useState<CareerState | null | undefined>(undefined);
   const [migrated, setMigrated] = useState(false);
@@ -42,8 +49,12 @@ export function CareerApp() {
   }, []);
   const save = (n: CareerState | null) => { setS(n); write(KEY, n); };
   if (s === undefined) return <div className="card muted" style={{ marginTop: 24 }}>Cargando tu carrera…</div>;
-  if (!s) return <Create onCreate={save} migrated={migrated} />;
-  return <Hub s={s} save={save} />;
+  return (
+    <>
+      <LangNote />
+      {!s ? <Create onCreate={save} migrated={migrated} /> : <Hub s={s} save={save} />}
+    </>
+  );
 }
 
 /* ================= Creación ================= */
