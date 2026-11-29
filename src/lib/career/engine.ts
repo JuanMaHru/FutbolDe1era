@@ -46,10 +46,10 @@ export const ARCHETYPES: Record<Role, { id: string; name: string; desc: string; 
 
 /** Potencial: se sortea al crear el jugador. */
 export const TALENTS = [
-  { id: "oficio", name: "Jugador de oficio", stars: 2, base: 0, growth: 0.85, cap: 79, p: 0.5, desc: "Laburante, de equipo. Va a tener que pelearla." },
-  { id: "talento", name: "Talentoso", stars: 3, base: 2, growth: 1.05, cap: 85, p: 0.32, desc: "Tiene condiciones. Con trabajo puede llegar lejos." },
-  { id: "crack", name: "Crack", stars: 4, base: 4, growth: 1.25, cap: 91, p: 0.14, desc: "Diferente. Los ojeadores de Europa ya lo siguen." },
-  { id: "fenomeno", name: "Fenómeno generacional", stars: 5, base: 6, growth: 1.45, cap: 96, p: 0.04, desc: "Uno cada diez años. Puede marcar una época." },
+  { id: "oficio", name: "Jugador de oficio", stars: 2, base: 0, growth: 0.85, cap: 79, p: 0.3, desc: "Laburante, de equipo. Va a tener que pelearla." },
+  { id: "talento", name: "Talentoso", stars: 3, base: 2, growth: 1.05, cap: 85, p: 0.38, desc: "Tiene condiciones. Con trabajo puede llegar lejos." },
+  { id: "crack", name: "Crack", stars: 4, base: 4, growth: 1.25, cap: 91, p: 0.24, desc: "Diferente. Los ojeadores de Europa ya lo siguen." },
+  { id: "fenomeno", name: "Fenómeno generacional", stars: 5, base: 6, growth: 1.45, cap: 96, p: 0.08, desc: "Uno cada diez años. Puede marcar una época." },
 ] as const;
 export type TalentId = (typeof TALENTS)[number]["id"];
 export function rollTalent(rand: () => number): TalentId {
@@ -1089,6 +1089,19 @@ function endSeason(s0: CareerState, rand: () => number, auto: string[] = []): Ca
   const avg = s.stats.pj ? Math.round((s.stats.ratingSum / s.stats.pj) * 10) / 10 : 0;
   const seasonTitles = [...new Set([...s0.trophies.filter((t) => t.includes(` ${year} (${s.club})`)), ...titles])];
   s.history = [...s.history, { season: s.season, year, club: s.club, league: lg.name, pj: s.stats.pj, goals: s.stats.goals, assists: s.stats.assists, cleanSheets: s.stats.cleanSheets, avg, place, cup: cupResult(s), intl: intlResult(s), titles: seasonTitles, awards: aw, age: s.age, ovr: s.ovr, highlights: s.seasonHighlights ?? [] }];
+
+  // El potencial puede explotar: un pibe (≤ 23) que rinde muy por encima de lo esperado sube de categoría.
+  const t0 = talentOf(s);
+  const ti = TALENTS.findIndex((x) => x.id === t0.id);
+  const standout = avg >= 7.1 || (s.stats.pj >= 6 && (s.stats.goals + s.stats.assists) / s.stats.pj >= 0.5) || aw.length > 0 || s.ovr >= t0.cap - 2;
+  // Cuanto más abajo arrancaste, más fácil es dar el salto (al de oficio le cuesta menos sorprender).
+  const jump = [0.55, 0.42, 0.18][ti] ?? 0;
+  if (s.age <= 23 && ti < TALENTS.length - 1 && s.stats.pj >= 6 && standout && rand() < jump * (s.age <= 20 ? 1 : 0.7)) {
+    const up = TALENTS[ti + 1];
+    s.talent = up.id;
+    s.log.unshift(`🚀 ¡Te explotó el potencial! Los ojeadores ahora te ven como ${up.name}.`);
+    hlLast(s, `🚀 Explotó el potencial: ${up.name}`);
+  }
 
   // Evolución: potencial, edad y rendimiento.
   const t = talentOf(s);

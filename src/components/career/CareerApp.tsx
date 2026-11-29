@@ -76,8 +76,11 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
   const t = talent ? E.TALENTS.find((x) => x.id === talent)! : null;
   const [demo, setDemo] = useState<CareerState | null>(null);
 
-  const roll = () => {
-    if (talent || rolling) return;
+  // Dos tiradas extra: si no te gusta el informe, pedís otra opinión.
+  const [rerolls, setRerolls] = useState(2);
+  const roll = (again = false) => {
+    if (rolling || (talent && !again)) return;
+    if (again) { if (rerolls <= 0) return; setRerolls((n) => n - 1); setTalent(null); }
     setRolling(true);
     play("click");
     let i = 0;
@@ -153,13 +156,17 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
             <>
               <div className={`dice ${rolling ? "rolling" : ""}`} aria-hidden>{["⚽", "🎲", "⭐", "👟"][face]}</div>
               <p className="muted small" style={{ margin: 0 }}>El talento no se elige: lo decide la suerte. Puede salir un jugador de oficio… o un fenómeno.</p>
-              <button className="btn btn-primary" onClick={roll} disabled={rolling}>{rolling ? "Mirando videos…" : "🎲 Ver mi potencial"}</button>
+              <button className="btn btn-primary" onClick={() => roll()} disabled={rolling}>{rolling ? "Mirando videos…" : "🎲 Ver mi potencial"}</button>
             </>
           ) : (
             <>
               <Stars n={t.stars} />
               <b className="talent-name">{t.name}</b>
               <span className="muted small">{t.desc}</span>
+              {t.id !== "fenomeno" && rerolls > 0 && (
+                <button className="btn btn-ghost" onClick={() => roll(true)}>🎲 Pedir otro informe ({rerolls})</button>
+              )}
+              <span className="muted small">Si rendís muy bien de joven, el potencial puede explotar y subir de categoría.</span>
             </>
           )}
         </div>
