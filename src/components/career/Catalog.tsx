@@ -4,7 +4,7 @@ import type { CareerState } from "@/lib/career/engine";
 import { ACHIEVEMENTS, PERSONAL_IDS, TIER_LABEL, achievements } from "@/lib/career/awards";
 import { read } from "@/lib/storage";
 import { Badge } from "./Badge";
-import { TrophyIcon } from "./Trophy";
+import { TrophyIcon, trophyCredits } from "./Trophy";
 
 const TITLES: [string, string, string][] = [
   ["Liga Profesional 2027", "Ligas", "Liga Profesional, Apertura, Clausura, LaLiga, Serie A, Brasileirão…"],
@@ -85,6 +85,13 @@ export function Catalog() {
           ))}
         </div>
       </section>
+      {trophyCredits().length > 0 && (
+        <details className="photo-credits">
+          <summary>Créditos de las fotos de trofeos</summary>
+          <p className="muted small">Fotos de Wikimedia Commons, usadas según su licencia (recortadas y sin fondo).</p>
+          <ul>{trophyCredits().map(([k, c]) => <li key={k}><b>{k}</b>: <a href={c.source} target="_blank" rel="noopener noreferrer">{c.title}</a> · {c.artist} · {c.license}</li>)}</ul>
+        </details>
+      )}
     </div>
   );
 }

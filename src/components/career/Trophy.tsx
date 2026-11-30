@@ -1,5 +1,6 @@
 "use client";
-import { useId } from "react";
+import { useId, useState } from "react";
+import { SITE_URL } from "@/lib/site";
 import TROPHY_PHOTOS from "@/data/trophy-photos.json";
 
 /** Íconos propios (SVG) para cada tipo de título o premio. Inspirados en los reales, sin copiar diseños oficiales. */
@@ -66,7 +67,8 @@ export const trophyCredits = () => Object.entries(TROPHY_PHOTOS as Record<string
 
 export function TrophyIcon({ name, size = 28 }: { name: string; size?: number }) {
   const photo = trophyPhoto(name);
-  if (photo) return <img src={`/img/trofeos/${photo.file}`} alt={name} title={name} width={size} height={Math.round(size * 1.1)} className="trophy trophy-photo" loading="lazy" draggable={false} />;
+  const [broken, setBroken] = useState(false);
+  if (photo && !broken) return <img onError={() => setBroken(true)} src={`${process.env.NEXT_PUBLIC_STANDALONE === "1" ? SITE_URL : ""}/img/trofeos/${photo.file}`} alt={name} title={name} width={size} height={Math.round(size * 1.1)} className="trophy trophy-photo" loading="lazy" draggable={false} />;
   return <TrophySvg name={name} size={size} />;
 }
 
