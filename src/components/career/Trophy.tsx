@@ -1,7 +1,6 @@
 "use client";
-import { useId, useState } from "react";
-import { SITE_URL } from "@/lib/site";
-import TROPHY_PHOTOS from "@/data/trophy-photos.json";
+import { useId } from "react";
+import { artFor, TrophyArt } from "./TrophyArt";
 
 /** Íconos propios (SVG) para cada tipo de título o premio. Inspirados en los reales, sin copiar diseños oficiales. */
 export type TrophyKind =
@@ -55,20 +54,9 @@ function ribbon(name: string): [string, string] {
 const GOLD = ["#5c3d02", "#a87708", "#f2c84b", "#fff3b0", "#d9a520", "#7a5404"];
 const SILVER = ["#4b545d", "#8a96a3", "#d7dee5", "#ffffff", "#b9c3cc", "#5c6670"];
 
-/** Fotos reales de los trofeos (Wikimedia Commons, con licencia libre y su crédito en el catálogo). */
-type TrophyPhoto = { file: string; title: string; artist: string; license: string; source: string };
-const PHOTO_KEYS = Object.keys(TROPHY_PHOTOS as Record<string, TrophyPhoto>).sort((a, b) => b.length - a.length);
-export function trophyPhoto(name: string): TrophyPhoto | null {
-  const n = name.replace(/ \d{4}.*$/, "");
-  const k = PHOTO_KEYS.find((key) => n === key || n.startsWith(key + " ") || n.startsWith(key));
-  return k ? (TROPHY_PHOTOS as Record<string, TrophyPhoto>)[k] : null;
-}
-export const trophyCredits = () => Object.entries(TROPHY_PHOTOS as Record<string, TrophyPhoto>);
-
 export function TrophyIcon({ name, size = 28 }: { name: string; size?: number }) {
-  const photo = trophyPhoto(name);
-  const [broken, setBroken] = useState(false);
-  if (photo && !broken) return <img onError={() => setBroken(true)} src={`${process.env.NEXT_PUBLIC_STANDALONE === "1" ? SITE_URL : ""}/img/trofeos/${photo.file}`} alt={name} title={name} width={size} height={Math.round(size * 1.1)} className="trophy trophy-photo" loading="lazy" draggable={false} />;
+  const art = artFor(name);
+  if (art) return <TrophyArt id={art} name={name} size={size} />;
   return <TrophySvg name={name} size={size} />;
 }
 
@@ -390,5 +378,22 @@ function TrophySvg({ name, size = 28 }: { name: string; size?: number }) {
       </defs>
       {body}
     </svg>
+  );
+}
+
+/** Vitrina compacta: un ícono por título con la cantidad de veces que lo ganaste (×2, ×3…). */
+export function TrophyShelf({ list, size = 38 }: { list: string[]; size?: number }) {
+  const counts = new Map<string, number>();
+  for (const x of list) { const k = x.replace(/ \d{4}.*$/, ""); counts.set(k, (counts.get(k) ?? 0) + 1); }
+  if (!counts.size) return null;
+  return (
+    <div className="pcard-trophies">
+      {[...counts].map(([k, n]) => (
+        <span key={k} className="shelf-item" title={n > 1 ? `${k} ×${n}` : k}>
+          <TrophyIcon name={k} size={size} />
+          {n > 1 && <b className="shelf-count">×{n}</b>}
+        </span>
+      ))}
+    </div>
   );
 }

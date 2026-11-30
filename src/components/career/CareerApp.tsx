@@ -19,7 +19,7 @@ import { CareerJourney } from "./CareerJourney";
 import { MOMENT_LOOK, MomentRunner, PenaltySave, PenaltyShoot } from "./Moments";
 import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
-import { TrophyIcon } from "./Trophy";
+import { TrophyIcon, TrophyShelf } from "./Trophy";
 import { Gala, TrophyLift } from "./Celebrate";
 import { GameIcon, Ico } from "../GameIcon";
 
@@ -255,7 +255,6 @@ function PlayerCard({ s }: { s: CareerState }) {
   const r = E.role(s);
   const t = E.talentOf(s);
   const nat = NATIONS[s.nationality];
-  const trophies = [...new Set([...s.trophies, ...s.awards].map((x) => x.replace(/ \d{4}.*$/, "")))].slice(-10);
   const stats: [string, number, string][] = r === "ARQ" ? [["PJ", s.totals.pj, "pj"], ["VALLAS", s.totals.cleanSheets, "valla"], ["PEN. ATAJ.", s.totals.penSaves, "atajada"]]
     : r === "DEF" ? [["PJ", s.totals.pj, "pj"], ["VALLAS", s.totals.cleanSheets, "valla"], ["GLS", s.totals.goals, "gol"]]
     : [["PJ", s.totals.pj, "pj"], ["GLS", s.totals.goals, "gol"], ["AST", s.totals.assists, "asist"]];
@@ -289,7 +288,7 @@ function PlayerCard({ s }: { s: CareerState }) {
           <div key={k} className="pmeter"><span>{k}</span><i><em style={{ width: `${v}%` }} className={v < 35 ? "low" : v > 70 ? "high" : ""} /></i></div>
         ))}
       </div>
-      {trophies.length > 0 && <div className="pcard-trophies">{trophies.map((x) => <span key={x} title={x}><TrophyIcon name={x} size={38} /></span>)}</div>}
+      <TrophyShelf list={[...s.trophies, ...s.awards]} />
     </section>
   );
 }

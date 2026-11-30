@@ -12,7 +12,7 @@ import { clubName } from "@/lib/clubs";
 import { play } from "@/lib/sound";
 import { Crest } from "../art/Crest";
 import { Confetti } from "../Confetti";
-import { TrophyIcon } from "../career/Trophy";
+import { TrophyIcon, TrophyShelf } from "../career/Trophy";
 import { clubColors } from "../career/CareerApp";
 import { TrophyLift } from "../career/Celebrate";
 import { GameIcon, Ico } from "../GameIcon";
@@ -156,7 +156,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
             <div key={k} className="pmeter"><span>{k}</span><i><em style={{ width: `${v}%` }} className={v < 35 ? "low" : v > 70 ? "high" : ""} /></i></div>
           ))}
         </div>
-        {s.trophies.length > 0 && <div className="pcard-trophies">{[...new Set(s.trophies.map((x) => x.replace(/ \d{4}.*$/, "")))].slice(-10).map((x) => <span key={x} title={x}><TrophyIcon name={x} size={36} /></span>)}</div>}
+        <TrophyShelf list={s.trophies} size={36} />
       </section>
 
       <nav className="dt-tabs" aria-label="Secciones">
