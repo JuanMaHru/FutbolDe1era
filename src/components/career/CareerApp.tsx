@@ -563,7 +563,17 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const team = E.myTeam(s);
   const rival = fx?.rival ?? "";
   const [started] = useState(() => R() < E.startChance(s));
-  const [plan] = useState(() => E.prepareMatch(s, rival, E.planMoments(s, started, R), R, started));
+  const [plan, setPlan] = useState(() => E.prepareMatch(s, rival, E.planMoments(s, started, R), R, started));
+  // Jugada extra comprada con reputación (una por partido).
+  const [extraBought, setExtraBought] = useState(false);
+  const [balance, setBalance] = useState(0);
+  useEffect(() => setBalance(repBalance()), []);
+  const buyExtra = () => {
+    if (extraBought || !spendRep(EXTRA_PLAY_COST)) return;
+    const k = E.planMoments({ ...s, boost: 0 }, true, R)[0] ?? plan.kinds[0] ?? "finish";
+    setPlan(E.prepareMatch(s, rival, [...plan.kinds, k], R, started));
+    setExtraBought(true); setBalance(repBalance()); play("hit");
+  };
   // Pelotas paradas que patean otros: se cuentan en el relato. Si simulás, el partido es otro y no se muestran.
   const [feed] = useState(() => E.setPieceFeed(s, plan, rival, R));
   const [showFeed, setShowFeed] = useState(true);
@@ -692,11 +702,16 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       <section className="match card">
         {header}
         <p className="muted small" style={{ margin: 0 }}>Fuerza {Math.round(strengthOf(team))} vs {Math.round(strengthOf(rival))}{fx.knockout ? (fx.leg === 1 ? " · Partido de ida" : " · Eliminación: si empatan, penales") : ""}</p>
-        <p className={`starter ${started ? "yes" : "no"}`}><Ico id={started ? "titular" : "banco"} size={18} />{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? "Suplente · entrás en el 2º tiempo · 1 jugada" : "Suplente · capaz no entrás"}</p>
+        <p className={`starter ${started ? "yes" : "no"}`}><Ico id={started ? "titular" : "banco"} size={18} />{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? `Suplente · entrás en el 2º tiempo · ${plan.kinds.length === 1 ? "1 jugada" : `${plan.kinds.length} jugadas`}` : "Suplente · capaz no entrás"}</p>
+        {!extraBought ? (
+          <button className="btn extra-play" disabled={balance < EXTRA_PLAY_COST} onClick={buyExtra}>
+            <Ico id="rayo" size={18} /><span><b>Jugada extra en este partido</b><small>{balance < EXTRA_PLAY_COST ? `Te faltan ${EXTRA_PLAY_COST - balance} de reputación` : "Una jugada más para vos, seas titular o suplente"}</small></span><span className="extra-cost">★ {EXTRA_PLAY_COST}</span>
+          </button>
+        ) : <p className="notice">Jugada extra lista: vas a tener {plan.kinds.length} {plan.kinds.length === 1 ? "jugada" : "jugadas"}.</p>}
         {plan.kinds.length > 0 ? (
           <>
-            <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setTimeout(() => setPhase("play"), 50); }}>¡Que ruede la pelota! 🟢</button>
-            <button className="btn btn-ghost" style={{ width: "100%", marginTop: 6 }} onClick={() => { setShowFeed(false); finishMatch(E.simQuick(s, rival, R, "simulate")); }}>⏩ Simular partido</button>
+            <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setTimeout(() => setPhase("play"), 50); }}>¡Que ruede la pelota!</button>
+            <button className="btn btn-ghost" style={{ width: "100%", marginTop: 6 }} onClick={() => { setShowFeed(false); finishMatch(E.simQuick(s, rival, R, "simulate")); }}>Simular partido</button>
           </>
         ) : (
           <button className="btn btn-primary big-cta" onClick={() => finishMatch(E.resolveMatch(s, plan, [], [], false))}>Ver el partido desde el banco →</button>
@@ -792,6 +807,8 @@ function PaceSwitch({ s, save }: { s: CareerState; save: (s: CareerState) => voi
 }
 
 const DORSAL_COST = 10;
+/** Jugada extra comprada antes de un partido (más adelante, también mirando un anuncio). */
+const EXTRA_PLAY_COST = 10;
 /** Cambiar el dorsal pagando reputación (cuando quieras, fuera de los partidos). */
 function DorsalChange({ s, save }: { s: CareerState; save: (s: CareerState) => void }) {
   const [open, setOpen] = useState(false);

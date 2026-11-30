@@ -603,7 +603,8 @@ export function takerChance(s: CareerState, kind: MomentKind): number {
 }
 
 export function planMoments(s: CareerState, started: boolean, rand: () => number): MomentKind[] {
-  const n = (started ? 2 : rand() < 0.6 ? 1 : 0) + (s.boost > 0 && started ? 1 : 0);
+  // La jugada extra (evento o comprada) vale siempre, seas titular o suplente.
+  const n = (started ? 2 : rand() < 0.6 ? 1 : 0) + (s.boost > 0 ? 1 : 0);
   const sig = archetypeOf(s).signature;
   // Si no sos el pateador designado este partido, no te tocan penales, tiros libres ni córners.
   const base = POOLS[role(s)];

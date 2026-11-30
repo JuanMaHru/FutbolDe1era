@@ -210,3 +210,9 @@ Ahora no	Not now	Agora não
 Terminá el torneo de selecciones para elegir dónde seguís.	Finish the national team tournament to choose where you continue.	Termine o torneio de seleções para escolher onde continua.
 El mercado de pases está abierto: mirá la pestaña Mercado antes de arrancar.	The transfer window is open: check the Market tab before starting.	A janela de transferências está aberta: veja a aba Mercado antes de começar.
 Contr.	Contr.	Contr.
+Jugada extra en este partido	Extra play in this match	Jogada extra nesta partida
+Una jugada más para vos, seas titular o suplente	One more play for you, starter or sub	Uma jogada a mais para você, titular ou reserva
+Te faltan ${EXTRA_PLAY_COST - balance} de reputación	You need $1 more reputation	Faltam $1 de reputação
+Jugada extra lista: vas a tener ${plan.kinds.length} ${plan.kinds.length === 1 ? "jugada" : "jugadas"}.	Extra play ready: you will have $1 $2.	Jogada extra pronta: você vai ter $1 $2.
+Jugada extra antes de un partido	Extra play before a match	Jogada extra antes de uma partida
+Una jugada más para vos en el próximo partido, seas titular o suplente.	One more play for you in the next match, starter or sub.	Uma jogada a mais para você na próxima partida, titular ou reserva.

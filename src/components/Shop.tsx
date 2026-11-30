@@ -25,6 +25,7 @@ const AD_PACKS_PER_DAY = 3;
 const CAREER_ITEMS: [string, string, string, string][] = [
   ["ojeador", "Segundo y tercer informe del ojeador", "25 y 50", "Volvé a tirar el talento de tu jugador al crearlo."],
   ["representante", "Oferta del representante", "60 (50 con descuento)", "Una oferta de un club mejor que todas las que tenés."],
+  ["rayo", "Jugada extra antes de un partido", "10", "Una jugada más para vos en el próximo partido, seas titular o suplente."],
   ["dorsal", "Cambio de dorsal", "10", "Elegí otro número entre temporadas."],
 ];
 
