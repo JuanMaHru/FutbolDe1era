@@ -9,7 +9,7 @@ import {
   CONTINENTAL, CONT_FORMAT, LEAGUES, NATIONS, clubInfo, clubsInLeague, continentalPool, isDerby, leagueOf,
   nationalRival, nationalTournament, strengthOf, CLUBS_W, type Round,
 } from "./world";
-import { idealNumber, pickEvent, type Effect } from "./events";
+import { idealNumber, mateArriving, mateLeaving, pickEvent, type Effect } from "./events";
 import { checkRecords, compKey, recordById, recordValue, type RecordNews } from "./records";
 import { seasonAwards, ballonDor } from "./awards";
 
@@ -178,6 +178,9 @@ export interface CareerState {
   recordEvt?: RecordNews;
   /** Tu mejor marca en cada récord que rompiste (pasa a ser el récord a superar). */
   recordBest?: Record<string, { goals: number; year: number }>;
+  /** Compañeros que se fueron o se retiraron (no se los vuelve a nombrar) y los que llegaron por eventos. */
+  gone?: string[];
+  joined?: { name: string; club: string }[];
   /** Gala de premios del año (Balón de Oro y Golden Boy): puesto 1-3. */
   gala?: { year: number; ballon?: { rank: number }; golden?: { rank: number }; seen?: boolean };
   /** Últimas ejecuciones en cada pelota parada (los arqueros te estudian). */
@@ -1388,8 +1391,14 @@ export function applyEffect(s: CareerState, e: Effect): CareerState {
 }
 
 export function afterEvent(s: CareerState, id: string | undefined): CareerState {
+  // Memoria del vestuario: quién se fue y quién llegó por este evento.
+  const leaving = id ? mateLeaving(s, id) : null;
+  const arriving = id ? mateArriving(s, id) : null;
   return {
     ...s,
+    gone: leaving ? [...(s.gone ?? []), leaving] : s.gone,
+    joined: arriving ? [...(s.joined ?? []), { name: arriving, club: s.club }] : s.joined,
+    log: arriving ? [`🤝 ${arriving} es tu nuevo compañero en ${s.club}.`, ...s.log].slice(0, 50) : leaving ? [`👋 ${leaving} dejó el plantel.`, ...s.log].slice(0, 50) : s.log,
     recentEvents: id ? [id, ...s.recentEvents.filter((x) => x !== id)].slice(0, 25) : s.recentEvents,
     eventCounts: id ? { ...s.eventCounts, [id]: (s.eventCounts[id] ?? 0) + 1 } : s.eventCounts,
     pendingEvent: undefined,

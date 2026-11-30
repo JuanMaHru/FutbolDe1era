@@ -774,3 +774,24 @@ Le dedico el próximo partido	I'll dedicate the next match to him	Dedico o próx
 Vas a salir con su número escrito en la muñeca.	You'll go out with his number written on your wrist.	Você vai entrar com o número dele escrito no pulso.
 Lo ayudo a armar su escuelita de fútbol	I help him set up his football school	Ajudo a montar a escolinha de futebol dele
 Ahora los fines de semana das clínicas con él.	Now you run clinics with him on weekends.	Agora nos fins de semana você dá clínicas com ele.
+¡Vuelve un ídolo!	An idol returns!	Um ídolo volta!
+Fichaje bomba	Blockbuster signing	Contratação bombástica
+Lo recibo con un abrazo	I welcome him with a hug	Recebo ele com um abraço
+Le cedo la cinta de capitán	I hand him the captain's armband	Passo a braçadeira de capitão para ele
+Le dejo claro que el puesto se gana	I make it clear the spot must be earned	Deixo claro que a vaga se conquista
+Le doy la bienvenida	I welcome him	Dou as boas-vindas
+Lo tomo como un desafío	I take it as a challenge	Encaro como um desafio
+Te tomó de punto para los asados. Aprendés un montón a su lado.	He adopted you for the barbecues. You learn a lot by his side.	Ele te adotou para os churrascos. Você aprende muito ao lado dele.
+Te pasa un par de secretos de cuando jugaba en Europa. Se nota.	He shares a few secrets from his time in Europe. It shows.	Ele passa alguns segredos da época na Europa. Dá para notar.
+Gesto enorme: el estadio aplaudió de pie cuando se la diste.	Huge gesture: the stadium gave a standing ovation when you handed it over.	Gesto enorme: o estádio aplaudiu de pé quando você entregou.
+El DT no estaba de acuerdo, pero la gente te adora.	The coach didn't agree, but the fans love you.	O técnico não concordou, mas a torcida te adora.
+La competencia interna te pone las pilas.	Internal competition fires you up.	A competição interna te motiva.
+Al vestuario no le gustó nada la frase.	The dressing room didn't like that at all.	O vestiário não gostou nada da frase.
+Se entienden de entrada en los entrenamientos.	You click right away in training.	Vocês se entendem logo de cara nos treinos.
+Ya arman jugadas de memoria: ojo en el próximo partido.	You're already combining from memory: watch out next match.	Já fazem jogadas de memória: atenção na próxima partida.
+Entrenás como nunca. Nadie te saca el lugar.	You train like never before. Nobody takes your spot.	Você treina como nunca. Ninguém tira seu lugar.
+El DT empieza a rotarte. Hay que ganarse el puesto.	The coach starts rotating you. You have to earn your place.	O técnico começa a te rodar. É preciso ganhar a vaga.
+¡Bombazo! ${c.name} vuelve a ${s.club} después de ${c.years} ${c.years === 1 ? "año" : "años"} afuera (estaba en ${c.from}). La gente hace fila para recibirlo y el vestuario está revolucionado.	Bombshell! $1 returns to $2 after $3 $4 away (he was at $5). Fans are queuing to welcome him and the dressing room is buzzing.	Bomba! $1 volta ao $2 depois de $3 $4 fora (estava no $5). A torcida faz fila para recebê-lo e o vestiário está agitado.
+${s.club} cerró la compra de ${c.name}, figura de ${c.from}. ${c.samePos ? "Juega en tu puesto: llega a pelearte el lugar." : "Llega para armar un equipo candidato."}	$1 closed the signing of $2, star of $3. $4	$1 fechou a compra de $2, destaque do $3. $4
+Juega en tu puesto: llega a pelearte el lugar.	He plays in your position: he's coming to fight for your spot.	Joga na sua posição: chega para disputar sua vaga.
+Llega para armar un equipo candidato.	He arrives to build a title-contending team.	Chega para montar um time candidato.

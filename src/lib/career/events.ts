@@ -1,7 +1,9 @@
 import type { CareerState } from "./engine";
 import { recordById } from "./records";
 import playersData from "@/data/players.json";
-import { clubInfo, leagueOf, LEAGUES } from "./world";
+import biosData from "@/data/bios.json";
+import fameData from "@/data/fame.json";
+import { clubInfo, CLUBS_W, isDerby, leagueOf, LEAGUES } from "./world";
 
 /** Efecto de una decisión. El texto se muestra después de elegir. */
 export interface Effect {
@@ -38,12 +40,65 @@ export interface CareerEvent {
 export const IDEAL_NUMBER: Record<string, number> = { ARQ: 1, DFC: 2, LAT: 3, MC: 8, MCO: 10, EXT: 7, DC: 9 };
 export const idealNumber = (s: CareerState) => IDEAL_NUMBER[s.position] ?? 10;
 
-/** Un compañero real de tu club (de la base), estable durante el evento; si no hay, "un compañero". */
-const MATES = playersData as { name: string; club: string }[];
+/** Jugadores reales de la base (para compañeros, vueltas y fichajes de los eventos). */
+const MATES = playersData as { id: string; name: string; club: string; birthDate: string; position: string }[];
+const BIOS = biosData as Record<string, { career: { club: string; from: number; to: number | null }[] }>;
+const FAME = fameData as Record<string, number>;
+const yearOf = (s: CareerState) => s.startYear + s.season - 1;
+const ageAt = (birth: string, y: number) => y - Number(birth.slice(0, 4));
+
+/**
+ * Compañeros actuales: los de la base que siguen en tu club y en edad de jugar, más los que llegaron
+ * por eventos (vueltas, fichajes). Nunca los que ya se fueron o se retiraron.
+ */
+export function matePool(s: CareerState): string[] {
+  const y = yearOf(s);
+  const gone = new Set(s.gone ?? []);
+  const base = MATES.filter((p) => p.club === s.club && p.name !== s.name && ageAt(p.birthDate, y) <= 37 && !gone.has(p.name)).map((p) => p.name);
+  const joined = (s.joined ?? []).filter((j) => j.club === s.club && !gone.has(j.name)).map((j) => j.name);
+  return [...new Set([...joined, ...base])];
+}
+/** Un compañero real de tu club, estable durante el evento; si no hay, "un compañero". */
 export function mate(s: CareerState, salt = 0): string {
-  const list = MATES.filter((p) => p.club === s.club && p.name !== s.name);
+  const list = matePool(s);
   if (!list.length) return salt ? "otro compañero" : "un compañero";
-  return list[(s.season * 31 + s.idx * 7 + salt * 13) % list.length].name;
+  return list[(s.season * 31 + s.idx * 7 + salt * 13) % list.length];
+}
+
+/** Eventos que sacan a un compañero del plantel (se va o se retira): el número es su "salt" en mate(). */
+const REMOVES: Record<string, number> = { "retiro-referente": 1, "amigo-se-va": 2, "companero-retira-lesion": 3 };
+/** Quién se va del plantel por este evento (para no volver a nombrarlo). */
+export function mateLeaving(s: CareerState, id: string): string | null {
+  if (!(id in REMOVES)) return null;
+  const n = mate(s, REMOVES[id]);
+  return /compañero/.test(n) ? null : n;
+}
+
+/** Un ídolo que surgió (o jugó) en tu club, hoy afuera, en edad de volver. */
+export function returnCandidate(s: CareerState): { name: string; from: string; years: number } | null {
+  const y = yearOf(s);
+  const taken = new Set([...(s.gone ?? []), ...(s.joined ?? []).map((j) => j.name)]);
+  const c = MATES.filter((p) => p.club !== s.club && !taken.has(p.name) && ageAt(p.birthDate, y) >= 28 && ageAt(p.birthDate, y) <= 35)
+    .map((p) => ({ p, stint: (BIOS[p.id]?.career ?? []).filter((st) => st.club === s.club && st.to !== null).slice(-1)[0] }))
+    .filter((x) => x.stint)
+    .sort((a, b) => (FAME[b.p.id] ?? 0) - (FAME[a.p.id] ?? 0))[0];
+  return c ? { name: c.p.name, from: c.p.club, years: Math.max(1, y - (c.stint.to ?? y)) } : null;
+}
+/** Una figura de tu misma liga que tu club puede comprar. */
+export function signingCandidate(s: CareerState): { name: string; from: string; samePos: boolean } | null {
+  const y = yearOf(s);
+  const lg = leagueOf(s.club, s.leagueOverride).id;
+  const taken = new Set([...(s.gone ?? []), ...(s.joined ?? []).map((j) => j.name)]);
+  const pool = MATES.filter((p) => p.club !== s.club && !isDerby(p.club, s.club) && CLUBS_W.some((c) => c.name === p.club) && leagueOf(p.club).id === lg && !taken.has(p.name) && ageAt(p.birthDate, y) <= 31 && ageAt(p.birthDate, y) >= 20 && (FAME[p.id] ?? 0) >= 25 && clubInfo(p.club).strength <= clubInfo(s.club).strength + 3);
+  if (!pool.length) return null;
+  const p = pool[(s.season * 17 + s.idx) % pool.length];
+  return { name: p.name, from: p.club, samePos: p.position === s.position };
+}
+/** Quién llega al plantel por este evento. */
+export function mateArriving(s: CareerState, id: string): string | null {
+  if (id === "vuelve-idolo") return returnCandidate(s)?.name ?? null;
+  if (id === "fichaje-bomba") return signingCandidate(s)?.name ?? null;
+  return null;
 }
 
 // Contexto
@@ -214,6 +269,19 @@ export const EVENTS: CareerEvent[] = [
     choices: [
       { label: "Le dedico el próximo partido", outcomes: [ o(1, { boost: 1, confidence: 2, text: "Vas a salir con su número escrito en la muñeca." }) ] },
       { label: "Lo ayudo a armar su escuelita de fútbol", outcomes: [ o(1, { fame: 2, confidence: 2, text: "Ahora los fines de semana das clínicas con él." }) ] },
+    ] },
+  { id: "vuelve-idolo", max: 3, icon: "🏠", title: "¡Vuelve un ídolo!", when: (s) => s.season >= 2 && !!returnCandidate(s),
+    body: (s) => { const c = returnCandidate(s)!; return `¡Bombazo! ${c.name} vuelve a ${s.club} después de ${c.years} ${c.years === 1 ? "año" : "años"} afuera (estaba en ${c.from}). La gente hace fila para recibirlo y el vestuario está revolucionado.`; },
+    choices: [
+      { label: "Lo recibo con un abrazo", tag: "humilde", outcomes: [ o(2, { confidence: 3, form: 2, text: "Te tomó de punto para los asados. Aprendés un montón a su lado." }), o(1, { ovr: 1, text: "Te pasa un par de secretos de cuando jugaba en Europa. Se nota." }) ] },
+      { label: "Le cedo la cinta de capitán", tag: "solidario", outcomes: [ o(2, { fame: 3, confidence: 2, text: "Gesto enorme: el estadio aplaudió de pie cuando se la diste." }), o(1, { confidence: -2, fame: 2, text: "El DT no estaba de acuerdo, pero la gente te adora." }) ] },
+      { label: "Le dejo claro que el puesto se gana", tag: "rebelde", outcomes: [ o(2, { form: 4, text: "La competencia interna te pone las pilas." }), o(1, { confidence: -3, text: "Al vestuario no le gustó nada la frase." }) ] },
+    ] },
+  { id: "fichaje-bomba", max: 3, icon: "✍️", title: "Fichaje bomba", when: (s) => clubInfo(s.club).strength >= 64 && !!signingCandidate(s),
+    body: (s) => { const c = signingCandidate(s)!; return `${s.club} cerró la compra de ${c.name}, figura de ${c.from}. ${c.samePos ? "Juega en tu puesto: llega a pelearte el lugar." : "Llega para armar un equipo candidato."}`; },
+    choices: [
+      { label: "Le doy la bienvenida", outcomes: [ o(2, { confidence: 2, text: "Se entienden de entrada en los entrenamientos." }), o(1, { boost: 1, text: "Ya arman jugadas de memoria: ojo en el próximo partido." }) ] },
+      { label: "Lo tomo como un desafío", tag: "lider", outcomes: [ o(2, { form: 5, text: "Entrenás como nunca. Nadie te saca el lugar." }), o(1, { confidence: -3, form: 2, text: "El DT empieza a rotarte. Hay que ganarse el puesto." }) ] },
     ] },
   { id: "capitan", max: 1, icon: "🎖️", title: "La cinta de capitán", when: (s) => s.age >= 26 && s.confidence >= 55, body: () => "El DT te ofrece ser el capitán del equipo.",
     choices: [
