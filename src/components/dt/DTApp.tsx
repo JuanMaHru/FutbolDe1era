@@ -521,8 +521,8 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
       {h && (
         <div className="season-sum">
           <div><span>🏟️ {h.league}</span><b>{h.place}º de {h.size}</b></div>
-          {h.cup && <div><span>🏆 Copa</span><b>{h.cup}</b></div>}
-          {h.intl && <div><span>🌎 Internacional</span><b>{h.intl.split(": ")[1]}</b></div>}
+          {h.cup && <div><span>🏆 Copa</span><b>{h.cup === "Final" ? "Finalista" : h.cup}</b></div>}
+          {h.intl && <div><span>🌎 Internacional</span><b>{h.intl.split(": ")[1] === "Final" ? "Finalista" : h.intl.split(": ")[1]}</b></div>}
           <div><span>📅 Récord</span><b>{h.record[0]}G {h.record[1]}E {h.record[2]}P</b></div>
           {h.top && <div><span>⚽ Goleador</span><b>{h.top[0]} ({h.top[1]})</b></div>}
         </div>

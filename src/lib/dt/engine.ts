@@ -535,7 +535,8 @@ export function nextSeason(s0: DTState, club: string | null, rand: () => number)
     s.squad = (squads[s0.cal.club] ?? s0.squad).map((p) => ({ ...p, fit: 100, inj: 0 }));
     retired.forEach((p) => s.news.unshift(`👋 Se retiró ${p.name} (${p.age} años).`));
     const kids = s.squad.filter((p) => !before.has(p.id)).sort((a, b) => b.pot - a.pot);
-    if (kids[0]) s.news.unshift(`🌱 Subieron ${kids.length} juveniles de inferiores. El que más promete: ${kids[0].name} (${kids[0].pos}).`);
+    if (kids.length === 1) s.news.unshift(`🌱 Subió un juvenil de inferiores: ${kids[0].name} (${kids[0].pos}).`);
+    else if (kids[0]) s.news.unshift(`🌱 Subieron ${kids.length} juveniles de inferiores. El que más promete: ${kids[0].name} (${kids[0].pos}).`);
     s.board = clamp(s.board * 0.6 + 30);
     s.lineup = s.lineup?.filter((id) => s.squad.some((p) => p.id === id));
     if (s.lineup && s.lineup.length !== FORMATIONS[s.formation].length) s.lineup = undefined;
@@ -553,6 +554,7 @@ export function nextSeason(s0: DTState, club: string | null, rand: () => number)
 
 /** Tabla de la liga en curso con tu club. */
 export function myTable(s: DTState) {
-  const t = s.cal.tables.find((x) => x.rows[s.cal.club] && x.played < x.rounds.length) ?? [...s.cal.tables].reverse().find((x) => x.rows[s.cal.club]);
+  const lgT = s.cal.tables.filter((x) => x.rows[s.cal.club] && !x.id.startsWith("intl") && !x.id.startsWith("nat"));
+  const t = lgT.find((x) => x.played < x.rounds.length) ?? lgT[lgT.length - 1];
   return t ? { name: t.name, rows: standings(t), place: placeIn(t, s.cal.club) } : null;
 }

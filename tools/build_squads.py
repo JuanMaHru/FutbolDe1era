@@ -75,6 +75,60 @@ for p in players:
     if a > 40 or a < 15: continue
     o = rating(p, S)
     squads[w].append([p["name"], p["pos"], a, p["nat"], p["num"], o, potential(o, a, p["fame"]), p["id"]])
+# Planteles actuales de Wikipedia (tools/wiki_squads.json): reemplazan a los de la base cuando existen.
+WIKI = os.path.join(H, "wiki_squads.json")
+if os.path.exists(WIKI):
+    wk = json.load(open(WIKI))
+    import sys; sys.path.insert(0, H)
+    from wikidata import _get
+    qids = sorted({q for v in wk["people"].values() for q in v.get("pos", [])})
+    labels = {}
+    for i in range(0, len(qids), 50):
+        d = _get({"action": "wbgetentities", "ids": "|".join(qids[i:i + 50]), "props": "labels", "languages": "en"})
+        for q, e in d.get("entities", {}).items(): labels[q] = e.get("labels", {}).get("en", {}).get("value", "").lower()
+    def fine_pos(group, qs):
+        for q in qs:
+            l = labels.get(q, "")
+            if group == "GK" or "goalkeeper" in l: return "ARQ"
+            if group == "DF":
+                if any(k in l for k in ("full-back", "fullback", "left-back", "right-back", "wing-back", "left back", "right back")): return "LAT"
+                if "back" in l or "defender" in l: return "DFC"
+            if group == "MF":
+                if "attacking" in l: return "MCO"
+                if "winger" in l or "wide" in l: return "EXT"
+                if "midfielder" in l: return "MC"
+            if group == "FW":
+                if "winger" in l: return "EXT"
+                if "forward" in l or "striker" in l: return "DC"
+        return {"GK": "ARQ", "DF": "DFC", "MF": "MC", "FW": "DC"}.get(group, "MC")
+    by_name = {norm(p["name"]).strip(): p for p in players}
+    replaced = 0
+    for club, sq in wk["squads"].items():
+        if club not in W or len(sq) < 15: continue
+        S = W[club][2]
+        out, used = [], set()
+        for x in sq:
+            info = wk["people"].get(x["title"] or "", {})
+            known = by_name.get(norm(x["name"]).strip())
+            birth = info.get("birth") or (known or {}).get("birth")
+            if not birth or not re.match(r"\d{4}-\d\d-\d\d", birth): continue
+            a = age(birth)
+            if a > 40 or a < 15: continue
+            pid = known["id"] if known else re.sub(r"[^a-z0-9]+", "-", norm(x["name"])).strip("-")
+            if pid in used: continue
+            used.add(pid)
+            p = {"birth": birth, "fame": known["fame"] if known else max(1, info.get("fame", 1)), "val": known["val"] if known else None}
+            o = rating(p, S)
+            pos = known["pos"] if known else fine_pos(x["pos"], info.get("pos", []))
+            out.append([known["name"] if known else x["name"], pos, a, x["nat"] or (known or {}).get("nat", ""), x["no"], o, potential(o, a, p["fame"]), pid])
+        if len(out) >= 15:
+            squads[club] = out; replaced += 1
+    # Quien figura en un plantel de Wikipedia no puede seguir en otro club por datos viejos de la base.
+    wiki_ids = {x[7] for c in wk["squads"] if c in squads for x in squads[c]}
+    wiki_clubs = {c for c in wk["squads"] if c in squads and len(wk["squads"][c]) >= 15}
+    for c in squads:
+        if c not in wiki_clubs: squads[c] = [x for x in squads[c] if x[7] not in wiki_ids]
+    print("planteles de Wikipedia:", replaced)
 for w in squads: squads[w].sort(key=lambda x: -x[5])
 
 # Nombres por país (de nuestra base) para completar planteles y crear juveniles.

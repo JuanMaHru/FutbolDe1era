@@ -1,3 +1,4 @@
+^🌱 Subió un juvenil de inferiores: (.+)\.$	🌱 A youngster came up from the academy: $1.	🌱 Subiu um jovem da base: $1.
 ^(.+) se lesionó: (\d+) partidos? afuera\.$	$1 got injured: out for $2 match(es).	$1 se lesionou: $2 jogo(s) fora.
 ^👋 Se retiró (.+) \((\d+) años\)\.$	👋 $1 retired (aged $2).	👋 $1 se aposentou ($2 anos).
 ^🌱 Subieron (\d+) juveniles de inferiores\. El que más promete: (.+)\.$	🌱 $1 youngsters came up from the academy. Most promising: $2.	🌱 Subiram $1 jovens da base. O mais promissor: $2.
