@@ -1,0 +1,118 @@
+Modo DT	Manager Mode	Modo Técnico
+Agarrá un club con su plantel real, elegí cómo juega y llevalo a lo más alto. Liga, copas y torneos internacionales; los jugadores envejecen, se retiran y suben pibes de inferiores.	Take over a club with its real squad, choose how it plays and take it to the top. League, cups and international tournaments; players age, retire and youngsters come up from the academy.	Assuma um clube com seu elenco real, escolha como ele joga e leve-o ao topo. Liga, copas e torneios internacionais; os jogadores envelhecem, se aposentam e sobem garotos da base.
+Dirigí un club con su plantel real: táctica, cambios, títulos y juveniles	Manage a club with its real squad: tactics, subs, titles and youngsters	Comande um clube com seu elenco real: tática, substituições, títulos e jovens
+Tu nombre	Your name	Seu nome
+Nacionalidad	Nationality	Nacionalidade
+¿Cómo querés dirigir?	How do you want to manage?	Como você quer comandar?
+Dirigís todos los partidos: once, formación, cambios y estilo.	You manage every match: lineup, formation, subs and style.	Você comanda todas as partidas: escalação, formação, substituições e estilo.
+Dirigís los partidos importantes con 2 o 3 decisiones; el resto se simula.	You manage the big matches with 2 or 3 decisions; the rest are simulated.	Você comanda os jogos importantes com 2 ou 3 decisões; o resto é simulado.
+Lo podés cambiar cuando quieras.	You can change it any time.	Você pode mudar quando quiser.
+Podés cambiarlo cuando quieras.	You can change it any time.	Você pode mudar quando quiser.
+Liga	League	Liga
+Grande	Giant	Grande
+Candidato	Contender	Candidato
+Mitad de tabla	Mid-table	Meio de tabela
+Chico	Underdog	Pequeno
+Salir campeón	Win the title	Ser campeão
+Pelear el ascenso	Fight for promotion	Brigar pelo acesso
+Clasificar a la copa internacional	Qualify for the continental cup	Classificar para a copa continental
+Terminar en la mitad de arriba	Finish in the top half	Terminar na metade de cima
+Salvarse del descenso	Avoid relegation	Escapar do rebaixamento
+Elegí tu nombre y un club	Pick your name and a club	Escolha seu nome e um clube
+Firmar con ${clubName(club!)} ✍️	Sign with $1 ✍️	Assinar com $1 ✍️
+¿Preferís jugar?	Rather play?	Prefere jogar?
+Modo Carrera de jugador →	Player Career Mode →	Modo Carreira de jogador →
+Cargando los planteles…	Loading squads…	Carregando os elencos…
+📋 DT de	📋 Manager of	📋 Técnico do
+🎯 Objetivo:	🎯 Goal:	🎯 Objetivo:
+EQUIPO	TEAM	TIME
+Directiva	Board	Diretoria
+Hinchada	Fans	Torcida
+Prestigio	Prestige	Prestígio
+Dirigís todos los partidos, con once, formación y cambios.	You manage every match, with lineup, formation and subs.	Você comanda todas as partidas, com escalação, formação e substituições.
+Dirigís los partidos importantes; el resto se simula.	You manage the big matches; the rest are simulated.	Você comanda os jogos importantes; o resto é simulado.
+LOCAL	HOME	CASA
+VISITA	AWAY	FORA
+📋 Preparar el partido	📋 Prepare the match	📋 Preparar a partida
+Te echaron	You've been sacked	Você foi demitido
+Esperar ofertas →	Wait for offers →	Esperar propostas →
+👥 Plantel y táctica	👥 Squad and tactics	👥 Elenco e tática
+Formación	Formation	Formação
+Estilo	Style	Estilo
+🔥 Al ataque	🔥 All-out attack	🔥 Ao ataque
+⚖️ Equilibrado	⚖️ Balanced	⚖️ Equilibrado
+🧱 Bien cerrado	🧱 Park the bus	🧱 Bem fechado
+Tu once titular (en Express lo arma el cuerpo técnico, rotando a los cansados).	Your starting XI (in Express your staff picks it, resting tired players).	Seu time titular (no Express a comissão técnica escala, poupando os cansados).
+↺ Volver al once automático	↺ Back to automatic lineup	↺ Voltar à escalação automática
+Jugador	Player	Jogador
+Edad	Age	Idade
+Nivel	Rating	Nível
+Pot.	Pot.	Pot.
+* Juveniles y jugadores generados para completar el plantel.	* Youngsters and generated players that fill out the squad.	* Jovens e jogadores gerados para completar o elenco.
+📅 Fixture	📅 Fixtures	📅 Calendário
+📰 Noticias	📰 News	📰 Notícias
+🗑️ Nueva carrera de DT	🗑️ New manager career	🗑️ Nova carreira de técnico
+¿Empezar de cero? Se borra esta carrera de DT.	Start over? This manager career will be deleted.	Começar do zero? Esta carreira de técnico será apagada.
+Sí, borrar	Yes, delete	Sim, apagar
+¿Cómo salimos a jugar?	How do we line up?	Como vamos jogar?
+Más goles a favor… y en contra	More goals for… and against	Mais gols a favor… e contra
+Pocos goles, partido trabado	Few goals, a tight game	Poucos gols, jogo travado
+Ni muy muy, ni tan tan	Somewhere in the middle	Nem tanto ao mar, nem tanto à terra
+⚽ ¡Que empiece el partido!	⚽ Kick off!	⚽ Que comece a partida!
+Volver	Back	Voltar
+🔎 El rival es mejor: cerrarse y salir de contra puede ser negocio.	🔎 The rival is better: sitting deep and countering could pay off.	🔎 O rival é melhor: fechar-se e sair no contra-ataque pode valer a pena.
+🔎 Sos favorito: el rival se va a meter atrás.	🔎 You're the favourite: the rival will sit deep.	🔎 Você é favorito: o rival vai se fechar.
+🔎 Partido parejo: los detalles van a definir.	🔎 Even match: details will decide it.	🔎 Jogo equilibrado: os detalhes vão decidir.
+Rueda la pelota…	The ball is rolling…	A bola está rolando…
+⏸️ Pausa	⏸️ Pause	⏸️ Pausa
+▶️ Seguir	▶️ Resume	▶️ Continuar
+Tocá al que sale:	Tap the player coming off:	Toque em quem sai:
+¿Quién entra?	Who comes on?	Quem entra?
+⏩ Ir al final	⏩ Skip to the end	⏩ Ir para o final
+¡Victoria!	Victory!	Vitória!
+Empate	Draw	Empate
+Derrota	Defeat	Derrota
+Seguir →	Continue →	Continuar →
+Entretiempo: ¿qué les decís en el vestuario?	Half-time: what do you tell them in the dressing room?	Intervalo: o que você diz no vestiário?
+🔥 Los arengo fuerte	🔥 I fire them up	🔥 Dou uma bronca motivadora
+🧠 Corrijo lo táctico	🧠 I fix the tactics	🧠 Corrijo a parte tática
+😌 Les pido tranquilidad	😌 I ask for calm	😌 Peço tranquilidade
+Minuto 65: ¿movés el banco?	Minute 65: do you use the bench?	Minuto 65: mexe no banco?
+⚡ Meto un delantero más	⚡ Bring on another striker	⚡ Coloco mais um atacante
+🔋 Cambio a los cansados	🔋 Replace the tired ones	🔋 Troco os cansados
+🧱 Meto un defensor y cierro	🧱 Bring on a defender and shut up shop	🧱 Coloco um zagueiro e fecho
+Minuto 82, partido caliente: ¿cómo lo cerrás?	Minute 82, it's tense: how do you close it out?	Minuto 82, jogo quente: como você fecha?
+🚀 Vamos con todo	🚀 Go all in	🚀 Vamos com tudo
+⏳ Lo aguantamos así	⏳ Hold on to it	⏳ Seguramos assim
+¿Dónde dirigís la próxima temporada?	Where will you manage next season?	Onde você vai comandar na próxima temporada?
+El plantel envejece y suben juveniles	The squad ages and youngsters come up	O elenco envelhece e sobem jovens
+Récord	Record	Campanha
+Goleador	Top scorer	Artilheiro
+✅ Cumpliste el objetivo. La directiva está feliz.	✅ You met the goal. The board is happy.	✅ Você cumpriu o objetivo. A diretoria está feliz.
+🤏 Estuviste cerca del objetivo.	🤏 You were close to the goal.	🤏 Você ficou perto do objetivo.
+❌ No se cumplió el objetivo. Te bancan, pero la paciencia tiene límite.	❌ The goal wasn't met. They back you, but patience has limits.	❌ O objetivo não foi cumprido. Te bancam, mas a paciência tem limite.
+Te fuiste antes de tiempo. Hay que levantarse.	You left early. Time to get back up.	Você saiu antes da hora. É preciso se levantar.
+Seguir en ${clubName(s.cal.club)}	Stay at $1	Continuar no $1
+Partidos simulados: ${lines.length} · ${w}G ${d}E ${p}P	Simulated matches: $1 · $2W $3D $4L	Partidas simuladas: $1 · $2V $3E $4D
+🏆 ¡Campeones! La gente te levanta en andas.	🏆 Champions! The fans carry you on their shoulders.	🏆 Campeões! A torcida te carrega nos braços.
+💔 Se escapó la final. Duele, pero el equipo dejó todo.	💔 The final slipped away. It hurts, but the team gave everything.	💔 A final escapou. Dói, mas o time deu tudo.
+😈 ¡Ganaste el clásico! La ciudad es tuya por una semana.	😈 You won the derby! The city is yours for a week.	😈 Você venceu o clássico! A cidade é sua por uma semana.
+🤝 Empate en el clásico. Nadie se va contento.	🤝 Derby draw. Nobody leaves happy.	🤝 Empate no clássico. Ninguém sai feliz.
+😡 Perder el clásico se paga caro. La hinchada está furiosa.	😡 Losing the derby costs dearly. The fans are furious.	😡 Perder o clássico custa caro. A torcida está furiosa.
+🌟 Batacazo: le ganaste a un equipo mejor. La directiva aplaude.	🌟 Upset: you beat a better team. The board applauds.	🌟 Zebra: você venceu um time melhor. A diretoria aplaude.
+💥 Goleada. Tu equipo juega de memoria.	💥 Thrashing. Your team plays from memory.	💥 Goleada. Seu time joga de memória.
+✅ Tres puntos que valen oro.	✅ Three points worth gold.	✅ Três pontos que valem ouro.
+👍 Buen punto ante un rival más fuerte.	👍 Good point against a stronger rival.	👍 Bom ponto contra um rival mais forte.
+😐 Empate con gusto a poco.	😐 A draw that feels like too little.	😐 Empate com gosto de pouco.
+😕 Derrota esperable contra un rival superior.	😕 Expected defeat against a superior rival.	😕 Derrota esperada contra um rival superior.
+📉 Derrota dolorosa. Empiezan a mirarte de reojo.	📉 Painful defeat. People are starting to doubt you.	📉 Derrota dolorosa. Começam a te olhar de canto.
+🔥 Pateaste un termo en el vestuario. Salieron a comerse la cancha.	🔥 You kicked a flask in the dressing room. They came out flying.	🔥 Você chutou uma garrafa no vestiário. Voltaram com tudo.
+🔥 La arenga los aceleró de más: salieron desordenados.	🔥 The team talk over-hyped them: they came out disorganised.	🔥 A bronca acelerou demais: voltaram desorganizados.
+🔥 Los arengaste y salieron con otra cara.	🔥 You fired them up and they came out a different team.	🔥 Você os motivou e voltaram com outra cara.
+🧠 Pizarrón en mano, ajustaste las marcas. El equipo salió más ordenado.	🧠 Tactics board in hand, you fixed the marking. The team came out tighter.	🧠 Prancheta na mão, você ajustou a marcação. O time voltou mais organizado.
+😌 Les pediste cabeza fría: manejan el partido con la pelota.	😌 You asked for cool heads: they control the game with the ball.	😌 Você pediu cabeça fria: controlam o jogo com a bola.
+😌 Les pediste paciencia. El gol va a llegar…	😌 You asked for patience. The goal will come…	😌 Você pediu paciência. O gol vai sair…
+🚀 Mandaste a todos arriba. ¡Hasta el arquero mira el área rival!	🚀 You sent everyone forward. Even the keeper is eyeing the box!	🚀 Você mandou todo mundo para frente. Até o goleiro olha a área rival!
+⏳ Hiciste tiempo y cerraste todos los caminos.	⏳ You wasted time and closed every path.	⏳ Você fez cera e fechou todos os caminhos.
+Firmaste como DT de ${input.club}. La directiva espera: ${expectation(cal).label.toLowerCase()}.	You signed as manager of $1. The board expects: $2.	Você assinou como técnico do $1. A diretoria espera: $2.
+La directiva de ${clubName(s.firedFrom ?? club)} perdió la paciencia. El resto de la temporada lo mirás desde tu casa; a fin de año llegan nuevas propuestas.	The $1 board ran out of patience. You'll watch the rest of the season from home; new offers arrive at the end of the year.	A diretoria do $1 perdeu a paciência. Você assiste ao resto da temporada de casa; no fim do ano chegam novas propostas.

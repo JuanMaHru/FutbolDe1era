@@ -1,3 +1,20 @@
+^(.+) se lesionó: (\d+) partidos? afuera\.$	$1 got injured: out for $2 match(es).	$1 se lesionou: $2 jogo(s) fora.
+^👋 Se retiró (.+) \((\d+) años\)\.$	👋 $1 retired (aged $2).	👋 $1 se aposentou ($2 anos).
+^🌱 Subieron (\d+) juveniles de inferiores\. El que más promete: (.+)\.$	🌱 $1 youngsters came up from the academy. Most promising: $2.	🌱 Subiram $1 jovens da base. O mais promissor: $2.
+^✍️ Nuevo desafío: firmaste con (.+)\. Objetivo: (.+)\.$	✍️ New challenge: you signed with $1. Goal: $2.	✍️ Novo desafio: você assinou com $1. Objetivo: $2.
+^📰 La directiva de (.+) decidió rescindir tu contrato\.$	📰 The $1 board decided to terminate your contract.	📰 A diretoria do $1 decidiu rescindir seu contrato.
+^⚽ ¡Gol! (.+?) (?:definió cruzado|la clavó al ángulo|empujó la pelota en el área chica|cabeceó solo|metió un zurdazo desde afuera|picó la pelota ante la salida del arquero|la mandó a guardar de volea) tras el pase de (.+)\.$	⚽ Goal! $1 scores, assisted by $2.	⚽ Gol! $1 marca, com passe de $2.
+^⚽ ¡Gol! (.+?) (?:definió cruzado|la clavó al ángulo|empujó la pelota en el área chica|cabeceó solo|metió un zurdazo desde afuera|picó la pelota ante la salida del arquero|la mandó a guardar de volea)\.$	⚽ Goal! $1 scores.	⚽ Gol! $1 marca.
+^😖 Gol de (.+?): (.+?) .+\.$	😖 $1 goal: $2.	😖 Gol do $1: $2.
+^🔁 Entra (.+), sale (.+)\.$	🔁 $1 on, $2 off.	🔁 Entra $1, sai $2.
+^🩹 (.+) se tocó el muslo y pide el cambio\.$	🩹 $1 is holding his thigh and asks to come off.	🩹 $1 sentiu a coxa e pede para sair.
+^🟨 Amarilla para (.+)\.$	🟨 Yellow card for $1.	🟨 Amarelo para $1.
+^🟥 Roja para (.+)\.$	🟥 Red card for $1.	🟥 Vermelho para $1.
+^😱 ¡Casi! (.+?) la tiró apenas afuera\.$	😱 So close! $1 fired just wide.	😱 Quase! $1 chutou rente à trave.
+^😱 ¡Casi! (.+?) se la sacó (.+)\.$	😱 So close! $2 denied $1.	😱 Quase! $2 defendeu o chute de $1.
+^🧤 (.+?) le tapó un mano a mano a (.+)\.$	🧤 $1 saved a one-on-one from $2.	🧤 $1 defendeu um mano a mano de $2.
+^👔 Directiva ([+-]?\d+)$	👔 Board $1	👔 Diretoria $1
+^Temporada (\d+) \((\d+)\)$	Season $1 ($2)	Temporada $1 ($2)
 lun (\d+/\d+)	Mon $1	seg $1
 mar (\d+/\d+)	Tue $1	ter $1
 mié (\d+/\d+)	Wed $1	qua $1
