@@ -1,6 +1,7 @@
 "use client";
+import { GameIcon } from "./GameIcon";
 import { useEffect, useRef, useState } from "react";
-import { chooseLevel, cfgOf, describe, lastLevel, LEVEL_ICON, LEVEL_LABEL, LEVELS, loadDiff, MULT, type DiffState, type Level, contentLevel } from "@/lib/difficulty";
+import { chooseLevel, cfgOf, describe, lastLevel, LEVEL_LABEL, LEVELS, loadDiff, MULT, type DiffState, type Level, contentLevel } from "@/lib/difficulty";
 import type { GameId } from "@/lib/game/types";
 import { play } from "@/lib/sound";
 import { dailyMeta } from "@/lib/game/daily-games";
@@ -33,7 +34,7 @@ export function DifficultyPicker({ game, onChoose }: { game: GameId; onChoose: (
       <div className="diff-options">
         {LEVELS.map((l) => (
           <button key={l} className={`diff-opt diff-${l} ${pref === l ? "pref" : ""}`} onClick={() => { play("click"); onChoose(l); }}>
-            <span className="diff-name">{LEVEL_ICON[l]} {LEVEL_LABEL[l]}</span>
+            <span className="diff-name"><GameIcon id={l} size={20} /> {LEVEL_LABEL[l]}</span>
             <span className="diff-desc">{describe(game, l)}</span>
             <span className="diff-mult">×{MULT[l]} puntos</span>
           </button>
@@ -64,7 +65,7 @@ export function ClockBadge({ left, total, level }: { left: number; total: number
   const urgent = left < Math.min(15, total * 0.2);
   return (
     <span className={`tag clock ${urgent ? "urgent" : ""}`} aria-live="off">
-      {LEVEL_ICON[level]} {isFinite(left) ? `⏱ ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : LEVEL_LABEL[level]}
+      <GameIcon id={isFinite(left) ? "reloj" : level} size={14} /> {isFinite(left) ? `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}` : LEVEL_LABEL[level]}
     </span>
   );
 }

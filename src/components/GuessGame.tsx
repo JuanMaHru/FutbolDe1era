@@ -23,6 +23,7 @@ import { ClockBadge, DifficultyPicker, useClock, useDifficulty } from "./Difficu
 import { levelSeed, poolFor } from "@/lib/difficulty";
 import { Hints } from "./Hints";
 import { BackLink } from "./GameParts";
+import { GameIcon } from "./GameIcon";
 import { BioCard } from "./BioCard";
 import { hintsFor } from "@/lib/game/bios";
 
@@ -223,7 +224,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
             {mode === "archive" && <span className="tag">{t("game.archiveTag")} · #{n} · {fmt(key)}</span>}
             {mode === "practice" && <span className="tag">{t("game.practiceTag")}</span>}
           </div>
-          <h1>{t("game.guessThe")} {game.title}</h1>
+          <h1 className="game-title"><span className="game-title-ico"><GameIcon id={gameId} size={30} /></span>{t("game.guessThe")} {game.title}</h1>
         </div>
         <div className="head-actions">
           <button className="icon-btn big" onClick={() => { play("click"); setHelp(true); }} aria-label={t("game.howto")} title={t("game.howto")}>

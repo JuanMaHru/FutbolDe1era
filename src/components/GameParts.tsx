@@ -1,4 +1,6 @@
 "use client";
+import { GameIcon } from "./GameIcon";
+import { DAILY } from "@/lib/game/daily-games";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/lib/game/games";
@@ -27,7 +29,7 @@ export function GameTop({ title, mode, day, dateLabel, onHelp, extra }: { title:
           {mode === "practice" && <span className="tag">Práctica · no suma</span>}
           {extra}
         </div>
-        <h1>{title}</h1>
+        <h1 className="game-title">{DAILY.find((d) => d.title === title) && <span className="game-title-ico"><GameIcon id={DAILY.find((d) => d.title === title)!.id} size={30} /></span>}{title}</h1>
       </div>
       <div className="head-actions">
         <button className="icon-btn big" onClick={() => { play("click"); onHelp(); }} aria-label="Cómo se juega" title="Cómo se juega">
