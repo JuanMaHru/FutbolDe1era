@@ -23,7 +23,12 @@ import { TrophyIcon } from "./Trophy";
 import { Gala, TrophyLift } from "./Celebrate";
 
 const KEY = "career";
-const POS_OPTS = ["ARQ", "DFC", "LAT", "MC", "MCO", "EXT", "DC"];
+const WIZ = ["Identidad", "Nacionalidad", "Posición", "Club y talento"];
+/** Puestos sobre la cancha: [puesto, x %, y %, etiqueta]. Laterales y extremos van a los dos costados. */
+const PITCH_SPOTS: [string, number, number, string][] = [
+  ["DC", 50, 12, "DC"], ["EXT", 16, 18, "EI"], ["EXT", 84, 18, "ED"], ["MCO", 50, 33, "MCO"],
+  ["MC", 50, 52, "MC"], ["LAT", 14, 66, "LI"], ["LAT", 86, 66, "LD"], ["DFC", 50, 72, "DFC"], ["ARQ", 50, 90, "ARQ"],
+];
 const R = Math.random;
 const plural = (n: number, a: string, b: string) => `${n} ${n === 1 ? a : b}`;
 const COMP_ICON: Record<string, string> = { league: "🏟️", playoff: "⚔️", cup: "🏆", intl: "🌎", national: "🎽", super: "⭐" };
@@ -83,6 +88,10 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
   const ready = name.trim().length >= 2 && club && talent;
   const t = talent ? E.TALENTS.find((x) => x.id === talent)! : null;
   const [demo, setDemo] = useState<CareerState | null>(null);
+  const [step, setStep] = useState(0);
+  const [maxStep, setMaxStep] = useState(0);
+  const [q, setQ] = useState("");
+  const canNext = step !== 0 || name.trim().length >= 2;
 
   // Dos tiradas extra: si no te gusta el informe, pedís otra opinión.
   // El primer informe es gratis; el 2º y el 3º se pagan con reputación. Después no hay más.
@@ -123,87 +132,199 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
       )}
       {migrated && <p className="notice">Actualizamos el Modo Carrera (formatos reales, ida y vuelta, premios y logros). Tu carrera anterior no es compatible: empezá una nueva.</p>}
       <div className="rep-note">
-        <span className="rep-big">⭐ {rep}</span>
+        <span className="rep-big">★ {rep}</span>
         <span>Tu reputación de los retos diarios te da <b>+{bonus} de nivel inicial</b>{rep >= 80 ? " y pruebas en clubes de Primera" : ". Jugá los retos para abrir mejores pruebas"}.</span>
       </div>
 
-      <section className="create-step">
-        <h2>1 · Tu nombre y apodo</h2>
-        <div className="two-inputs">
-          <input id="career-name" className="input" maxLength={24} placeholder="Nombre (ej.: Tomás Benítez)" value={name} onChange={(e) => setName(e.target.value)} />
-          <input id="career-nick" className="input" maxLength={16} placeholder="Apodo (opcional, ej.: El Tanque)" value={nick} onChange={(e) => setNick(e.target.value)} />
-        </div>
-      </section>
-      <section className="create-step">
-        <h2>2 · Nacionalidad</h2>
-        <div className="chips">{CAREER_COUNTRIES.map((c) => <button key={c.code} className={`chip-btn ${nat === c.code ? "on" : ""}`} onClick={() => { play("click"); setNat(c.code); }}>{c.flag} {c.name}</button>)}</div>
-      </section>
-      <section className="create-step">
-        <h2>3 · Puesto</h2>
-        <div className="chips">{POS_OPTS.map((p) => <button key={p} className={`chip-btn ${pos === p ? "on" : ""}`} onClick={() => { play("click"); setPos(p); }}><b>{p}</b> {POSITIONS[p].label}</button>)}</div>
-      </section>
-      <section className="create-step">
-        <h2>4 · Tu estilo de juego</h2>
-        <div className="arche-grid">{E.ARCHETYPES[role].map((a) => <button key={a.id} className={`arche ${arche === a.id ? "on" : ""}`} onClick={() => { play("click"); setArche(a.id); }}><b>{a.name}</b><span className="muted small">{a.desc}</span></button>)}</div>
-      </section>
-      <section className="create-step two">
-        <div>
-          <h2>5 · Dorsal</h2>
-          <div className="dorsal">
-            <button className="btn" onClick={() => setNum((n) => Math.max(1, n - 1))} aria-label="Bajar dorsal">−</button>
-            <Kit club={club ?? ""} label={num} size={84} hidden={!club} />
-            <button className="btn" onClick={() => setNum((n) => Math.min(99, n + 1))} aria-label="Subir dorsal">+</button>
+      <div className="wiz-steps" aria-label="Pasos">
+        {WIZ.map((w, k) => <button key={w} className={`wiz-dot ${k === step ? "on" : k < step ? "done" : ""}`} onClick={() => k <= maxStep && setStep(k)} disabled={k > maxStep}><span>{k + 1}</span>{w}</button>)}
+      </div>
+
+      {step === 0 && (
+        <section className="card wiz-card">
+          <div className="wiz-id">
+            <div className="wiz-kit">
+              <Kit club={NATIONS[nat]?.team ?? ""} label={num} size={170} />
+              <span className="wiz-kit-name">{(nick || name.split(" ").slice(-1)[0] || "TU NOMBRE").toUpperCase()}</span>
+            </div>
+            <div className="wiz-fields">
+              <label className="wiz-field"><span>Nombre</span><input id="career-name" className="input" maxLength={24} placeholder="Ej.: Tomás Benítez" value={name} onChange={(e) => setName(e.target.value)} /></label>
+              <label className="wiz-field"><span>Apodo (opcional)</span><input id="career-nick" className="input" maxLength={16} placeholder="Ej.: El Tanque" value={nick} onChange={(e) => setNick(e.target.value)} /></label>
+              <div className="wiz-row">
+                <div className="wiz-field"><span>Número</span>
+                  <div className="num-pick"><button className="btn" onClick={() => setNum((n) => Math.max(1, n - 1))} aria-label="Bajar dorsal">−</button><b>{num}</b><button className="btn" onClick={() => setNum((n) => Math.min(99, n + 1))} aria-label="Subir dorsal">+</button></div>
+                </div>
+                <div className="wiz-field"><span>Edad</span>
+                  <div className="seg">{[17, 18, 19].map((a) => <button key={a} className={age === a ? "on" : ""} onClick={() => { play("click"); setAge(a); }}>{a}</button>)}</div>
+                </div>
+              </div>
+              <div className="wiz-field"><span>Pierna hábil</span>
+                <div className="seg">{(["zurdo", "derecho", "ambidiestro"] as const).map((f) => <button key={f} className={foot === f ? "on" : ""} onClick={() => { play("click"); setFoot(f); }}>{f === "zurdo" ? "Izquierda" : f === "derecho" ? "Derecha" : "Las dos"}</button>)}</div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div>
-          <h2>6 · Edad y pie</h2>
-          <div className="chips">{[17, 18, 19].map((a) => <button key={a} className={`chip-btn ${age === a ? "on" : ""}`} onClick={() => { play("click"); setAge(a); }}>{a} años</button>)}</div>
-          <div className="chips" style={{ marginTop: 6 }}>{(["derecho", "zurdo", "ambidiestro"] as const).map((f) => <button key={f} className={`chip-btn ${foot === f ? "on" : ""}`} onClick={() => { play("click"); setFoot(f); }}>🦶 {f}</button>)}</div>
-        </div>
-      </section>
-      <section className="create-step">
-        <h2>7 · ¿Dónde debutás?</h2>
-        <div className="offers">
-          {offers.map((c) => (
-            <button key={c} className={`offer ${club === c ? "on" : ""}`} onClick={() => { play("click"); setClub(c); }}>
-              <Crest club={c} size={46} /><span className="offer-name">{c}</span><span className="muted small">{LEAGUES[clubInfo(c).league].name}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-      <section className="create-step">
-        <h2>8 · Informe del ojeador</h2>
-        <div className={`talent-card ${t ? `t-${t.id}` : ""}`}>
-          {!t ? (
-            <>
-              <div className={`dice ${rolling ? "rolling" : ""}`} aria-hidden>{["⚽", "🎲", "⭐", "👟"][face]}</div>
-              <p className="muted small" style={{ margin: 0 }}>El talento no se elige: lo decide la suerte. Puede salir un jugador de oficio… o un fenómeno.</p>
-              <button className="btn btn-primary" onClick={() => roll()} disabled={rolling}>{rolling ? "Mirando videos…" : "🎲 Ver mi potencial"}</button>
-            </>
-          ) : (
-            <>
-              <Stars n={t.stars} />
-              <b className="talent-name">{t.name}</b>
-              <span className="muted small">{t.desc}</span>
-              {t.id !== "fenomeno" && nextCost !== null && (
-                balance >= nextCost
-                  ? <button className="btn btn-ghost" onClick={() => roll(true)}>🎲 Pedir otro informe · ⭐ {nextCost}</button>
-                  : <span className="muted small">🎲 Otro informe cuesta ⭐ {nextCost}: te faltan {nextCost - balance}. Ganalos en los retos del día.</span>
-              )}
-              {nextCost !== null && <span className="muted small">Tu saldo: ⭐ {balance}</span>}
-              <span className="muted small">Si rendís muy bien de joven, el potencial puede explotar y subir de categoría.</span>
-            </>
-          )}
-        </div>
-      </section>
-      <button className="btn btn-primary big-cta" disabled={!ready} onClick={() => { play("win"); write("career:scout", null); onCreate(E.newCareer({ name, nick, nationality: nat, position: pos, archetype: arche, foot, number: num, age, club: club!, repBonus: bonus, talent: talent! }, R)); }}>
-        Firmar mi primer contrato ✍️
-      </button>
+        </section>
+      )}
+
+      {step === 1 && (
+        <section className="card wiz-card">
+          <input className="input wiz-search" placeholder="Buscar país" value={q} onChange={(e) => setQ(e.target.value)} />
+          <div className="nat-grid">
+            {CAREER_COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase())).map((c) => (
+              <button key={c.code} className={`nat-item ${nat === c.code ? "on" : ""}`} onClick={() => { play("click"); setNat(c.code); }}>
+                <span className="nat-flag">{c.flag}</span><b>{c.name}</b>{nat === c.code && <span className="nat-check">✓</span>}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {step === 2 && (
+        <section className="card wiz-card">
+          <div className="wiz-pos">
+            <div className="pitch-pick" role="radiogroup" aria-label="Posición">
+              <span className="pp-line mid" /><span className="pp-circle" /><span className="pp-box top" /><span className="pp-box bottom" />
+              {PITCH_SPOTS.map(([p, x, y, label]) => (
+                <button key={label} role="radio" aria-checked={pos === p} className={`pp-spot ${pos === p ? "on" : ""}`} style={{ left: `${x}%`, top: `${y}%` }} onClick={() => { play("click"); setPos(p); }}>{label}</button>
+              ))}
+            </div>
+            <div>
+              <p className="wiz-label">{POSITIONS[pos].label} · Estilo de juego</p>
+              <div className="arche-grid">{E.ARCHETYPES[role].map((a) => <button key={a.id} className={`arche ${arche === a.id ? "on" : ""}`} onClick={() => { play("click"); setArche(a.id); }}><b>{a.name}</b><span className="muted small">{a.desc}</span></button>)}</div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {step === 3 && (
+        <section className="card wiz-card">
+          <p className="wiz-label">¿Dónde debutás?</p>
+          <div className="offers">
+            {offers.map((c) => (
+              <button key={c} className={`offer ${club === c ? "on" : ""}`} onClick={() => { play("click"); setClub(c); }}>
+                <Crest club={c} size={52} /><span className="offer-name">{clubName(c)}</span><span className="muted small">{LEAGUES[clubInfo(c).league].name}</span>
+              </button>
+            ))}
+          </div>
+          <p className="wiz-label">Informe del ojeador</p>
+          <div className={`talent-card ${t ? `t-${t.id}` : ""}`}>
+            {!t ? (
+              <>
+                <div className={`dice ${rolling ? "rolling" : ""}`} aria-hidden>{["⚽", "★", "?", "!"][face]}</div>
+                <p className="muted small" style={{ margin: 0 }}>El talento no se elige: lo decide la suerte. Puede salir un jugador de oficio… o un fenómeno.</p>
+                <button className="btn btn-primary" onClick={() => roll()} disabled={rolling}>{rolling ? "Mirando videos…" : "Ver mi potencial"}</button>
+              </>
+            ) : (
+              <>
+                <Stars n={t.stars} />
+                <b className="talent-name">{t.name}</b>
+                <span className="muted small">{t.desc}</span>
+                {t.id !== "fenomeno" && nextCost !== null && (
+                  balance >= nextCost
+                    ? <button className="btn btn-ghost" onClick={() => roll(true)}>Pedir otro informe · ★ {nextCost}</button>
+                    : <span className="muted small">Otro informe cuesta ★ {nextCost}: te faltan {nextCost - balance}. Ganalos en los retos del día.</span>
+                )}
+                {nextCost !== null && <span className="muted small">Tu saldo: ★ {balance}</span>}
+                <span className="muted small">Si rendís muy bien de joven, el potencial puede explotar y subir de categoría.</span>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      <div className="wiz-nav">
+        {step > 0 ? <button className="btn btn-ghost" onClick={() => setStep(step - 1)}>Volver</button> : <span />}
+        {step < 3 ? (
+          <button className="btn btn-primary" disabled={!canNext} onClick={() => { play("click"); setStep(step + 1); setMaxStep((m) => Math.max(m, step + 1)); }}>{canNext ? "Siguiente" : "Escribí tu nombre"}</button>
+        ) : (
+          <button className="btn btn-primary" disabled={!ready} onClick={() => { play("win"); write("career:scout", null); onCreate(E.newCareer({ name, nick, nationality: nat, position: pos, archetype: arche, foot, number: num, age, club: club!, repBonus: bonus, talent: talent! }, R)); }}>
+            {ready ? "Firmar mi primer contrato" : !club ? "Elegí tu club" : "Pedí el informe del ojeador"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 /* ================= Centro de la carrera ================= */
+
+/** Ficha del jugador: nivel grande, club, país, número y puesto, edad y valor; números de la carrera y vitrina. */
+function PlayerCard({ s }: { s: CareerState }) {
+  const team = E.myTeam(s);
+  const [c1, c2] = clubColors(s.club);
+  const r = E.role(s);
+  const t = E.talentOf(s);
+  const nat = NATIONS[s.nationality];
+  const trophies = [...new Set([...s.trophies, ...s.awards].map((x) => x.replace(/ \d{4}.*$/, "")))].slice(-10);
+  const stats: [string, number][] = r === "ARQ" ? [["PJ", s.totals.pj], ["VALLAS", s.totals.cleanSheets], ["PEN. ATAJ.", s.totals.penSaves]]
+    : r === "DEF" ? [["PJ", s.totals.pj], ["VALLAS", s.totals.cleanSheets], ["GLS", s.totals.goals]]
+    : [["PJ", s.totals.pj], ["GLS", s.totals.goals], ["AST", s.totals.assists]];
+  return (
+    <section className="pcard" style={{ "--c1": c1, "--c2": c2 } as React.CSSProperties}>
+      <div className="pcard-top">
+        <div className={`pcard-ovr ${s.ovr >= 85 ? "gold" : s.ovr >= 75 ? "silver" : ""}`}><span>NIVEL</span><b>{s.ovr}</b></div>
+        <div className="pcard-id">
+          <div className="pcard-chips">
+            <span className="pchip">{nat?.flag} {s.nationality}</span>
+            <span className="pchip accent">#{s.number} {s.position}</span>
+            <span className="pchip" title={t.desc}>{"★".repeat(t.stars)}</span>
+          </div>
+          <div className="pcard-name">{s.nick ? `“${s.nick}”` : s.name}</div>
+          <div className="pcard-club"><Crest club={team} size={26} /> <b>{clubName(team)}</b></div>
+        </div>
+        <div className="pcard-side">
+          <div><span>EDAD</span><b>{s.age}</b></div>
+          <div><span>VALOR</span><b>{E.fmtValue(E.marketValue(s))}</b></div>
+        </div>
+      </div>
+      <div className="pcard-stats">
+        {stats.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
+        {s.caps > 0 && <div><span>{nat?.flag} SELECCIÓN</span><b>{s.caps}<small> PJ</small></b></div>}
+      </div>
+      <div className="pcard-meters">
+        {([["FORMA", s.form], ["CONFIANZA DT", s.confidence], ["FAMA", s.fame]] as [string, number][]).map(([k, v]) => (
+          <div key={k} className="pmeter"><span>{k}</span><i><em style={{ width: `${v}%` }} className={v < 35 ? "low" : v > 70 ? "high" : ""} /></i></div>
+        ))}
+      </div>
+      {trophies.length > 0 && <div className="pcard-trophies">{trophies.map((x) => <span key={x} title={x}><TrophyIcon name={x} size={38} /></span>)}</div>}
+    </section>
+  );
+}
+
+/** Línea de tiempo por edad: una fila por temporada con club, nivel y números; la actual queda "en curso". */
+function Timeline({ s }: { s: CareerState }) {
+  const r = E.role(s);
+  if (!s.history.length && s.phase === "retired") return null;
+  const g = (h: { goals: number; cleanSheets: number }) => (r === "ARQ" || r === "DEF" ? h.cleanSheets : h.goals);
+  const a = (h: { goals: number; assists: number }) => (r === "ARQ" ? h.goals : h.assists);
+  const ovrClass = (o?: number) => (o === undefined ? "" : o >= 85 ? "o-gold" : o >= 75 ? "o-silver" : o >= 65 ? "o-bronze" : "o-low");
+  return (
+    <section className="tline">
+      <div className="tline-head"><span>EDAD</span><span>CLUB</span><span>NIVEL</span><span>PJ</span><span>{r === "ARQ" || r === "DEF" ? "VI" : "GLS"}</span><span>{r === "ARQ" ? "GLS" : "AST"}</span></div>
+      {s.history.map((h, k) => {
+        const moved = k > 0 && s.history[k - 1].club !== h.club;
+        const [c1] = clubColors(h.club);
+        return (
+          <div key={h.season} className="tline-row">
+            <span className="tline-age" style={{ background: c1 }}>{h.age ?? "–"}</span>
+            <span className="tline-club">{moved && <span className="tline-arrow">↳</span>}<Crest club={h.club} size={22} />
+              <span className="tline-cn"><b>{clubName(h.club)}</b>{[...E.seasonTitlesOf(s, h), ...h.awards].length > 0 && <span className="tline-tr">{[...E.seasonTitlesOf(s, h), ...h.awards].slice(0, 6).map((x) => <TrophyIcon key={x} name={x} size={18} />)}</span>}</span></span>
+            <span className={`tline-ovr ${ovrClass(h.ovr)}`}>{h.ovr ?? "–"}</span>
+            <span>{h.pj}</span><span>{g(h)}</span><span>{a(h)}</span>
+          </div>
+        );
+      })}
+      {s.phase !== "retired" && (
+        <div className="tline-row now">
+          <span className="tline-age">{s.age}</span>
+          <span className="tline-club"><Crest club={s.club} size={22} /><span className="tline-cn"><b>{clubName(s.club)}</b><span className="muted small">Temporada en curso</span></span></span>
+          <span className={`tline-ovr ${ovrClass(s.ovr)}`}>{s.ovr}</span>
+          <span>{s.stats.pj}</span><span>{g(s.stats)}</span><span>{a(s.stats)}</span>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Bar({ label, v, icon }: { label: string; v: number; icon: string }) {
   return (
@@ -232,34 +353,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
 
   return (
     <div className="career">
-      <section className="career-head" style={{ "--club": c1 } as React.CSSProperties}>
-        <Kit club={team} label={s.number} size={88} />
-        <div className="ch-main">
-          <div className="ch-name">{s.nick ? `“${s.nick}”` : s.name}</div>
-          {s.nick && <div className="ch-real">{s.name}</div>}
-          <div className="ch-sub"><Crest club={s.club} size={20} /> {clubName(s.club)} · {POSITIONS[s.position]?.label} · {NATIONS[s.nationality]?.flag ?? COUNTRIES[s.nationality]?.flag} · {s.age} años</div>
-          <div className="ch-season">Temporada {s.season} ({E.currentYear(s)}) · {lg.name} · <Stars n={t.stars} /></div>
-        </div>
-        <div className="ovr"><b>{s.ovr}</b><span>NIVEL</span></div>
-      </section>
-
-      <div className="bars">
-        <Bar label="Forma" v={s.form} icon="💪" />
-        <Bar label="Confianza DT" v={s.confidence} icon="🧢" />
-        <Bar label="Fama" v={s.fame} icon="📣" />
-      </div>
-      <div className="career-mini">
-        <span>🏟️ {s.totals.pj} PJ</span>
-        {r === "ARQ" ? <><span>🧤 {plural(s.totals.cleanSheets, "valla invicta", "vallas invictas")}</span><span>🥅 {plural(s.totals.penSaves, "penal atajado", "penales atajados")}</span></> : null}
-        {r === "DEF" ? <><span>🛡️ {plural(s.totals.cleanSheets, "valla invicta", "vallas invictas")}</span><span>⚽ {plural(s.totals.goals, "gol", "goles")}</span></> : null}
-        {r === "MED" ? <><span>🅰️ {plural(s.totals.assists, "asistencia", "asistencias")}</span><span>⚽ {plural(s.totals.goals, "gol", "goles")}</span></> : null}
-        {r === "DEL" ? <><span>⚽ {plural(s.totals.goals, "gol", "goles")}</span><span>🅰️ {s.totals.assists}</span></> : null}
-        <span>🏆 {s.trophies.length}</span>
-        {s.awards.length > 0 && <span>🏅 {s.awards.length}</span>}
-        <span>💰 {s.money >= 1000 ? `${(s.money / 1000).toFixed(1)} M` : `${s.money} mil`} USD</span>
-        {s.caps > 0 && <span>{NATIONS[s.nationality]?.flag} {s.caps} PJ · {s.natGoals} G</span>}
-      </div>
-
+      <PlayerCard s={s} />
       {s.phase !== "retired" && <PaceSwitch s={s} save={save} />}
       {s.phase !== "match" && s.phase !== "national" && s.phase !== "retired" && <DorsalChange s={s} save={save} />}
 
@@ -308,26 +402,8 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
           <ul className="fx-list">{s.fixtures.filter((f) => f.result).slice().reverse().map((f) => <FxRow key={f.id} f={f} />)}</ul>
         </details>
       )}
-      {s.history.length > 0 && (
-        <details className="history">
-          <summary>Historial de temporadas</summary>
-          <div className="table-scroll">
-            <table className="table">
-              <thead><tr><th>Año</th><th className="name">Club</th><th>PJ</th><th>{r === "ARQ" || r === "DEF" ? "VI" : "G"}</th><th>{r === "ARQ" ? "G" : "A"}</th><th>Nota</th><th>Pos.</th></tr></thead>
-              <tbody>
-                {s.history.map((h) => (
-                  <tr key={h.season}>
-                    <td>{h.year}</td>
-                    <td className="name"><Crest club={h.club} size={18} /> {clubName(h.club)} {[...E.seasonTitlesOf(s, h), ...h.awards].slice(0, 4).map((x) => <TrophyIcon key={x} name={x} size={16} />)}</td>
-                    <td>{h.pj}</td><td>{r === "ARQ" || r === "DEF" ? h.cleanSheets : h.goals}</td><td>{r === "ARQ" ? h.goals : h.assists}</td><td>{h.avg}</td><td>{h.place}º</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      )}
-      <Link className="link-btn" href="/vitrina" style={{ display: "inline-block", marginTop: 10 }}>🏆 Ver todos los logros posibles</Link>
+      <Timeline s={s} />
+      <Link className="link-btn" href="/vitrina" style={{ display: "inline-block", marginTop: 10 }}>Ver todos los logros posibles</Link>
       {(s.trophies.length > 0 || s.awards.length > 0) && (
         <details className="history">
           <summary>Vitrina ({s.trophies.length} títulos · {s.awards.length} premios)</summary>
@@ -764,7 +840,7 @@ function AgentButton({ s, save }: { s: CareerState; save: (s: CareerState) => vo
 
 const AGENT_COST = 60;
 const AGENT_COST_SIGNED = 50;
-const TAG: Record<string, string> = { agente: "🤝 Tu representante", arabia: "💰 Oferta millonaria", vuelta: "🏠 Volver a casa", salto: "🚀 Salto de calidad", gigante: "🌟 Un gigante te quiere" };
+const TAG: Record<string, string> = { agente: "Tu representante", arabia: "Oferta millonaria", vuelta: "Volver a casa", salto: "Salto de calidad", gigante: "Un gigante te quiere" };
 
 function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void }) {
   const h = s.history[s.history.length - 1];
@@ -813,15 +889,17 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
         <h3 className="offers-title">Ofertas para la próxima temporada</h3>
         <div className="offers">
           <button className="offer on" onClick={() => { play("click"); save(E.startNextSeason(s, null, R)); }}>
-            <Crest club={s.club} size={46} /><span className="offer-name">Quedarme en {clubName(s.club)}</span><span className="muted small">{s.nextIntl ? `Jugás ${s.nextIntl}` : "Más confianza del DT"}</span>
+            <span className="offer-kicker">Quedarse en</span><span className="offer-name">{clubName(s.club)}</span><Crest club={s.club} size={64} />
+            <span className="offer-meta">{LEAGUES[E.leagueOfState(s).id]?.name} · {s.nextIntl ? `Jugás ${s.nextIntl}` : "Más confianza del DT"}</span>
           </button>
           {(s.offers ?? []).map((o: Offer) => (
             <button key={o.club} className={`offer ${o.tag ? `tag-${o.tag}` : ""}`} onClick={() => { play("win"); save(E.startNextSeason(s, o, R)); }}>
               {o.tag && <span className="offer-tag">{TAG[o.tag]}</span>}
-              <Crest club={o.club} size={46} />
-              <span className="offer-name">{o.club}</span>
-              <span className="muted small">{LEAGUES[clubInfo(o.club).league].name} · fuerza {clubInfo(o.club).strength}</span>
-              <span className="offer-salary">💰 {o.salary >= 1000 ? `${(o.salary / 1000).toFixed(1)} M` : `${o.salary} mil`} USD/partido</span>
+              <span className="offer-kicker">Fichar por</span>
+              <span className="offer-name">{clubName(o.club)}</span>
+              <Crest club={o.club} size={64} />
+              <span className="offer-meta">{LEAGUES[clubInfo(o.club).league].name} · {NATIONS[LEAGUES[clubInfo(o.club).league].country]?.flag ?? ""} {LEAGUES[clubInfo(o.club).league].country}</span>
+              <span className="offer-salary">{o.salary >= 1000 ? `${(o.salary / 1000).toFixed(1)} M` : `${o.salary} mil`} USD por partido</span>
             </button>
           ))}
         </div>

@@ -7,6 +7,7 @@ import { LEAGUES, NATIONS, clubInfo } from "@/lib/career/world";
 import { POSITIONS } from "@/lib/game/meta";
 import { clubStyle } from "@/lib/clubs";
 import { Crest } from "../art/Crest";
+import { clubName } from "@/lib/clubs";
 import { Kit } from "../art/Kit";
 import { Badge } from "./Badge";
 import { CareerCard } from "./CareerCard";
@@ -90,6 +91,35 @@ export function CareerJourney({ s, demo = false }: { s: CareerState; demo?: bool
         <div className="gold"><b><CountUp to={s.trophies.length} /></b><span>títulos</span></div>
         <div className="gold"><b><CountUp to={s.awards.length} /></b><span>premios</span></div>
         <div><b><CountUp to={s.caps} /></b><span>con {NATIONS[s.nationality]?.name ?? "la selección"}</span></div>
+      </section>
+
+      {/* 2b. Un club, una tarjeta: tus números y lo que ganaste ahí */}
+      <section className="j-clubs">
+        {[...new Set(s.history.map((h) => h.club))].map((club) => {
+          const hs = s.history.filter((h) => h.club === club);
+          const [a, b] = colorsOf(club);
+          const tot = hs.reduce((x, y) => ({ pj: x.pj + y.pj, g: x.g + y.goals, as: x.as + y.assists, cs: x.cs + y.cleanSheets }), { pj: 0, g: 0, as: 0, cs: 0 });
+          const won = [...new Set(hs.flatMap((h) => [...seasonTitlesOf(s, h)]).map((x) => x.replace(/ \d{4}.*$/, "")))];
+          return (
+            <div key={club} className="j-club" style={{ "--a": a, "--b": b } as React.CSSProperties}>
+              <span className="j-club-mark" aria-hidden><Crest club={club} size={220} /></span>
+              <Crest club={club} size={58} />
+              <b className="j-club-name">{clubName(club)}</b>
+              <span className="j-club-years">{hs[0].year}{hs.length > 1 ? `–${hs[hs.length - 1].year}` : ""}</span>
+              <div className="j-club-stats"><div><span>PJ</span><b>{tot.pj}</b></div><div><span>{defensive ? "VI" : "GLS"}</span><b>{defensive ? tot.cs : tot.g}</b></div><div><span>AST</span><b>{tot.as}</b></div></div>
+              {won.length > 0 && <div className="j-club-tr">{won.slice(0, 6).map((x) => <span key={x} title={x}><TrophyIcon name={x} size={34} /></span>)}</div>}
+            </div>
+          );
+        })}
+        {s.caps > 0 && (
+          <div className="j-club nat" style={{ "--a": colorsOf(NATIONS[s.nationality]?.team ?? "")[0], "--b": colorsOf(NATIONS[s.nationality]?.team ?? "")[1] } as React.CSSProperties}>
+            <span className="j-club-flag">{NATIONS[s.nationality]?.flag}</span>
+            <b className="j-club-name">{NATIONS[s.nationality]?.name}</b>
+            <span className="j-club-years">Selección</span>
+            <div className="j-club-stats"><div><span>PJ</span><b>{s.caps}</b></div><div><span>GLS</span><b>{s.natGoals}</b></div></div>
+            {(() => { const nt = s.trophies.filter((x) => / con /.test(x)).map((x) => x.replace(/ \d{4}.*$/, "")); return nt.length ? <div className="j-club-tr">{[...new Set(nt)].map((x) => <span key={x} title={x}><TrophyIcon name={x} size={34} /></span>)}</div> : null; })()}
+          </div>
+        )}
       </section>
 
       {/* 3. Recorrido por capítulos */}

@@ -1404,3 +1404,11 @@ export function seasonTitlesOf(s: CareerState, h: SeasonLine): string[] {
   return [...h.titles, ...extra];
 }
 export const repToBonus = (rep: number) => Math.min(5, Math.floor(rep / 60));
+
+/** Valor de mercado estimado (en millones de euros): nivel, edad y fama. */
+export function marketValue(s: { ovr: number; age: number; fame: number }): number {
+  const base = 0.35 * Math.exp((s.ovr - 58) / 7.2);
+  const age = s.age <= 21 ? 1.35 : s.age <= 24 ? 1.2 : s.age <= 28 ? 1 : s.age <= 31 ? 0.7 : s.age <= 33 ? 0.45 : 0.25;
+  return Math.max(0.1, base * age * (1 + s.fame / 180));
+}
+export const fmtValue = (m: number) => (m >= 1 ? `€${m >= 10 ? Math.round(m) : m.toFixed(1)}M` : `€${Math.round(m * 1000)}K`);
