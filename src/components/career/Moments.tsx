@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { makeQuestion, type Question } from "@/lib/career/trivia";
 import { favoriteShot, keeperRead, type MomentKind, type ShotKind, type ShotRecord } from "@/lib/career/engine";
 import { play } from "@/lib/sound";
+import { GameIcon, Ico } from "../GameIcon";
 import { GoalScene, keeperKitOf, kitOf, PitchBall, PitchScene, PlayerToken, type GoalZone, type KeeperPlace } from "./Scenes";
 
 export interface MomentProps {
@@ -26,27 +27,27 @@ const SHOT_LABEL: Record<string, string> = {
 };
 /** Identidad de cada jugada: color, ícono y nombre corto para reconocerla al instante. */
 export const MOMENT_LOOK: Record<string, { icon: string; label: string; color: string; verb: string }> = {
-  penalty: { icon: "🎯", label: "Penal", color: "#ef4444", verb: "Elegí y pateá" },
-  "penalty-save": { icon: "🧤", label: "Atajá el penal", color: "#f97316", verb: "Elegí el lado y volá" },
-  freekick: { icon: "🧱", label: "Tiro libre", color: "#a855f7", verb: "Elegí y pateá" },
-  "freekick-save": { icon: "🧤", label: "Tiro libre en contra", color: "#8b5cf6", verb: "Cubrí un palo" },
-  placement: { icon: "🏃", label: "Mano a mano", color: "#06b6d4", verb: "Elegí cómo definir" },
-  corner: { icon: "🚩", label: "Córner", color: "#eab308", verb: "Elegí a dónde tirarlo" },
-  header: { icon: "🗣️", label: "Cabezazo", color: "#84cc16", verb: "Elegí a dónde cabecear" },
-  pass: { icon: "👟", label: "Pase gol", color: "#3b82f6", verb: "Tocá al libre" },
-  intercept: { icon: "🛡️", label: "Anticipo", color: "#14b8a6", verb: "Tocá al que va a recibir" },
-  tackle: { icon: "🦵", label: "Cruce", color: "#10b981", verb: "Barré a tiempo" },
-  save: { icon: "🧤", label: "Atajada", color: "#f59e0b", verb: "Volá a tiempo" },
-  finish: { icon: "⚽", label: "Definición", color: "#22c55e", verb: "Pateá a tiempo" },
-  trivia: { icon: "🧠", label: "Lectura de juego", color: "#ec4899", verb: "Respondé rápido" },
-  ttt: { icon: "❌", label: "Tateti táctico", color: "#f43f5e", verb: "Hacé tres en línea" },
+  penalty: { icon: "mo-penalty", label: "Penal", color: "#ef4444", verb: "Elegí y pateá" },
+  "penalty-save": { icon: "mo-save", label: "Atajá el penal", color: "#f97316", verb: "Elegí el lado y volá" },
+  freekick: { icon: "mo-freekick", label: "Tiro libre", color: "#a855f7", verb: "Elegí y pateá" },
+  "freekick-save": { icon: "mo-save", label: "Tiro libre en contra", color: "#8b5cf6", verb: "Cubrí un palo" },
+  placement: { icon: "mo-placement", label: "Mano a mano", color: "#06b6d4", verb: "Elegí cómo definir" },
+  corner: { icon: "mo-corner", label: "Córner", color: "#eab308", verb: "Elegí a dónde tirarlo" },
+  header: { icon: "mo-header", label: "Cabezazo", color: "#84cc16", verb: "Elegí a dónde cabecear" },
+  pass: { icon: "mo-pass", label: "Pase gol", color: "#3b82f6", verb: "Tocá al libre" },
+  intercept: { icon: "mo-intercept", label: "Anticipo", color: "#14b8a6", verb: "Tocá al que va a recibir" },
+  tackle: { icon: "mo-tackle", label: "Cruce", color: "#10b981", verb: "Barré a tiempo" },
+  save: { icon: "mo-save", label: "Atajada", color: "#f59e0b", verb: "Volá a tiempo" },
+  finish: { icon: "mo-finish", label: "Definición", color: "#22c55e", verb: "Pateá a tiempo" },
+  trivia: { icon: "mo-trivia", label: "Lectura de juego", color: "#ec4899", verb: "Respondé rápido" },
+  ttt: { icon: "mo-ttt", label: "Tateti táctico", color: "#f43f5e", verb: "Hacé tres en línea" },
 };
 function MomentHead({ kind, chips = [] }: { kind: string; chips?: (string | false | null | undefined)[] }) {
   const L = MOMENT_LOOK[kind] ?? MOMENT_LOOK.finish;
   const list = chips.filter(Boolean) as string[];
   return (
     <div className="mhead" style={{ "--mk": L.color } as React.CSSProperties}>
-      <div className="mhead-bar"><span className="mhead-icon">{L.icon}</span><span className="mhead-label">{L.label}</span><span className="mhead-verb">{L.verb}</span></div>
+      <div className="mhead-bar"><span className="mhead-icon"><Ico id={L.icon} size={20} /></span><span className="mhead-label">{L.label}</span><span className="mhead-verb">{L.verb}</span></div>
       {list.length > 0 && <div className="mhead-chips">{list.map((c) => <span key={c}>{c}</span>)}</div>}
     </div>
   );
@@ -59,9 +60,9 @@ function Scouted({ kind, shots }: { kind: ShotKind; shots?: Record<string, strin
   const f = favoriteShot(shots?.[kind]);
   if (!f) return null;
   void KIND_LABEL;
-  return <p className="scouted">📋 Te leen: {f.count} de {f.of} {SHOT_LABEL[f.choice] ?? f.choice}</p>;
+  return <p className="scouted"><Ico id="ojeador" />Te leen: {f.count} de {f.of} {SHOT_LABEL[f.choice] ?? f.choice}</p>;
 }
-const ReadNote = ({ on }: { on: boolean }) => (on ? <p className="scouted read">🧤 ¡Te la leyó! Ya sabía a dónde ibas a patear.</p> : null);
+const ReadNote = ({ on }: { on: boolean }) => (on ? <p className="scouted read"><Ico id="mo-save" />¡Te la leyó! Ya sabía a dónde ibas a patear.</p> : null);
 const clamp01 = (x: number) => Math.max(0.03, Math.min(0.97, x));
 const finish = (ok: boolean, onDone: (ok: boolean) => void, delay = 1300) => {
   play(ok ? "hit" : "near");
@@ -108,7 +109,7 @@ function AimBar({ d, bonus, cta, label = "Soltá en la zona verde", onHit }: { d
     </>
   );
 }
-const Quality = ({ q, good = "🎯 Le pegaste justo.", bad = "😬 Le pegaste mal." }: { q: boolean | null; good?: string; bad?: string }) =>
+const Quality = ({ q, good = "Le pegaste justo.", bad = "Le pegaste mal." }: { q: boolean | null; good?: string; bad?: string }) =>
   q === null ? null : <p className={`aim-note ${q ? "ok" : "bad"}`}>{q ? good : bad}</p>;
 
 /* ---------- Penal: patear ---------- */
@@ -145,10 +146,10 @@ export function PenaltyShoot({ d, bonus, onDone, shots, fame = 50, rival, title 
     setTimeout(() => { setRes(ok); setRead(guessed && !ok); finish(ok, (o) => onDone(o, { kind: "penalty", choice: z }), guessed && !ok ? 1700 : 650); }, 600);
   };
   const choose = (z: Zone) => { if (!aim) { play("click"); setAim(z); } };
-  const OPTS: [Zone, string][] = [["TL", "↖ Ángulo"], ["CH", "🥄 Picar"], ["TR", "Ángulo ↗"], ["BL", "↙ Abajo"], ["C", "● Medio"], ["BR", "Abajo ↘"]];
+  const OPTS: [Zone, string][] = [["TL", "↖ Ángulo"], ["CH", "Picar"], ["TR", "Ángulo ↗"], ["BL", "↙ Abajo"], ["C", "● Medio"], ["BR", "Abajo ↘"]];
   return (
     <div className="moment">
-      <MomentHead kind="penalty" chips={[title !== "¡Penal!" && title.replace(/:.*/, ""), showHint && `👀 Se tira a ${side2(tendency)}`]} />
+      <MomentHead kind="penalty" chips={[title !== "¡Penal!" && title.replace(/:.*/, ""), showHint && `Se tira a ${side2(tendency)}`]} />
       <Scouted kind="penalty" shots={shots} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} keeper={keeper} ball={shot ?? undefined} result={res} keeperColor={keeperKitOf(rival)} aim={aim && !shot ? aim : undefined}
         targets={aim ? undefined : ["TL", "CH", "TR", "BL", "C", "BR"]} onTarget={choose} />
@@ -195,14 +196,14 @@ export function PenaltySave({ d, bonus, onDone, team, title = "Penal en contra" 
   const pick = (k: "L" | "C" | "R") => { if (!side) { play("click"); setSide(k); } };
   return (
     <div className="moment">
-      <MomentHead kind="penalty-save" chips={[title !== "Penal en contra" && title.replace(/:.*/, ""), `🦶 ${shooter.foot === "zurdo" ? "Zurdo" : "Derecho"}`, bonus > 0 && `👀 Suele ir a tu ${shooter.fav === "L" ? "izquierda" : "derecha"}`]} />
+      <MomentHead kind="penalty-save" chips={[title !== "Penal en contra" && title.replace(/:.*/, ""), `${shooter.foot === "zurdo" ? "Zurdo" : "Derecho"}`, bonus > 0 && `Suele ir a tu ${shooter.fav === "L" ? "izquierda" : "derecha"}`]} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} cheer={res === null ? null : !res} keeper={dive ?? "idle"} ball={ball} result={res} keeperColor={keeperKitOf(team)} />
-      <Quality q={q} good="⚡ Reaccionaste a tiempo." bad="🐢 Saliste tarde." />
+      <Quality q={q} good="Reaccionaste a tiempo." bad="Saliste tarde." />
       {!side ? (
         <div className="zone-grid three">
           <button className="btn zone-btn" onClick={() => pick("L")}>⬅ Izquierda</button>
           <button className="btn zone-btn" onClick={() => pick("C")}>Me quedo</button>
-          <button className="btn zone-btn" onClick={() => pick("R")}>Derecha ➡</button>
+          <button className="btn zone-btn" onClick={() => pick("R")}>Derecha →</button>
         </div>
       ) : <AimBar d={d} bonus={bonus} cta="¡Volar!" label="Reflejo: soltá en verde" onHit={(g) => go(side, g)} />}
     </div>
@@ -257,7 +258,7 @@ export function FreeKick({ d, bonus, foot, onDone, shots, fame = 50, rival, team
   };
   return (
     <div className="moment">
-      <MomentHead kind="freekick" chips={[`🧤 Cargado a ${side2(keeperSide)}`]} />
+      <MomentHead kind="freekick" chips={[`Cargado a ${side2(keeperSide)}`]} />
       <Scouted kind="freekick" shots={shots} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} keeper={shownKeeper ?? "idle"} place={shownKeeper ? undefined : { x: keeperSide === "L" ? 88 : 112, y: 82 }} ball={shownKeeper && choice ? choice : undefined}
         wall wallJump={jumped} wallKit={kitOf(rival)} result={res} keeperColor={keeperKitOf(rival)} />
@@ -302,14 +303,14 @@ export function FreeKickSave({ d, bonus, onDone, team, rival }: MomentProps) {
   const ball: Zone = target === "far" ? "TR" : target === "wall" ? "TL" : "BL";
   return (
     <div className="moment">
-      <MomentHead kind="freekick-save" chips={[`🦶 ${shooterFoot === "zurdo" ? "Zurdo" : "Derecho"}`]} />
+      <MomentHead kind="freekick-save" chips={[`${shooterFoot === "zurdo" ? "Zurdo" : "Derecho"}`]} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} cheer={res === null ? null : !res} keeper={pick === "far" ? "R" : pick === "wall" || pick === "under" ? "L" : "idle"} ball={pick ? ball : undefined} wall wallKit={kitOf(team)} result={res} keeperColor={keeperKitOf(team)} />
-      <Quality q={q} good="⚡ Reaccionaste a tiempo." bad="🐢 Saliste tarde." />
+      <Quality q={q} good="Reaccionaste a tiempo." bad="Saliste tarde." />
       {!cover ? (
         <div className="zone-grid three">
-          <button className="btn zone-btn" onClick={() => { play("click"); setCover("wall"); }}>🧱 Palo barrera</button>
+          <button className="btn zone-btn" onClick={() => { play("click"); setCover("wall"); }}>Palo barrera</button>
           <button className="btn zone-btn" onClick={() => { play("click"); setCover("under"); }}>⬇ Abajo</button>
-          <button className="btn zone-btn" onClick={() => { play("click"); setCover("far"); }}>Mi palo ➡</button>
+          <button className="btn zone-btn" onClick={() => { play("click"); setCover("far"); }}>Mi palo →</button>
         </div>
       ) : <AimBar d={d} bonus={bonus} cta="¡Volar!" label="Reflejo: soltá en verde" onHit={(g) => go(cover, g)} />}
     </div>
@@ -352,17 +353,17 @@ export function Placement({ d, bonus, onDone, shots, fame = 50, rival, team }: M
     : res ? FINISH_TO[choice] : undefined;
   return (
     <div className="moment">
-      <MomentHead kind="placement" chips={[`🧤 ${st.chip}`]} />
+      <MomentHead kind="placement" chips={[`${st.chip}`]} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} run place={place} ball={target} ballFrom={[100, 128]} result={res} keeperColor={keeperKitOf(rival)} />
       <Scouted kind="placement" shots={shots} />
       <ReadNote on={read} />
-      <Quality q={q} good="🎯 La definiste justo." bad="😬 Le pegaste mal." />
+      <Quality q={q} good="La definiste justo." bad="Le pegaste mal." />
       {!aim ? (
         <div className="zone-grid two">
           <button className="btn zone-btn" onClick={() => { play("click"); setAim("cruzado"); }}>↘ Cruzado</button>
           <button className="btn zone-btn" onClick={() => { play("click"); setAim("palo"); }}>↗ Primer palo</button>
-          <button className="btn zone-btn" onClick={() => { play("click"); setAim("vaselina"); }}>🌈 Vaselina</button>
-          <button className="btn zone-btn" onClick={() => { play("click"); setAim("gambeta"); }}>🌀 Gambeta</button>
+          <button className="btn zone-btn" onClick={() => { play("click"); setAim("vaselina"); }}>Vaselina</button>
+          <button className="btn zone-btn" onClick={() => { play("click"); setAim("gambeta"); }}>Gambeta</button>
         </div>
       ) : <AimBar d={d} bonus={bonus} cta={aim === "gambeta" ? "¡Encarar!" : "¡Definir!"} onHit={(g) => go(aim, g)} />}
     </div>
@@ -419,10 +420,10 @@ export function PassMoment({ d, bonus, onDone, mode, team, rival }: MomentProps 
 
 /* ---------- Precisión (definir, cruzar, atajar, cabecear) ---------- */
 const TIMING_LABEL: Record<string, { title: string; cta: string; desc: string; ok: string; bad: string }> = {
-  finish: { title: "Llegás al área", cta: "¡Definir!", desc: "Pateá cuando la marca esté en la zona verde.", ok: "¡GOOOL! ⚽", bad: "Afuera por poco…" },
-  tackle: { title: "Contragolpe del rival", cta: "¡Cruzar!", desc: "Tirate al piso cuando esté en la zona verde.", ok: "¡Cruce perfecto! 🛡️", bad: "Te pasó de largo…" },
-  save: { title: "Remate de cerca", cta: "¡Volar!", desc: "Estirate en el momento justo.", ok: "¡Atajadón! 🧤", bad: "Gol del rival…" },
-  header: { title: "Córner a favor", cta: "¡Cabezazo!", desc: "Saltá cuando la marca esté en la zona verde.", ok: "¡GOL DE CABEZA! ⚽", bad: "Se fue alto…" },
+  finish: { title: "Llegás al área", cta: "¡Definir!", desc: "Pateá cuando la marca esté en la zona verde.", ok: "¡GOOOL!", bad: "Afuera por poco…" },
+  tackle: { title: "Contragolpe del rival", cta: "¡Cruzar!", desc: "Tirate al piso cuando esté en la zona verde.", ok: "¡Cruce perfecto!", bad: "Te pasó de largo…" },
+  save: { title: "Remate de cerca", cta: "¡Volar!", desc: "Estirate en el momento justo.", ok: "¡Atajadón!", bad: "Gol del rival…" },
+  header: { title: "Córner a favor", cta: "¡Cabezazo!", desc: "Saltá cuando la marca esté en la zona verde.", ok: "¡GOL DE CABEZA!", bad: "Se fue alto…" },
 };
 export function TimingMoment({ kind, d, bonus, onDone, team, rival }: MomentProps & { kind: string }) {
   const [pos, setPos] = useState(0);
@@ -511,7 +512,7 @@ export function HeaderMoment({ d, bonus, onDone, rival, team }: MomentProps) {
   const st = useMemo(() => HEAD_SETUPS[Math.floor(Math.random() * HEAD_SETUPS.length)], []);
   const from = useMemo(() => {
     const r = Math.random();
-    return r < 0.55 ? "🚩 Córner de un compañero" : r < 0.85 ? "🧱 Tiro libre lateral" : "↗ Centro desde la derecha";
+    return r < 0.55 ? "Córner de un compañero" : r < 0.85 ? "Tiro libre lateral" : "↗ Centro desde la derecha";
   }, []);
   const [aim, setAim] = useState<keyof typeof st.odds | null>(null);
   const [q, setQ] = useState<boolean | null>(null);
@@ -527,9 +528,9 @@ export function HeaderMoment({ d, bonus, onDone, rival, team }: MomentProps) {
   };
   return (
     <div className="moment">
-      <MomentHead kind="header" chips={[from, `🧤 ${st.chip}`]} />
+      <MomentHead kind="header" chips={[from, `${st.chip}`]} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} small place={st.place as KeeperPlace} ball={ball} ballFrom={[60, 100]} result={res} keeperColor={keeperKitOf(rival)} />
-      <Quality q={q} good="💪 Saltaste justo." bad="😬 La agarraste mal." />
+      <Quality q={q} good="Saltaste justo." bad="La agarraste mal." />
       {!aim ? (
         <div className="zone-grid three">
           <button className="btn zone-btn" onClick={() => { play("click"); setAim("piso"); }}>⬇ Al piso</button>
@@ -585,7 +586,7 @@ export function Corner({ d, bonus, onDone, team, rival }: MomentProps) {
   };
   return (
     <div className="moment">
-      <MomentHead kind="corner" chips={[`🛡️ ${st.chip}`]} />
+      <MomentHead kind="corner" chips={[`${st.chip}`]} />
       <PitchScene corner>
         {st.defs.map(([x, y], i) => <PlayerToken key={i} x={x} y={y} color={them[0]} trim={them[1]} />)}
         <PlayerToken x={50} y={5} color={keeperKitOf(rival)} />
@@ -691,7 +692,7 @@ export function TicTacToe({ onDone }: MomentProps) {
       <div className="ttt">
         {board.map((c, i) => (
           <button key={i} className={`ttt-cell ${c ? `m-${c}` : ""} ${line.includes(i) ? "win" : ""}`} disabled={!!c || asking !== null || !!done} onClick={() => { play("click"); setAsking(i); }}>
-            {c === "X" ? "⚽" : c === "O" ? "⭕" : ""}
+            {c === "X" ? <GameIcon id="gol" size={26} /> : c === "O" ? <span className="ttt-o" /> : ""}
           </button>
         ))}
       </div>

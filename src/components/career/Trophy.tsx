@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import TROPHY_PHOTOS from "@/data/trophy-photos.json";
 
 /** Íconos propios (SVG) para cada tipo de título o premio. Inspirados en los reales, sin copiar diseños oficiales. */
 export type TrophyKind =
@@ -53,7 +54,23 @@ function ribbon(name: string): [string, string] {
 const GOLD = ["#5c3d02", "#a87708", "#f2c84b", "#fff3b0", "#d9a520", "#7a5404"];
 const SILVER = ["#4b545d", "#8a96a3", "#d7dee5", "#ffffff", "#b9c3cc", "#5c6670"];
 
+/** Fotos reales de los trofeos (Wikimedia Commons, con licencia libre y su crédito en el catálogo). */
+type TrophyPhoto = { file: string; title: string; artist: string; license: string; source: string };
+const PHOTO_KEYS = Object.keys(TROPHY_PHOTOS as Record<string, TrophyPhoto>).sort((a, b) => b.length - a.length);
+export function trophyPhoto(name: string): TrophyPhoto | null {
+  const n = name.replace(/ \d{4}.*$/, "");
+  const k = PHOTO_KEYS.find((key) => n === key || n.startsWith(key + " ") || n.startsWith(key));
+  return k ? (TROPHY_PHOTOS as Record<string, TrophyPhoto>)[k] : null;
+}
+export const trophyCredits = () => Object.entries(TROPHY_PHOTOS as Record<string, TrophyPhoto>);
+
 export function TrophyIcon({ name, size = 28 }: { name: string; size?: number }) {
+  const photo = trophyPhoto(name);
+  if (photo) return <img src={`/img/trofeos/${photo.file}`} alt={name} title={name} width={size} height={Math.round(size * 1.1)} className="trophy trophy-photo" loading="lazy" draggable={false} />;
+  return <TrophySvg name={name} size={size} />;
+}
+
+function TrophySvg({ name, size = 28 }: { name: string; size?: number }) {
   const k = trophyKind(name);
   const uid = useId().replace(/:/g, "");
   const silver = ["premier", "plate", "champions", "continental", "euro", "libertadores", "america", "cup"].includes(k) || (k === "supercup" && /Recopa|Europa/.test(name));

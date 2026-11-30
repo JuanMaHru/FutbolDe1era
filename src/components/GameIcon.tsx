@@ -7,6 +7,31 @@ const I = (d: React.ReactNode, size = 22) => (
 );
 
 const PATHS: Record<string, React.ReactNode> = {
+  // ===== Jugadas del partido =====
+  // Penal: arco con la pelota en el punto.
+  "mo-penalty": <><path d="M3 13V4h18v9" /><path d="M3 7.5h18M7.5 4v9M12 4v9M16.5 4v9" strokeOpacity=".45" /><circle cx="12" cy="19" r="2.6" /><path d="M2 13h20" /></>,
+  // Guante abierto.
+  "mo-save": <><path d="M7 12V5.5a1.5 1.5 0 0 1 3 0V10M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v6M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.3 14.6a1.6 1.6 0 0 1 2.4-2L7 14" /><path d="M8 18.5h7" /></>,
+  // Barrera y pelota con comba.
+  "mo-freekick": <><circle cx="4.5" cy="19.5" r="2" /><path d="M5.5 16.5C6.5 8 13 4 20 4.5" strokeDasharray="2 2.2" /><path d="M20 4.5l-2.6-1.2M20 4.5l-2 2" /><path d="M10 14v7M13.5 14v7M17 14v7" /><circle cx="10" cy="11.8" r="1.3" /><circle cx="13.5" cy="11.8" r="1.3" /><circle cx="17" cy="11.8" r="1.3" /></>,
+  // Mano a mano: el delantero frente al arquero.
+  "mo-placement": <><path d="M3 10V3h18v7" /><circle cx="12" cy="6" r="1.5" /><path d="M7.5 8.5 10 9h4l2.5-.5M12 9v2.5" /><circle cx="12" cy="19" r="2.4" /><path d="M12 16.3v-3" strokeDasharray="1.4 1.6" /></>,
+  // Banderín de córner.
+  "mo-corner": <><path d="M5 21V3" /><path d="M5 3.5l9 3-9 3.5" /><path d="M3 21c4 0 8-2 8-6" strokeOpacity=".6" /><circle cx="17.5" cy="18" r="2.3" /></>,
+  // Cabezazo: cabeza y pelota.
+  "mo-header": <><circle cx="9" cy="10" r="4.2" /><path d="M5 21c.5-3 2-4.5 4-4.5s3.5 1.5 4 4.5" /><circle cx="17.5" cy="5.5" r="2.5" /><path d="M13.5 8.2l1.8-1.2" /></>,
+  // Pase: botín y trayectoria hacia un compañero.
+  "mo-pass": <><circle cx="5" cy="17" r="2" /><path d="M7 16l9-7" strokeDasharray="2 2" /><path d="M13.5 8.5 16.5 8.8 16 12" /><circle cx="19" cy="6" r="2" /><path d="M17.5 21c.3-2 1-3 1.5-3s1.2 1 1.5 3" /></>,
+  // Anticipo: escudo con una flecha cortada.
+  "mo-intercept": <><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" /><path d="M8 12h8" /><path d="M13.5 9.5 16 12l-2.5 2.5" /></>,
+  // Cruce: pierna barriendo hacia la pelota.
+  "mo-tackle": <><path d="M3 9c3 0 5 2 7 5l3 4h6" /><path d="M16 18v-2.5" /><circle cx="20" cy="13" r="2" /><path d="M3 21h18" strokeOpacity=".5" /></>,
+  // Definición: pelota entrando a la red.
+  "mo-finish": <><path d="M14 4h7v16h-7" /><path d="M14 8h7M14 12h7M14 16h7M17.5 4v16" strokeOpacity=".45" /><circle cx="6" cy="12" r="3" /><path d="M9.5 12H13" /><path d="M11.5 10.5 13 12l-1.5 1.5" /></>,
+  // Lectura de juego: pizarra con flechas.
+  "mo-trivia": <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7" /><circle cx="12" cy="17" r=".6" fill="currentColor" /></>,
+  // Tateti.
+  "mo-ttt": <><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /><path d="M4.5 4.5l3 3M7.5 4.5l-3 3" /><circle cx="12" cy="12" r="1.7" /><path d="M16.5 16.5l3 3M19.5 16.5l-3 3" /></>,
   // Botín.
   jugador: <><path d="M3 15.5V11l5-1 2-4h3l1 5 5.5 2.2A2.5 2.5 0 0 1 21 15.5V17H3z" /><path d="M3 17h18" /><path d="M6 17v2M10 17v2M14 17v2M18 17v2" /><path d="M10.5 9l2 .8M10 11l2.6.8" /></>,
   // Pizarra de DT con una jugada.
