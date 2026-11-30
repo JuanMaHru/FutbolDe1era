@@ -3548,6 +3548,13 @@
 ]
 },
 {
+"es": "🌐 El Modo Carrera todavía está en español: lo estamos traduciendo.",
+"kind": "jsx",
+"files": [
+"src/components/career/CareerApp.tsx"
+]
+},
+{
 "es": "Cargando tu carrera…",
 "kind": "jsx",
 "files": [
@@ -5841,6 +5848,48 @@
 "kind": "str",
 "files": [
 "src/lib/efemerides.ts"
+]
+},
+{
+"es": ";\ntype Pattern = [string, string, string];\n\nlet lang: Lang = \"es\";\nlet dict: Dict | null = null;\nlet patterns:",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
+]
+},
+{
+"es": ")._tr ? prevOrig : cur;\n  original.set(node, src);\n  if (lang === \"es\")",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
+]
+},
+{
+"es": "function translateAttrs(el: Element)",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
+]
+},
+{
+"es": ";\n    const tr = (el as unknown as",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
+]
+},
+{
+"es": ";\n    const src = store[a] !== undefined && tr[a] === v ? store[a] : v;\n    store[a] = src; originalAttr.set(el, store);\n    const t = lang === \"es\" ? src : translatePhrase(src) ?? src;\n    if (t !== v)",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
+]
+},
+{
+"es": "if (root.nodeType !== Node.ELEMENT_NODE) return;\n  const el = root as Element;\n  if (SKIP.has(el.tagName) || el.closest(\"[data-notranslate]\")) return;\n  translateAttrs(el);\n  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,",
+"kind": "jsx",
+"files": [
+"src/lib/translate-dom.ts"
 ]
 },
 {

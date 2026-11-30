@@ -16,6 +16,14 @@ for i, line in enumerate(open(os.path.join(H, "patterns.tsv")), 1):
     p = line.rstrip("\n").split("\t")
     if len(p) != 3: raise SystemExit(f"patterns.tsv:{i}: 3 columnas")
     re.compile(p[0]); pats.append(p)
+# Frases con variables (${...}) del código: se vuelven patrones; la traducción usa $1, $2…
+tpl = []
+for k in [k for k in d if "${" in k]:
+    en, pt = d.pop(k)
+    parts = re.split(r"\$\{[^}]*\}", k)
+    rx = "(.+?)".join(re.escape(x) for x in parts)
+    tpl.append([rx, en, pt])
+pats = tpl + pats
 json.dump(d, open(os.path.join(ROOT, "src/i18n/dict.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(pats, open(os.path.join(ROOT, "src/i18n/patterns.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(d), "frases,", len(pats), "patrones")

@@ -33,13 +33,6 @@ export const clubColors = (club: string): [string, string] => {
   return [a, b];
 };
 
-/** Aviso mientras el Modo Carrera se traduce (el resto del sitio ya está en inglés y portugués). */
-function LangNote() {
-  const [show, setShow] = useState(false);
-  useEffect(() => { setShow(read<string>("lang", "es") !== "es"); }, []);
-  return show ? <p className="card small lang-note">🌐 El Modo Carrera todavía está en español: lo estamos traduciendo.</p> : null;
-}
-
 export function CareerApp() {
   const [s, setS] = useState<CareerState | null | undefined>(undefined);
   const [migrated, setMigrated] = useState(false);
@@ -51,7 +44,6 @@ export function CareerApp() {
   if (s === undefined) return <div className="card muted" style={{ marginTop: 24 }}>Cargando tu carrera…</div>;
   return (
     <>
-      <LangNote />
       {!s ? <Create onCreate={save} migrated={migrated} /> : <Hub s={s} save={save} />}
     </>
   );
@@ -100,7 +92,7 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
 
   return (
     <div className="career-create">
-      <h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}>Modo <span className="hl">Carrera</span></h1>
+      <h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}><span className="hl">Modo Carrera</span></h1>
       <p className="lead">Creá tu jugador y viví toda su carrera: liga completa, copas, torneos internacionales y la selección. Los partidos importantes los jugás vos; el resto se simula pero cuenta.</p>
       <Link className="btn btn-ghost demo-btn" href="/vitrina">🏆 Ver todos los títulos, premios y logros</Link>
       <button className="btn btn-ghost demo-btn" onClick={() => { play("click"); setDemo(demo ? null : demoCareer()); }}>{demo ? "✕ Cerrar ejemplo" : "👀 Ver un final de carrera de ejemplo"}</button>
