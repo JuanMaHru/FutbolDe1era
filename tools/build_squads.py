@@ -103,8 +103,14 @@ if os.path.exists(WIKI):
         return {"GK": "ARQ", "DF": "DFC", "MF": "MC", "FW": "DC"}.get(group, "MC")
     by_name = {norm(p["name"]).strip(): p for p in players}
     replaced = 0
+    # El buscador a veces trae otro club (o la filial): el artículo tiene que compartir alguna palabra con el nombre.
+    TITLE_OK = {"Chivas": "Guadalajara"}
+    def same_club(club, title):
+        if re.search(r"\b(II|B|2|U\d\d|reserves|women)\b", title.replace("F.C.", "")): return False
+        return bool(toks(TITLE_OK.get(club, club)) & toks(title))
     for club, sq in wk["squads"].items():
         if club not in W or len(sq) < 15: continue
+        if not same_club(club, wk["titles"].get(club, "")): print("  descartado:", club, "->", wk["titles"].get(club)); continue
         S = W[club][2]
         out, used = [], set()
         for x in sq:

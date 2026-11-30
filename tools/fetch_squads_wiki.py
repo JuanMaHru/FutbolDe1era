@@ -62,7 +62,7 @@ def club_titles():
 
 FS = re.compile(r"\{\{\s*[Ff]s player\s*\|(.*?)\}\}\s*(?=\{\{|$|<|\n)", re.S)
 def parse_squad(txt):
-    m = re.search(r"\{\{\s*[Ff]s start\s*\}\}(.*?)\{\{\s*[Ff]s end\s*\}\}", txt, re.S)
+    m = re.search(r"\{\{\s*[Ff]s start[^}]*\}\}(.*?)\{\{\s*[Ff]s end", txt, re.S)
     if not m: return []
     out = []
     for line in m.group(1).splitlines():
@@ -99,6 +99,9 @@ if __name__ == "__main__":
         sq = parse_squad(wiki_raw(t))
         if sq: squads[club] = sq; all_titles |= {p["title"] for p in sq if p["title"]}
     print("clubes con plantel:", len(squads), "jugadores:", sum(len(v) for v in squads.values()), flush=True)
-    info = people(sorted(all_titles))
+    # Reutiliza lo ya descargado: solo pide a Wikidata los jugadores nuevos.
+    prev = os.path.join(H, "wiki_squads.json")
+    old = json.load(open(prev))["people"] if os.path.exists(prev) else {}
+    info = {**old, **people(sorted(t for t in all_titles if t not in old))}
     json.dump({"titles": titles, "squads": squads, "people": info}, open(os.path.join(H, "wiki_squads.json"), "w"), ensure_ascii=False)
     print("listo", flush=True)
