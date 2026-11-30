@@ -277,3 +277,5 @@ Puesto (\d+)	Spot $1	Posição $1
 ([^·]+) · ([^·]+) · ([^·]+)	$1 · $2 · $3	$1 · $2 · $3
 ([^·]+) · ([^·]+)	$1 · $2	$1 · $2
 (\d+) cartas	$1 cards	$1 cartas
+Tabla · (\d{4})	Table · $1	Tabela · $1
+Grupo ([A-Z])	Group $1	Grupo $1
