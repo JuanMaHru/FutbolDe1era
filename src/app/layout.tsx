@@ -7,6 +7,7 @@ import { TabBar } from "@/components/TabBar";
 import { CloudSync } from "@/components/Account";
 import { ADS_CLIENT, ADS_TEST } from "@/lib/ads";
 import { FONTS_URL, SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const DESCRIPTION = "Adiviná el jugador y el DT del día, competí con tus amigos y compartí tu resultado. Tu conocimiento de fútbol es tu stat.";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <TabBar />
         <CloudSync />
+        <Analytics />
       </body>
     </html>
   );
