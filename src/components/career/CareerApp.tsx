@@ -257,6 +257,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
         {s.caps > 0 && <span>{NATIONS[s.nationality]?.flag} {s.caps} PJ · {s.natGoals} G</span>}
       </div>
 
+      {s.phase !== "retired" && <PaceSwitch s={s} save={save} />}
       {s.phase !== "match" && s.phase !== "national" && s.phase !== "retired" && <DorsalChange s={s} save={save} />}
 
       {canBonus && (
@@ -656,6 +657,21 @@ function Feed({ items, title = "Lo que pasó", mini }: { items: E.FeedItem[]; ti
           <li key={k} className={`${f.us ? "us" : "them"} ${f.goal ? "goal" : ""}`}><b>{f.min}&apos;</b> {f.text}</li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Express (solo partidos clave) o Completo (todos los partidos). Se cambia cuando quieras. */
+function PaceSwitch({ s, save }: { s: CareerState; save: (s: CareerState) => void }) {
+  const full = !!s.playAll;
+  const set = (v: boolean) => { if (v === full) return; play("click"); save({ ...s, playAll: v || undefined }); };
+  return (
+    <div className="pace">
+      <div className="seg pace-seg">
+        <button className={!full ? "on" : ""} onClick={() => set(false)}>⚡ Express</button>
+        <button className={full ? "on" : ""} onClick={() => set(true)}>🎛️ Completo</button>
+      </div>
+      <span className="muted small">{full ? "Jugás todos los partidos." : "Jugás los partidos importantes; el resto se simula."} Podés cambiarlo cuando quieras.</span>
     </div>
   );
 }

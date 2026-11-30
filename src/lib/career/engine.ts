@@ -162,6 +162,8 @@ export interface CareerState {
   choices?: Record<string, number>;
   /** Cuántas veces se te presentó la oportunidad de cada decisión (para medir proporciones). */
   chances?: Record<string, number>;
+  /** Modo Completo: jugás todos los partidos. Sin definir = Express (solo los clave). */
+  playAll?: boolean;
   /** Firmaste con un representante (evento): la oferta extra cuesta menos. */
   agent?: boolean;
   /** Últimas ejecuciones en cada pelota parada (los arqueros te estudian). */
@@ -821,7 +823,8 @@ export function applyResult(s0: CareerState, idx: number, res: MatchResult, rand
   while (guard++ < 200) {
     const nx = nextFixture(s);
     if (!nx) return endSeason(s, rand, auto);
-    if (nx.fx.key && !simulateAll) break;
+    // Modo Completo: jugás todos los partidos (no solo los clave).
+    if ((nx.fx.key || s.playAll) && !simulateAll) break;
     const absent = s.injury > 0 || s.suspension > 0;
     let r = simQuick(s, nx.fx.rival, rand, absent ? "absent" : "simulate");
     if (needsPens(s, nx.fx, r)) r = { ...r, pens: shootout(s, rand() < 0.5, rand) };
@@ -830,6 +833,9 @@ export function applyResult(s0: CareerState, idx: number, res: MatchResult, rand
     if (s.phase === "season-end" || s.phase === "retired") return { ...s, autoLog: auto };
   }
   s.autoLog = auto;
+  // En Completo, entre partidos comunes no siempre hay un evento (si no, sería uno por partido).
+  const nxt = nextFixture(s);
+  if (s.playAll && nxt && !nxt.fx.key && rand() > 0.35) { s.phase = "match"; s.pendingEvent = undefined; return s; }
   s.phase = "event";
   s.pendingEvent = pickEvent(s, rand);
   return s;
