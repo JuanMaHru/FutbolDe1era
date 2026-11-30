@@ -74,7 +74,7 @@ for p in players:
     a = age(p["birth"])
     if a > 40 or a < 15: continue
     o = rating(p, S)
-    squads[w].append([p["name"], p["pos"], a, p["nat"], p["num"], o, potential(o, a, p["fame"]), p["id"]])
+    squads[w].append([p["name"], p["pos"], a, p["nat"], p["num"], o, potential(o, a, p["fame"]), p["id"], p["birth"][:10]])
 # Planteles actuales de Wikipedia (tools/wiki_squads.json): reemplazan a los de la base cuando existen.
 WIKI = os.path.join(H, "wiki_squads.json")
 if os.path.exists(WIKI):
@@ -129,7 +129,7 @@ if os.path.exists(WIKI):
             p = {"birth": birth, "fame": known["fame"] if known else max(1, info.get("fame", 1)), "val": known["val"] if known else None}
             o = rating(p, S)
             pos = known["pos"] if known else fine_pos(x["pos"], info.get("pos", []))
-            out.append([known["name"] if known else x["name"], pos, a, x["nat"] or (known or {}).get("nat", ""), x["no"], o, potential(o, a, p["fame"]), pid])
+            out.append([known["name"] if known else x["name"], pos, a, x["nat"] or (known or {}).get("nat", ""), x["no"], o, potential(o, a, p["fame"]), pid, birth if birth != "2000-07-01" else ""])
         if len(out) >= 15:
             squads[club] = out; replaced += 1
     # Quien figura en un plantel de Wikipedia no puede seguir en otro club por datos viejos de la base.

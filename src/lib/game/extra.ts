@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Player } from "./types";
 
 /**
- * Base ampliada de jugadores (Wikidata, ~2.600). Se carga aparte, solo en los juegos que la usan,
+ * Base ampliada de jugadores (Wikidata, ~2.600) + todos los de los planteles (~7.000). Se carga aparte, solo en los juegos que la usan,
  * y no participa en la generación de los retos del día (así los retos publicados no cambian).
  */
 type Raw = { clubs: string[]; leagues: string[]; rows: [string, number, number, string, string, number, string, number[], number, string][] };
@@ -22,6 +22,25 @@ export function loadExtraPlayers(): Promise<Player[]> {
       id: slugify(name), name, club: d.clubs[club], league: d.leagues[league], nationality, position, number, birthDate,
       clubs: clubs.map((i) => d.clubs[i]), fame, extra: true, lines: lines ? [...lines].map((c) => LINE_OF[c]) : undefined,
     }));
+    return list;
+  }).then(async (list) => {
+    // Además, todos los jugadores de los planteles (Wikipedia/Wikidata) como OPCIONES para responder.
+    // Nunca son la respuesta de un reto: los retos se eligen de la base curada.
+    try {
+      const [sq, world] = await Promise.all([import("@/data/squads.json"), import("../career/world")]);
+      const raw = (sq.default ?? sq) as unknown as { squads: Record<string, [string, string, number, string, number, number, number, string, string?][]> };
+      const seen = new Set(list.map((p) => p.id));
+      const year = new Date().getFullYear();
+      for (const [club, rows] of Object.entries(raw.squads)) {
+        const league = world.LEAGUES[world.clubInfo(club).league]?.name ?? "";
+        for (const [name, pos, age, nat, num, , , , birth] of rows) {
+          const id = slugify(name);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          list.push({ id, name, club, league, nationality: nat, position: pos, number: num, birthDate: birth || `${year - age}-07-01`, clubs: [club], fame: 0, extra: true } as Player);
+        }
+      }
+    } catch { /* sin planteles: queda la base ampliada */ }
     cache = list;
     return list;
   });

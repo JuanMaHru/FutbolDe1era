@@ -14,7 +14,7 @@ export interface SquadPlayer {
 }
 export type Squads = Record<string, SquadPlayer[]>;
 
-type Raw = { squads: Record<string, [string, string, number, string, number, number, number, string][]> };
+type Raw = { squads: Record<string, [string, string, number, string, number, number, number, string, string?][]> };
 type Names = Record<string, { f: string[]; l: string[] }>;
 let RAW: Raw | null = null, NAMES: Names | null = null;
 /** Carga los datos (se piden aparte para no pesar en el resto del sitio). */

@@ -12,6 +12,7 @@ import { Crest } from "./art/Crest";
 import { Confetti } from "./Confetti";
 import { GameTop, HelpDialog, ResultCard, fmtKey } from "./GameParts";
 import { GuessInput } from "./GuessInput";
+import { useExtraPlayers } from "@/lib/game/extra";
 import { useDailyGame } from "./useDailyGame";
 import { useLevel } from "./Difficulty";
 import { levelSeed, poolFor } from "@/lib/difficulty";
@@ -22,6 +23,14 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
   const id = kind === "jugador" ? "tray" : "traydt";
   const meta = dailyMeta(id);
   const pool = useMemo(() => careersOf(kind), [kind]);
+  // Opciones para responder: también todos los jugadores de la base (la respuesta siempre es una carrera curada).
+  const extra = useExtraPlayers(kind === "jugador");
+  const options = useMemo(() => {
+    if (!extra.length) return pool;
+    const ids = new Set(pool.map((c) => c.id));
+    return [...pool, ...(extra.filter((p) => !ids.has(p.id)) as unknown as CareerEntry[])];
+  }, [pool, extra]);
+  const nameOf = (gid: string) => CAREERS.find((c) => c.id === gid)?.name ?? extra.find((p) => p.id === gid)?.name ?? "";
   const g = useDailyGame<TState>(id, day, () => ({ done: false, won: false, guesses: [] }));
   const lv = useLevel("tray", g.key, g.state, () => {
     if (!g.state || g.state.done) return;
@@ -66,7 +75,7 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
     if (done) g.finish(won, guesses.length, Math.round(points(won, guesses.length) * lv.diff.mult));
   };
 
-  const used = new Set(s.guesses.map((gid) => CAREERS.find((c) => c.id === gid)?.name ?? ""));
+  const used = new Set(s.guesses.map(nameOf));
   const pts = Math.round(points(s.won, s.guesses.length) * lv.diff.mult);
   const shareBody = (reverse ? "🔄 " : "") + s.guesses.map((x) => (x === target.id ? "✅" : "🟥")).join("") + (s.won ? "" : "") + `\n🏟️ ${shown}/${steps.length} clubes vistos`;
 
@@ -140,14 +149,13 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
       )}
 
       {!s.done && (
-        <GuessInput items={pool} used={used} placeholder={kind === "jugador" ? "¿De quién es esta carrera?" : "¿Qué DT es?"} onPick={onPick} />
+        <GuessInput items={options} used={used} placeholder={kind === "jugador" ? "¿De quién es esta carrera?" : "¿Qué DT es?"} onPick={onPick} />
       )}
 
       {s.guesses.length > 0 && (
         <ul className="wrong-list" aria-label="Intentos">
           {s.guesses.map((x, i) => {
-            const c = CAREERS.find((e) => e.id === x);
-            return <li key={i} className={x === target.id ? "ok" : ""}>{x === target.id ? "✅" : "✗"} {c?.name}</li>;
+            return <li key={i} className={x === target.id ? "ok" : ""}>{x === target.id ? "✅" : "✗"} {nameOf(x)}</li>;
           })}
         </ul>
       )}
