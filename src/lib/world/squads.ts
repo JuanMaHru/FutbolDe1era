@@ -77,14 +77,11 @@ export function buildSquads(seed: number): Squads {
       for (let i = have; i < n && list.length < SQUAD_SIZE; i++) list.push(makePlayer(pos, country, c.strength, r));
     }
     while (list.length < SQUAD_SIZE) list.push(makePlayer(QUOTA[Math.floor(r() * QUOTA.length)][0], country, c.strength, r));
-    // Calibrar: los generados se ajustan para que el once rinda como el nivel del club.
-    const gen = list.filter((p) => !p.real);
-    if (gen.length) {
-      for (let k = 0; k < 3; k++) {
-        const delta = c.strength + 2 - teamRating(list);
-        if (Math.abs(delta) < 1) break;
-        gen.forEach((p) => { p.ovr = clamp(p.ovr + Math.round(delta), 42, 90); p.pot = Math.max(p.pot + Math.round(delta), p.ovr); });
-      }
+    // Calibrar: el once tiene que rendir como el nivel del club (se corre todo el plantel, sin cambiar el orden interno).
+    for (let k = 0; k < 3; k++) {
+      const delta = Math.round(c.strength + 2 - teamRating(list));
+      if (Math.abs(delta) < 1) break;
+      list.forEach((p) => { p.ovr = clamp(p.ovr + delta, 42, 94); p.pot = clamp(Math.max(p.pot + delta, p.ovr), 42, 95); });
     }
     assignNumbers(list, r);
     out[c.name] = list.sort((a, b) => b.ovr - a.ovr);

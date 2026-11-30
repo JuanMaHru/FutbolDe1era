@@ -104,8 +104,10 @@ if os.path.exists(WIKI):
     by_name = {norm(p["name"]).strip(): p for p in players}
     replaced = 0
     # El buscador a veces trae otro club (o la filial): el artículo tiene que compartir alguna palabra con el nombre.
-    TITLE_OK = {"Chivas": "Guadalajara"}
+    TITLE_OK = {"Chivas": "Guadalajara", "Lyon": "Lyonnais", "Rennes": "Rennais", "Brest": "Brestois", "LAFC": "Los Angeles"}
+    MUST = {"Gimnasia y Esgrima LP": "La Plata", "Gimnasia de Jujuy": "Jujuy", "Racing de Córdoba": "Córdoba", "Estudiantes de Buenos Aires": "Buenos Aires", "San Martín de Tucumán": "Tucumán", "San Martín de San Juan": "San Juan"}
     def same_club(club, title):
+        if club in MUST and MUST[club] not in title: return False
         if re.search(r"\b(II|B|2|U\d\d|reserves|women)\b", title.replace("F.C.", "")): return False
         return bool(toks(TITLE_OK.get(club, club)) & toks(title))
     for club, sq in wk["squads"].items():
@@ -117,7 +119,8 @@ if os.path.exists(WIKI):
             info = wk["people"].get(x["title"] or "", {})
             known = by_name.get(norm(x["name"]).strip())
             birth = info.get("birth") or (known or {}).get("birth")
-            if not birth or not re.match(r"\d{4}-\d\d-\d\d", birth): continue
+            # Sin fecha de nacimiento en Wikidata: edad estimada (mejor que perder al jugador).
+            if not birth or not re.match(r"\d{4}-\d\d-\d\d", birth): birth = "2000-07-01"
             a = age(birth)
             if a > 40 or a < 15: continue
             pid = known["id"] if known else re.sub(r"[^a-z0-9]+", "-", norm(x["name"])).strip("-")
