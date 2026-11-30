@@ -15,6 +15,7 @@ import { PackBadge } from "./Album";
 import { DEFAULT_THEME, currentTheme, setTheme } from "@/lib/theme";
 import { useProfile } from "./useProfile";
 import { repBalance } from "@/lib/progress";
+import { EXTRA_ICONS, TABS } from "./TabBar";
 
 const ICONS = { instagram: IconInstagram, x: IconX, tiktok: IconTikTok };
 
@@ -41,6 +42,7 @@ export function Header() {
     { href: "/", label: t("nav.games"), active: path === "/" },
     { href: "/carrera", label: "Carrera", active: path.startsWith("/carrera") },
     { href: "/album", label: "Álbum", active: path.startsWith("/album") },
+    { href: "/tienda", label: "Tienda", active: path.startsWith("/tienda") },
     { href: "/ligas", label: t("nav.leagues"), active: path.startsWith("/ligas") },
     { href: "/archivo", label: t("nav.archive"), active: path.startsWith("/archivo") },
     { href: "/perfil", label: "Perfil", active: path.startsWith("/perfil") },
@@ -113,11 +115,12 @@ export function Header() {
         <nav className="nav">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={`nav-link ${l.active ? "active" : ""}`}>
-              {l.label}{l.href === "/album" && <PackBadge />}
+              <span className="nav-ico">{TABS.find((x) => x.href === l.href)?.icon ?? EXTRA_ICONS[l.href]}</span>{l.label}{l.href === "/album" && <PackBadge />}
             </Link>
           ))}
-          <Link href="/tienda" className="rep-pill" title="Tu reputación · gastala en la tienda">
-            ⭐ {profile ? repBalance(profile) : 0}
+          <Link href="/tienda" className="rep-pill" title="Tu reputación: gastala en la tienda">
+            <span className="rep-star" aria-hidden>★</span> {profile ? repBalance(profile) : 0}
+            <span className="rep-shop">Tienda</span>
           </Link>
         </nav>
       </div>
