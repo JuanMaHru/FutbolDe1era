@@ -38,6 +38,7 @@ const es = {
   "mode.ligas": "Ligas con amigos",
   "mode.archivo": "Archivo",
   "mode.carrera": "Modo Carrera",
+  "mode.mododt": "Modo DT",
   "mode.wordle": "Palabra Crack",
   "mode.bingo": "Bingo Futbolero",
   "mode.once": "Armá el 11",

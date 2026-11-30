@@ -1194,3 +1194,59 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 /* Nombres oficiales completos: que entren sin romper el diseño */
 .sb-team span { text-align: center; line-height: 1.15; overflow-wrap: anywhere; font-size: 13px; }
 .fw-team { text-align: left; line-height: 1.15; font-size: 13px; }
+/* ===== Modo DT ===== */
+.dt-clubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; max-height: 420px; overflow-y: auto; }
+.dt-club { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--chalk); cursor: pointer; text-align: center; }
+.dt-club.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.dt-club-name { font-weight: 800; font-size: 13px; line-height: 1.15; }
+.dt-next, .dt-pre, .dt-live { display: grid; gap: 10px; }
+.dt-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.dt-vs > div { display: grid; justify-items: center; gap: 3px; font-size: 13px; line-height: 1.15; }
+.dt-scout { margin: 0; font-size: 14px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+.dt-h { margin: 4px 0 0; font-size: 15px; }
+.dt-styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dt-style { display: grid; gap: 4px; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--chalk); cursor: pointer; font-size: 13px; }
+.dt-style.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.dt-pitch { display: grid; gap: 8px; padding: 12px 6px; border-radius: 14px; background: repeating-linear-gradient(0deg, #1d5a35 0 26px, #1a5230 26px 52px); border: 2px solid rgba(255,255,255,.25); }
+.dt-line { display: flex; justify-content: space-around; }
+.dt-dot { display: grid; justify-items: center; gap: 2px; min-width: 52px; }
+.dt-dot b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--chalk); color: #0d1a14; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.dt-dot small { font-size: 11px; color: #fff; text-shadow: 0 1px 2px #000; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-progress { height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.dt-progress span { display: block; height: 100%; background: var(--accent); transition: width .2s linear; }
+.dt-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.dt-ev { display: flex; gap: 8px; align-items: baseline; font-size: 14px; padding: 6px 8px; border-radius: 9px; background: var(--surface-2); animation: rise .3s both; }
+.dt-ev-min { font-weight: 900; color: var(--muted); min-width: 30px; }
+.dt-ev.ev-goal.us { background: color-mix(in srgb, var(--hit) 30%, var(--surface)); font-weight: 800; }
+.dt-ev.ev-goal.them { background: rgba(224,108,90,.22); }
+.dt-ev.ev-talk, .dt-ev.ev-sub { font-style: italic; }
+.dt-ask { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; display: grid; gap: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.dt-ask h3 { margin: 0; font-size: 16px; }
+.dt-ask-opts { display: grid; gap: 6px; }
+.dt-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.dt-subs { display: grid; gap: 6px; padding: 10px; border-radius: 12px; background: var(--surface-2); }
+.dt-subs p { margin: 0; }
+.dt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dt-post { display: grid; gap: 6px; text-align: center; }
+.dt-post p { margin: 0; }
+.dt-board { font-weight: 900; }
+.dt-board.up { color: var(--hit); }
+.dt-board.down { color: #f2a598; }
+.dt-last { display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; margin-top: 10px; }
+.dt-last b { display: flex; align-items: center; gap: 5px; font-size: 15px; }
+.dt-last.al-G { border-left: 4px solid var(--hit); }
+.dt-last.al-P { border-left: 4px solid #e06c5a; }
+.dt-tactic { display: grid; gap: 8px; margin: 8px 0; }
+.dt-xi { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin-bottom: 8px; }
+.dt-slot { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 6px; font-size: 13px; }
+.dt-slot select { min-width: 0; }
+.dt-squad td.low { color: #f2a598; font-weight: 800; }
+.dt-num { display: inline-grid; place-items: center; min-width: 20px; height: 18px; border-radius: 5px; background: var(--surface-2); font-size: 11px; font-weight: 900; }
+.dt-news { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.autolog-list { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
+.autolog-list li { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 6px; font-size: 13px; padding: 5px 8px; border-radius: 8px; background: var(--surface-2); align-items: center; }
+@media (max-width: 420px) { .dt-styles { grid-template-columns: 1fr; } }
+.dt-controls .seg { display: inline-flex; flex-wrap: nowrap; }
+.dt-controls .seg button { white-space: nowrap; padding: 8px 12px; }
+.dt-controls .dt-style-seg { flex-basis: 100%; justify-content: center; }
+.dt-feed, .dt-subs, .dt-ask { text-align: left; }

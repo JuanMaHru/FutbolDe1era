@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -83,6 +83,20 @@ export function ModeArt({ mode }: { mode: ModeId }) {
             return <rect key={i} x={x} y={y} width="12" height="12" rx="3" style={{ fill: c }} />;
           })}
         </svg>
+      );
+    case "mododt":
+      return (
+        <div className="art art-mododt">
+          <svg viewBox="0 0 160 110" aria-hidden>
+            <rect x="22" y="10" width="116" height="90" rx="8" fill="#1d5a35" stroke="#e8efe9" strokeWidth="2.5" />
+            <line x1="22" y1="55" x2="138" y2="55" stroke="#e8efe9" strokeWidth="2" opacity=".7" />
+            <circle cx="80" cy="55" r="12" fill="none" stroke="#e8efe9" strokeWidth="2" opacity=".7" />
+            {[[50, 80], [80, 84], [110, 80], [62, 62], [98, 62]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5.5" style={{ fill: G }} stroke="#0d1a14" strokeWidth="1.5" />)}
+            {[[60, 30], [100, 30], [80, 40]].map(([x, y], i) => <text key={i} x={x} y={y + 4} textAnchor="middle" fontSize="13" fontWeight="900" fill="#ff8f7a">✕</text>)}
+            <path d="M98 62 C112 50 112 40 102 32" stroke={AC} strokeWidth="2.5" fill="none" strokeDasharray="4 3" />
+            <path d="M97 34 l6 -4 l1 7" stroke={AC} strokeWidth="2.5" fill="none" />
+          </svg>
+        </div>
       );
     case "carrera":
       return (

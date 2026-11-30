@@ -20,6 +20,7 @@ import { OnceGame } from "@/components/OnceGame";
 import { PalabraGame } from "@/components/PalabraGame";
 import { BingoGame } from "@/components/BingoGame";
 import { CareerApp } from "@/components/career/CareerApp";
+import { DTApp } from "@/components/dt/DTApp";
 import { Catalog } from "@/components/career/Catalog";
 import { Footer, LegalNotice } from "@/components/LegalNotice";
 import { FONTS_URL } from "@/lib/site";
@@ -54,6 +55,7 @@ function Page({ path }: { path: string }) {
     return <BingoGame key={path} day={day} />;
   }
   if (path === "/carrera") return <CareerApp />;
+  if (path === "/modo-dt") return <DTApp />;
   if (path === "/aviso-legal") return <LegalNotice />;
   if (path === "/perfil") return <><h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}>Tu <span className="hl">perfil</span></h1><Perfil /></>;
   if (path === "/album") return <><h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}>El <span className="hl">álbum</span></h1><Album /></>;

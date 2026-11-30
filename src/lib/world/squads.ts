@@ -77,6 +77,15 @@ export function buildSquads(seed: number): Squads {
       for (let i = have; i < n && list.length < SQUAD_SIZE; i++) list.push(makePlayer(pos, country, c.strength, r));
     }
     while (list.length < SQUAD_SIZE) list.push(makePlayer(QUOTA[Math.floor(r() * QUOTA.length)][0], country, c.strength, r));
+    // Calibrar: los generados se ajustan para que el once rinda como el nivel del club.
+    const gen = list.filter((p) => !p.real);
+    if (gen.length) {
+      for (let k = 0; k < 3; k++) {
+        const delta = c.strength + 2 - teamRating(list);
+        if (Math.abs(delta) < 1) break;
+        gen.forEach((p) => { p.ovr = clamp(p.ovr + Math.round(delta), 42, 90); p.pot = Math.max(p.pot + Math.round(delta), p.ovr); });
+      }
+    }
     assignNumbers(list, r);
     out[c.name] = list.sort((a, b) => b.ovr - a.ovr);
   }
@@ -136,3 +145,13 @@ export function bestEleven(list: SquadPlayer[]): SquadPlayer[] {
   return xi;
 }
 export const teamRating = (list: SquadPlayer[]) => { const xi = bestEleven(list); return xi.length ? Math.round(xi.reduce((a, p) => a + p.ovr, 0) / xi.length) : 0; };
+
+/** Plantel generado para un equipo fuera del mundo base (rivales internacionales): nombres del país y nivel del club. */
+export function genericSquad(name: string, country: string, strength: number, seed: number): SquadPlayer[] {
+  const r = rng(seed ^ hash(name));
+  const list: SquadPlayer[] = [];
+  for (const [pos, n] of QUOTA) for (let i = 0; i < n; i++) list.push(makePlayer(pos, country, strength, r));
+  while (list.length < SQUAD_SIZE) list.push(makePlayer("MC", country, strength, r));
+  assignNumbers(list, r);
+  return list.sort((a, b) => b.ovr - a.ovr);
+}

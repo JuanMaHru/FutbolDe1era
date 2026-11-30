@@ -848,7 +848,8 @@ export function fxLine(fx: Fixture, r: { gf: number; ga: number; pens?: [number,
   return `${res}|${fx.comp} · ${fx.stage}|${fx.rival}|${r.gf}-${r.ga}${r.pens ? ` (${r.pens[0]}-${r.pens[1]} pen.)` : ""}|${r.played ? (r.goals ? "⚽".repeat(Math.min(r.goals, 4)) : "") : "—"}`;
 }
 
-function applyOne(s0: CareerState, idx: number, res: MatchResult, rand: () => number, auto = false): CareerState {
+/** Aplica un solo partido (lo usa también el Modo DT, que avanza el calendario por su cuenta). */
+export function applyOne(s0: CareerState, idx: number, res: MatchResult, rand: () => number, auto = false): CareerState {
   const s: CareerState = { ...s0, tables: s0.tables.map((t) => ({ ...t, rows: Object.fromEntries(Object.entries(t.rows).map(([k, v]) => [k, { ...v }])) })), log: [...s0.log] };
   const national = s0.phase === "national" && !!s0.national;
   if (national) s.national = { ...s0.national!, fixtures: [...s0.national!.fixtures], table: { ...s0.national!.table, rows: Object.fromEntries(Object.entries(s0.national!.table.rows).map(([k, v]) => [k, { ...v }])) } };
@@ -1062,7 +1063,7 @@ function intlResult(s: CareerState): string | undefined {
   return `${s.comp.intl}: ${last.knockout ? last.stage.replace(" · Ida", "").replace(" · Vuelta", "") : last.stage.split(" · ")[0]}`;
 }
 
-function endSeason(s0: CareerState, rand: () => number, auto: string[] = []): CareerState {
+export function endSeason(s0: CareerState, rand: () => number, auto: string[] = []): CareerState {
   const s: CareerState = { ...s0, log: [...s0.log], autoLog: auto };
   const lg = leagueOfState(s);
   const year = currentYear(s);
