@@ -47,6 +47,10 @@ const PATHS: Record<string, React.ReactNode> = {
   "comp-intl": <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
   "comp-national": <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
   "comp-super": <><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" /></>,
+  // Tienda: cosas del Modo Carrera.
+  ojeador: <><path d="M3 15a3 3 0 1 0 6 0 3 3 0 0 0-6 0zM15 15a3 3 0 1 0 6 0 3 3 0 0 0-6 0z" /><path d="M9 15h6M4.5 12.5 7 5h3l1 4M19.5 12.5 17 5h-3l-1 4" /></>,
+  representante: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 12h18" /><path d="M11 12v2h2v-2" /></>,
+  dorsal: <><path d="M8 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 16 3c-.6 1.6-2.2 2.5-4 2.5S8.6 4.6 8 3z" /><path d="M10 12.5l1.5-1v6M13.5 12h2.5l-2 5.5" /></>,
   tienda: <><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" /><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" /><path d="M9 13.5h6" /></>,
   sobre: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 7.5h16" /><path d="m4 3 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2" /><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" /></>,
 };

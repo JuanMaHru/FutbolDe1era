@@ -1329,9 +1329,11 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .shop-pack { display: grid; place-items: center; width: 40px; height: 52px; margin: 0 -6px; border-radius: 8px; color: #fff; background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #0b1a12)); box-shadow: 0 4px 10px rgba(0,0,0,.35); }
 .shop-name { font-size: 16px; }
 .shop-list { display: grid; gap: 6px; }
-.shop-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--chalk); text-decoration: none; }
-.shop-row .muted { grid-column: 1; }
-.shop-cost { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 900; color: #f5c542; }
+.shop-row { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--chalk); text-decoration: none; }
+.shop-row .muted { grid-column: 2; }
+.shop-row b { grid-column: 2; }
+.shop-row-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--accent); }
+.shop-cost { grid-row: 1 / span 2; grid-column: 3; text-align: right; align-self: center; font-weight: 900; color: #f5c542; }
 .shop-done a { font-weight: 800; }
 /* ===== Cuenta ===== */
 .account { display: grid; gap: 10px; margin-bottom: 12px; }
@@ -1650,3 +1652,11 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .j-club-tr { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
 .j-club-flag { font-size: 46px; line-height: 1; }
 .comp-ico { display: inline-grid; vertical-align: -3px; line-height: 0; }
+.shop-item .shop-tag { z-index: 3; }
+.shop-item .shop-packs { position: relative; z-index: 1; }
+.shop-item .btn { line-height: 1.15; }
+.pcard-kit { position: relative; width: 104px; display: grid; place-items: center; }
+.pcard-kit .pcard-ovr { position: absolute; left: -6px; bottom: -6px; width: 50px; height: 56px; border-radius: 11px; }
+.pcard-kit .pcard-ovr b { font-size: 28px; }
+.pcard-kit .pcard-ovr span { font-size: 8px; }
+@media (max-width: 480px) { .pcard-kit { width: 84px; } .pcard-kit svg { width: 80px; height: auto; } .pcard-kit .pcard-ovr { width: 44px; height: 50px; } .pcard-kit .pcard-ovr b { font-size: 24px; } }

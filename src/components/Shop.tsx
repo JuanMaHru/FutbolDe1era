@@ -22,10 +22,10 @@ const PACKS: { n: number; cost: number; tier: PackTier; tag?: string }[] = [
 const AD_PACKS_PER_DAY = 3;
 
 /** Lo que se consigue con reputación en el Modo Carrera (se canjea ahí mismo). */
-const CAREER_ITEMS: [string, string, string][] = [
-  ["Segundo y tercer informe del ojeador", "25 y 50", "Volvé a tirar el talento de tu jugador al crearlo."],
-  ["Oferta del representante", "60 (50 con descuento)", "Una oferta de un club mejor que todas las que tenés."],
-  ["Cambio de dorsal", "10", "Elegí otro número entre temporadas."],
+const CAREER_ITEMS: [string, string, string, string][] = [
+  ["ojeador", "Segundo y tercer informe del ojeador", "25 y 50", "Volvé a tirar el talento de tu jugador al crearlo."],
+  ["representante", "Oferta del representante", "60 (50 con descuento)", "Una oferta de un club mejor que todas las que tenés."],
+  ["dorsal", "Cambio de dorsal", "10", "Elegí otro número entre temporadas."],
 ];
 
 export function Shop() {
@@ -92,8 +92,8 @@ export function Shop() {
 
       <h2 className="section-title"><GameIcon id="jugador" /> En el Modo Carrera</h2>
       <div className="shop-list">
-        {CAREER_ITEMS.map(([name, cost, desc]) => (
-          <Link key={name} href="/carrera" className="shop-row"><b>{name}</b><span className="muted small">{desc}</span><span className="shop-cost">{cost}</span></Link>
+        {CAREER_ITEMS.map(([icon, name, cost, desc]) => (
+          <Link key={name} href="/carrera" className="shop-row"><span className="shop-row-ico"><GameIcon id={icon} size={26} /></span><b>{name}</b><span className="muted small">{desc}</span><span className="shop-cost">{cost}</span></Link>
         ))}
       </div>
       <p className="muted small">La reputación se gana con los retos del día: cada victoria suma. Gastarla no baja tu nivel en las ligas ni en el perfil.</p>

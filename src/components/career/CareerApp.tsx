@@ -262,7 +262,10 @@ function PlayerCard({ s }: { s: CareerState }) {
   return (
     <section className="pcard" style={{ "--c1": c1, "--c2": c2 } as React.CSSProperties}>
       <div className="pcard-top">
-        <div className={`pcard-ovr ${s.ovr >= 85 ? "gold" : s.ovr >= 75 ? "silver" : ""}`}><span>NIVEL</span><b>{s.ovr}</b></div>
+        <div className="pcard-kit">
+          <Kit club={team} label={s.number} size={96} />
+          <div className={`pcard-ovr ${s.ovr >= 85 ? "gold" : s.ovr >= 75 ? "silver" : ""}`}><span>NIVEL</span><b>{s.ovr}</b></div>
+        </div>
         <div className="pcard-id">
           <div className="pcard-chips">
             <span className="pchip">{nat?.flag} {s.nationality}</span>
