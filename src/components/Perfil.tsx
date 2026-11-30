@@ -1,4 +1,5 @@
 "use client";
+import { GameIcon } from "./GameIcon";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CLUBS } from "@/lib/clubs";
@@ -128,7 +129,7 @@ export function Perfil() {
           const s = stats[g.id];
           return (
             <Link key={g.id} href={g.path} className="pf-game">
-              <span>{g.icon} {g.short}</span>
+              <span className="pf-game"><GameIcon id={g.id} size={18} /> {g.short}</span>
               <span className="muted small">{s?.played ? `${s.won}/${s.played} ganados · racha ${s.streak}🔥` : "Sin jugar"}</span>
             </Link>
           );

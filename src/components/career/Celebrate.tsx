@@ -23,8 +23,10 @@ export function TrophyLift({ club, trophy, sub, onDone }: { club: string; trophy
       <div className="lift-flags" aria-hidden>{Array.from({ length: 7 }, (_, i) => <span key={i} style={{ animationDelay: `${i * 0.15}s` }} />)}</div>
       <div className="lift-stage">
         <div className="lift-crest"><Crest club={club} size={92} /></div>
-        <div className="lift-trophy"><TrophyIcon name={trophy} size={150} /></div>
-        <div className="lift-hands" aria-hidden>🙌</div>
+        <div className="lift-raise">
+          <div className="lift-trophy"><TrophyIcon name={trophy} size={150} /></div>
+          <Arms />
+        </div>
         <h2 className="lift-title">¡CAMPEONES!</h2>
         <p className="lift-name">{trophy.replace(/ \(.*\)$/, "")}</p>
         <p className="lift-sub">{sub ?? clubName(club)}</p>
@@ -32,6 +34,23 @@ export function TrophyLift({ club, trophy, sub, onDone }: { club: string; trophy
       </div>
     </div>
   );
+}
+
+/** Dos brazos con la camiseta del club que levantan la copa (dibujados, sin emojis). */
+function Arms() {
+  const arm = (flip: boolean) => (
+    <g transform={flip ? "translate(200 0) scale(-1 1)" : undefined}>
+      {/* Manga y antebrazo */}
+      <path d="M18 212 C30 190 44 170 58 150" stroke="rgba(0,0,0,.45)" strokeWidth="34" strokeLinecap="round" fill="none" />
+      <path d="M18 212 C30 190 44 170 58 150" stroke="var(--c1)" strokeWidth="30" strokeLinecap="round" fill="none" />
+      <path d="M22 205 C33 188 44 172 54 158" stroke="var(--c2)" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".85" />
+      <path d="M52 160 L66 141" stroke="#c98b62" strokeWidth="20" strokeLinecap="round" />
+      {/* Mano que agarra la base */}
+      <path d="M58 146 C60 132 70 124 80 126 C86 127 87 134 82 137 L74 141 C80 141 84 146 80 150 C76 154 66 155 60 152 Z" fill="#e3a77c" stroke="#8a5536" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M70 131 C74 130 78 131 80 133M68 137 C72 136 76 137 78 139" stroke="#8a5536" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+    </g>
+  );
+  return <svg className="lift-arms" viewBox="0 0 200 220" aria-hidden>{arm(false)}{arm(true)}</svg>;
 }
 
 /* ================= Gala del Balón de Oro y del Golden Boy ================= */
@@ -72,7 +91,7 @@ export function Gala({ year, kind, rank, name, club, onDone }: { year: number; k
     <section className={`gala gala-${kind}`}>
       <Confetti fire={shown === 3 && won ? 1 : 0} colors={["#f5c542", "#fff2b0", "#c9971c"]} />
       <div className="gala-spots" aria-hidden><span /><span /></div>
-      <p className="gala-kicker">{kind === "ballon" ? "🌟 Gala en París" : "🌱 Gala del mejor sub 21"}</p>
+      <p className="gala-kicker">{kind === "ballon" ? "Gala en París" : "Gala del mejor sub 21"}</p>
       <h2 className="gala-title">{kind === "ballon" ? "Balón de Oro" : "Golden Boy"} {year}</h2>
       <div className="gala-trophy"><TrophyIcon name={award} size={96} /></div>
       <div className="gala-podium">
@@ -90,7 +109,7 @@ export function Gala({ year, kind, rank, name, club, onDone }: { year: number; k
         })}
       </div>
       {shown < 3 ? (
-        <button className="btn btn-primary big-cta" onClick={reveal}>{shown === 0 ? "🎤 Anunciar el 3º puesto" : shown === 1 ? "🎤 Anunciar el 2º puesto" : "✉️ Abrir el sobre del ganador"}</button>
+        <button className="btn btn-primary big-cta" onClick={reveal}>{shown === 0 ? "Anunciar el 3º puesto" : shown === 1 ? "Anunciar el 2º puesto" : "Abrir el sobre del ganador"}</button>
       ) : (
         <>
           <p className="gala-verdict">{won ? (kind === "ballon" ? "¡Sos el mejor jugador del mundo! Subís al escenario y no te salen las palabras." : "¡El mejor joven del planeta! Todos los grandes de Europa anotan tu nombre.") : rank === 2 ? "Segundo en el mundo. Aplaudís de pie, pero por dentro ya pensás en el año que viene." : "Tercero en la gala: estás entre los mejores del planeta."}</p>

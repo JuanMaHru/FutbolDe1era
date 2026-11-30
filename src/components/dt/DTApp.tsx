@@ -15,6 +15,7 @@ import { Confetti } from "../Confetti";
 import { TrophyIcon } from "../career/Trophy";
 import { clubColors } from "../career/CareerApp";
 import { TrophyLift } from "../career/Celebrate";
+import { GameIcon } from "../GameIcon";
 
 const KEY = "dt:career";
 const R = Math.random;
@@ -106,7 +107,7 @@ function Bar({ label, v, icon }: { label: string; v: number; icon: string }) {
 }
 
 type Tab = "match" | "squad" | "table" | "fixture" | "news" | "history";
-const TABS: [Tab, string, string][] = [["match", "⚽", "Partido"], ["squad", "👥", "Plantel"], ["table", "📊", "Tabla"], ["fixture", "📅", "Fixture"], ["news", "📰", "Noticias"], ["history", "📚", "Historial"]];
+const TABS: [Tab, string, string][] = [["match", "partido", "Partido"], ["squad", "plantel", "Plantel"], ["table", "tabla", "Tabla"], ["fixture", "fixture", "Fixture"], ["news", "noticias", "Noticias"], ["history", "historial", "Historial"]];
 
 function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
   const [live, setLive] = useState(false);
@@ -148,7 +149,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
       <nav className="dt-tabs" aria-label="Secciones">
         {TABS.map(([id, icon, label]) => (
           <button key={id} className={tab === id ? "on" : ""} onClick={() => go(id)} aria-current={tab === id}>
-            <span className="dt-tab-icon">{icon}</span><span className="dt-tab-label">{label}</span>
+            <span className="dt-tab-icon"><GameIcon id={icon} /></span><span className="dt-tab-label">{label}</span>
             {id === "match" && live && tab !== "match" && <span className="dt-tab-dot" title="Partido en pausa" />}
           </button>
         ))}
@@ -192,7 +193,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
       {tab === "squad" && <SquadPanel s={s} save={save} />}
       {tab === "table" && (
         <section className="card dt-panel">
-          <h3 className="dt-h">📊 {table?.name ?? "Tabla"}</h3>
+          <h3 className="dt-h">{table?.name ?? "Tabla"}</h3>
           {table ? (
             <div className="table-scroll">
               <table className="table mini">
@@ -206,13 +207,13 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
       {tab === "fixture" && <Fixtures s={s} />}
       {tab === "news" && (
         <section className="card dt-panel">
-          <h3 className="dt-h">📰 Noticias</h3>
+          <h3 className="dt-h">Noticias</h3>
           {s.news.length ? <ul className="dt-news">{s.news.slice(0, 25).map((n, i) => <li key={i}>{n}</li>)}</ul> : <p className="muted">Sin novedades por ahora.</p>}
         </section>
       )}
       {tab === "history" && (
         <section className="card dt-panel">
-          <h3 className="dt-h">📚 Tu historial</h3>
+          <h3 className="dt-h">Tu historial</h3>
           {s.history.length ? (
             <div className="table-scroll">
               <table className="table mini">
@@ -290,7 +291,7 @@ function Fixtures({ s }: { s: DTState }) {
   };
   return (
     <section className="card dt-panel">
-      <h3 className="dt-h">📅 Fixture</h3>
+      <h3 className="dt-h">Fixture</h3>
       <ul className="autolog-list">{past.map(row)}{coming.map(row)}</ul>
     </section>
   );
@@ -311,7 +312,7 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
   };
   return (
     <section className="card dt-panel">
-      <h3 className="dt-h">👥 Plantel y táctica</h3>
+      <h3 className="dt-h">Plantel y táctica</h3>
       <div className="dt-tactic">
         <label className="field"><span>Formación</span>
           <select value={s.formation} onChange={(e) => save({ ...s, formation: e.target.value as Formation, lineup: undefined })}>

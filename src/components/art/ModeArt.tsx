@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "pronto";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -83,6 +83,18 @@ export function ModeArt({ mode }: { mode: ModeId }) {
             return <rect key={i} x={x} y={y} width="12" height="12" rx="3" style={{ fill: c }} />;
           })}
         </svg>
+      );
+    case "pronto":
+      return (
+        <div className="art art-pronto">
+          <svg viewBox="0 0 160 110" aria-hidden>
+            {[0, 1, 2].map((i) => <rect key={i} x={30 + i * 36} y={30} width="28" height="40" rx="6" fill="none" stroke="#9fb8a9" strokeWidth="2.5" strokeDasharray="5 4" />)}
+            <text x="80" y="58" textAnchor="middle" fontSize="20" fontWeight="900" fill="#9fb8a9">+</text>
+            <text x="44" y="58" textAnchor="middle" fontSize="16" fontWeight="900" fill="#9fb8a9">?</text>
+            <text x="116" y="58" textAnchor="middle" fontSize="16" fontWeight="900" fill="#9fb8a9">?</text>
+            <path d="M40 90h80" stroke="#9fb8a9" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 6" />
+          </svg>
+        </div>
       );
     case "mododt":
       return (

@@ -1,4 +1,5 @@
 "use client";
+import { GameIcon } from "./GameIcon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DAILY, dailyMeta } from "@/lib/game/daily-games";
@@ -50,7 +51,7 @@ export function Archive() {
               write("archiveTab", g.id);
             }}
           >
-            <span aria-hidden>{g.icon}</span> {g.short}
+            <GameIcon id={g.id} size={18} /> {g.short}
           </button>
         ))}
       </div>

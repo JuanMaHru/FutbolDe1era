@@ -1,0 +1,49 @@
+/**
+ * Íconos de línea propios (mismo estilo que la barra de navegación): uno por juego y los de secciones.
+ * Reemplazan a los emojis del teclado en listas, archivo y perfil.
+ */
+const I = (d: React.ReactNode, size = 22) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="gicon">{d}</svg>
+);
+
+const PATHS: Record<string, React.ReactNode> = {
+  // Botín.
+  jugador: <><path d="M3 15.5V11l5-1 2-4h3l1 5 5.5 2.2A2.5 2.5 0 0 1 21 15.5V17H3z" /><path d="M3 17h18" /><path d="M6 17v2M10 17v2M14 17v2M18 17v2" /><path d="M10.5 9l2 .8M10 11l2.6.8" /></>,
+  // Pizarra de DT con una jugada.
+  dt: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M9 2.5h6v3H9z" /><circle cx="8.5" cy="10" r="1.2" /><path d="M14 9l2 2M16 9l-2 2" /><path d="M9.5 11.5c1 3 3.5 4 6 4.5" /><path d="M14.3 15l1.4 1-1.2 1.2" /></>,
+  // Camino con escalas.
+  tray: <><circle cx="5" cy="18" r="2" /><circle cx="12" cy="8" r="2" /><circle cx="19" cy="15" r="2" /><path d="M6.6 16.6 10.5 9.6M13.6 9.4l4 4.2" /><path d="M19 4v4M19 4h3l-1 1 1 1h-3" /></>,
+  // Camino del DT: mapa plegado.
+  traydt: <><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /><path d="M5.5 13l2-2 3 2 3-3 2.5 2" /></>,
+  // Cancha con el 11.
+  once: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 12h18" /><circle cx="12" cy="12" r="2.6" /><path d="M8 3v3.5h8V3M8 21v-3.5h8V21" /></>,
+  // Casilleros de letras.
+  palabra: <><rect x="2.5" y="8" width="5.5" height="8" rx="1.2" /><rect x="9.25" y="8" width="5.5" height="8" rx="1.2" /><rect x="16" y="8" width="5.5" height="8" rx="1.2" /><path d="M4.2 14l1-4 1 4M4.6 12.6h1.3M11 14v-4h1.2a1 1 0 0 1 0 2H11h1.4a1 1 0 0 1 0 2z" /></>,
+  // Cartón de bingo.
+  bingo: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><path d="M4.8 4.8l2.4 2.4M7.2 4.8 4.8 7.2" /></>,
+  // Lupa sobre tres camisetas (una distinta).
+  intruso: <><path d="M3 9l2-2h2l1 1 1-1h2l2 2-1.5 1.5L11 10v5H5v-5l-.5.5z" /><circle cx="16.5" cy="14.5" r="4" /><path d="m19.5 17.5 2.5 2.5" /><path d="M15 13l3 3M18 13l-3 3" /></>,
+  // Dos jugadores unidos.
+  conexion: <><circle cx="6" cy="7" r="2.5" /><circle cx="18" cy="7" r="2.5" /><path d="M2.5 17c.6-3 1.8-4.5 3.5-4.5S8.9 14 9.5 17M14.5 17c.6-3 1.8-4.5 3.5-4.5s2.9 1.5 3.5 4.5" /><path d="M8.5 7h7" strokeDasharray="1.5 2" /></>,
+  // Estadio.
+  club: <><path d="M3 10c3-2 6-3 9-3s6 1 9 3" /><path d="M3 10v7c3 1.5 6 2 9 2s6-.5 9-2v-7" /><path d="M7 8.3V12M12 7v5.5M17 8.3V12" /><path d="M5 4l2 2M12 2.5V5M19 4l-2 2" /></>,
+  // Calendario con año.
+  anios: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><path d="M8 17v-4l-1.2 1M11 13h2.5l-2 4M15.5 13h2l-1.8 2a1.2 1.2 0 1 1-1 2" /></>,
+  // Balanza.
+  masomenos: <><path d="M12 3v18M7 21h10" /><path d="M4 7h16" /><path d="M6 7l-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z" /><circle cx="12" cy="4.5" r="1" fill="currentColor" /></>,
+  // Pirámide de posiciones.
+  piramide: <><path d="M12 3 2.5 20h19z" /><path d="M7.3 12h9.4M5 16.3h14" /><path d="M11.4 9.5l.8-.5v2" /></>,
+  // Secciones.
+  partido: <><circle cx="12" cy="12" r="9" /><path d="M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z" /><path d="M12 3v4.5M15.5 10l4.6-1.6M14.2 14l2.6 4.2M9.8 14l-2.6 4.2M8.5 10 3.9 8.4" /></>,
+  plantel: <><circle cx="9" cy="8" r="3.2" /><path d="M3 20c.8-3.6 3-5.5 6-5.5s5.2 1.9 6 5.5" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.6c2.6.1 4.3 1.8 5 4.9" /></>,
+  tabla: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M3 14h18M8 4v16" /><path d="M11 6.5h6M11 11.5h4M11 16.5h5" /></>,
+  fixture: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><circle cx="8" cy="14.5" r="1" fill="currentColor" /><circle cx="12" cy="14.5" r="1" fill="currentColor" /><circle cx="16" cy="14.5" r="1" fill="currentColor" /><circle cx="8" cy="18" r="1" fill="currentColor" /></>,
+  noticias: <><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" /><path d="M17 9h3v10a2 2 0 0 1-4 0" /><path d="M7 8.5h7M7 12h7M7 15.5h4" /></>,
+  historial: <><path d="M4 4v6h6" /><path d="M4.6 10A8 8 0 1 1 4 13" /><path d="M12 8v4.5l3 2" /></>,
+  tienda: <><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" /><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" /><path d="M9 13.5h6" /></>,
+  sobre: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 7.5h16" /><path d="m4 3 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2" /><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" /></>,
+};
+
+export function GameIcon({ id, size = 22 }: { id: string; size?: number }) {
+  return I(PATHS[id] ?? <circle cx="12" cy="12" r="8" />, size);
+}

@@ -1,4 +1,5 @@
 "use client";
+import { GameIcon } from "./GameIcon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DAILY } from "@/lib/game/daily-games";
@@ -37,6 +38,7 @@ const MODES: Mode[] = [
   { id: "piramide", href: "/piramide", badge: "new", desc: "Ordená 10 jugadores del #1 al #10" },
   { id: "ligas", href: "/ligas", desc: "Tabla semanal con tu grupo" },
   { id: "archivo", href: "/archivo", desc: "Jugá los días que te perdiste" },
+  { id: "pronto", badge: "soon", desc: "Estamos armando nuevos juegos. ¡Muy pronto!" },
 ];
 
 type Status = "new" | "playing" | "won" | "lost";
@@ -69,7 +71,7 @@ export function HomeCards() {
             const st = s ? statusOf(s.daily) : null;
             return (
               <Link key={g.id} href={g.path} className="board-row" onClick={() => play("click")}>
-                <span className="board-icon" aria-hidden>{g.icon}</span>
+                <span className="board-icon" aria-hidden><GameIcon id={g.id} /></span>
                 <span className="board-name">{g.short}</span>
                 <span className={`chip chip-${st ?? "new"}`}>
                   {st ? (st === "won" || st === "lost") && s?.daily.summary ? s.daily.summary : t(`status.${st}` as TKey) : "…"}
@@ -98,14 +100,14 @@ export function HomeCards() {
                 : m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
               <div className="mode-art"><ModeArt mode={m.id} /></div>
               <div className="mode-foot">
-                <span className="mode-cta">{!m.href ? t("badge.soon") : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
-                <span className="mode-name">{t(`mode.${m.id}` as TKey)}</span>
+                <span className="mode-cta">{!m.href ? "Más" : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
+                <span className="mode-name">{m.id === "pronto" ? "Próximamente" : t(`mode.${m.id}` as TKey)}</span>
                 <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
               </div>
             </>
           );
           return m.href ? (
-            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
+            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" || m.id === "mododt" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
               {inner}
             </Link>
           ) : (
