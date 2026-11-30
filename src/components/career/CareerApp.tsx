@@ -21,7 +21,7 @@ import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
 import { TrophyIcon } from "./Trophy";
 import { Gala, TrophyLift } from "./Celebrate";
-import { GameIcon } from "../GameIcon";
+import { GameIcon, Ico } from "../GameIcon";
 
 const KEY = "career";
 const WIZ = ["Identidad", "Nacionalidad", "Posición", "Club y talento"];
@@ -256,9 +256,9 @@ function PlayerCard({ s }: { s: CareerState }) {
   const t = E.talentOf(s);
   const nat = NATIONS[s.nationality];
   const trophies = [...new Set([...s.trophies, ...s.awards].map((x) => x.replace(/ \d{4}.*$/, "")))].slice(-10);
-  const stats: [string, number][] = r === "ARQ" ? [["PJ", s.totals.pj], ["VALLAS", s.totals.cleanSheets], ["PEN. ATAJ.", s.totals.penSaves]]
-    : r === "DEF" ? [["PJ", s.totals.pj], ["VALLAS", s.totals.cleanSheets], ["GLS", s.totals.goals]]
-    : [["PJ", s.totals.pj], ["GLS", s.totals.goals], ["AST", s.totals.assists]];
+  const stats: [string, number, string][] = r === "ARQ" ? [["PJ", s.totals.pj, "pj"], ["VALLAS", s.totals.cleanSheets, "valla"], ["PEN. ATAJ.", s.totals.penSaves, "atajada"]]
+    : r === "DEF" ? [["PJ", s.totals.pj, "pj"], ["VALLAS", s.totals.cleanSheets, "valla"], ["GLS", s.totals.goals, "gol"]]
+    : [["PJ", s.totals.pj, "pj"], ["GLS", s.totals.goals, "gol"], ["AST", s.totals.assists, "asist"]];
   return (
     <section className="pcard" style={{ "--c1": c1, "--c2": c2 } as React.CSSProperties}>
       <div className="pcard-top">
@@ -281,7 +281,7 @@ function PlayerCard({ s }: { s: CareerState }) {
         </div>
       </div>
       <div className="pcard-stats">
-        {stats.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}
+        {stats.map(([k, v, ic]) => <div key={k}><span><Ico id={ic} size={13} />{k}</span><b>{v}</b></div>)}
         {s.caps > 0 && <div><span>{nat?.flag} SELECCIÓN</span><b>{s.caps}<small> PJ</small></b></div>}
       </div>
       <div className="pcard-meters">
@@ -303,7 +303,7 @@ function Timeline({ s }: { s: CareerState }) {
   const ovrClass = (o?: number) => (o === undefined ? "" : o >= 85 ? "o-gold" : o >= 75 ? "o-silver" : o >= 65 ? "o-bronze" : "o-low");
   return (
     <section className="tline">
-      <div className="tline-head"><span>EDAD</span><span>CLUB</span><span>NIVEL</span><span>PJ</span><span>{r === "ARQ" || r === "DEF" ? "VI" : "GLS"}</span><span>{r === "ARQ" ? "GLS" : "AST"}</span></div>
+      <div className="tline-head"><span>EDAD</span><span>CLUB</span><span>NIVEL</span><span title="Partidos jugados"><Ico id="pj" size={14} /></span><span title={r === "ARQ" || r === "DEF" ? "Vallas invictas" : "Goles"}><Ico id={r === "ARQ" || r === "DEF" ? "valla" : "gol"} size={14} /></span><span title={r === "ARQ" ? "Goles" : "Asistencias"}><Ico id={r === "ARQ" ? "gol" : "asist"} size={14} /></span></div>
       {s.history.map((h, k) => {
         const moved = k > 0 && s.history[k - 1].club !== h.club;
         const [c1] = clubColors(h.club);
@@ -497,12 +497,12 @@ function EffectChips({ e }: { e: Effect }) {
       {e.form ? <span className={`ef ${up(e.form)}`}>Forma {e.form > 0 ? "▲" : "▼"}</span> : null}
       {e.confidence ? <span className={`ef ${up(e.confidence)}`}>Confianza {e.confidence > 0 ? "▲" : "▼"}</span> : null}
       {e.fame ? <span className={`ef ${up(e.fame)}`}>Fama {e.fame > 0 ? "▲" : "▼"}</span> : null}
-      {e.money ? <span className={`ef ${up(e.money)}`}>{e.money > 0 ? "+" : ""}{e.money} mil</span> : null}
+      {e.money ? <span className={`ef ${up(e.money)}`}><Ico id="dinero" />{e.money > 0 ? "+" : ""}{e.money} mil</span> : null}
       {e.salary ? <span className={`ef ${e.salary >= 1 ? "up" : "down"}`}>Sueldo {e.salary >= 1 ? "▲" : "▼"}</span> : null}
-      {e.number ? <span className="ef up">Nuevo dorsal</span> : null}
-      {e.boost ? <span className="ef up">Jugada extra en el próximo partido</span> : null}
-      {e.injury ? <span className="ef down">{plural(e.injury, "fecha", "fechas")} afuera</span> : null}
-      {e.suspension ? <span className="ef down">🟥 {plural(e.suspension, "fecha", "fechas")} de suspensión</span> : null}
+      {e.number ? <span className="ef up"><Ico id="dorsal" />Nuevo dorsal</span> : null}
+      {e.boost ? <span className="ef up"><Ico id="rayo" />Jugada extra en el próximo partido</span> : null}
+      {e.injury ? <span className="ef down"><Ico id="lesion" />{plural(e.injury, "fecha", "fechas")} afuera</span> : null}
+      {e.suspension ? <span className="ef down"><Ico id="roja" />{plural(e.suspension, "fecha", "fechas")} de suspensión</span> : null}
     </div>
   );
 }
@@ -617,7 +617,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
         <div className="sb-team"><Crest club={team} size={50} /><span>{clubName(team)}</span></div>
         <div className="sb-center">
           {phase === "pre" ? <div className="sb-vs">VS</div> : <div className="sb-score">{us} <span>-</span> {them}</div>}
-          {phase !== "pre" && phase !== "post" && <div className="sb-min">{minuteNow > 90 ? `90+${minuteNow - 90}` : minuteNow}&apos;</div>}
+          {phase !== "pre" && phase !== "post" && <div className="sb-min"><Ico id="reloj" />{minuteNow > 90 ? `90+${minuteNow - 90}` : minuteNow}&apos;</div>}
           {agg && <div className="sb-agg">Ida: {agg[0]}-{agg[1]}</div>}
         </div>
         <div className="sb-team"><Crest club={rival} size={50} /><span>{clubName(rival)}</span></div>
@@ -692,7 +692,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       <section className="match card">
         {header}
         <p className="muted small" style={{ margin: 0 }}>Fuerza {Math.round(strengthOf(team))} vs {Math.round(strengthOf(rival))}{fx.knockout ? (fx.leg === 1 ? " · Partido de ida" : " · Eliminación: si empatan, penales") : ""}</p>
-        <p className={`starter ${started ? "yes" : "no"}`}>{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? "Suplente · entrás en el 2º tiempo · 1 jugada" : "Suplente · capaz no entrás"}</p>
+        <p className={`starter ${started ? "yes" : "no"}`}><Ico id={started ? "titular" : "banco"} size={18} />{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? "Suplente · entrás en el 2º tiempo · 1 jugada" : "Suplente · capaz no entrás"}</p>
         {plan.kinds.length > 0 ? (
           <>
             <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setTimeout(() => setPhase("play"), 50); }}>¡Que ruede la pelota! 🟢</button>
@@ -876,9 +876,9 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
           <div className="season-trophies">{[...titles, ...(h?.awards ?? [])].map((t) => <div key={t} className="st-item"><TrophyIcon name={t} size={48} /><span>{t}</span></div>)}</div>
         )}
         <div className="season-sum">
-          <div><span>{h?.league} (tabla anual)</span><b>{place}º de {size}</b></div>
-          <div><span>Copa</span><b>{h?.cup}</b></div>
-          {h?.intl && <div><span>Internacional</span><b>{h.intl.split(": ")[1]}</b></div>}
+          <div><span><Ico id="comp-league" />{h?.league} (tabla anual)</span><b>{place}º de {size}</b></div>
+          <div><span><Ico id="comp-cup" />Copa</span><b>{h?.cup}</b></div>
+          {h?.intl && <div><span><Ico id="comp-intl" />Internacional</span><b>{h.intl.split(": ")[1]}</b></div>}
         </div>
         <div className="reward">
           <div><b>{h?.pj}</b><small>partidos</small></div>

@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useEffect, useRef, useState } from "react";
 import { FORMATION } from "@/lib/game/once";
 
@@ -65,7 +66,7 @@ export function OnceCard({ names, day }: { names: (string | null)[]; day: number
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt="Tu 11 del día" />
-          <button className="btn" onClick={share}>Compartir imagen de mi 11</button>
+          <button className="btn" onClick={share}><Ico id="camara" />Compartir imagen de mi 11</button>
         </>
       )}
     </div>

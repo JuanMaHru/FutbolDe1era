@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useEffect, useState } from "react";
 import { read, write } from "@/lib/storage";
 import { play } from "@/lib/sound";
@@ -31,7 +32,7 @@ export function InstallApp({ variant = "banner" }: { variant?: "banner" | "butto
   };
   if (variant === "button") return (
     <>
-      <button className="btn btn-primary" onClick={install}>Instalar la app</button>
+      <button className="btn btn-primary" onClick={install}><Ico id="descarga" />Instalar la app</button>
       {help && <p className="muted small">En iPhone: tocá <b>Compartir</b> <span aria-hidden>⬆️</span> y después <b>Agregar a inicio</b>.</p>}
     </>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useEffect, useMemo, useState } from "react";
 import { read, write } from "@/lib/storage";
 import { play } from "@/lib/sound";
@@ -88,7 +89,7 @@ export function Tablas() {
               <ul className="tb-list">{favMatches.map((m, i) => <MatchRow key={i} m={m} />)}</ul>
             </section>
           )}
-          {live.length > 0 && <section className="card tb-block"><h3>En vivo</h3><ul className="tb-list">{live.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
+          {live.length > 0 && <section className="card tb-block"><h3><Ico id="envivo" />En vivo</h3><ul className="tb-list">{live.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {results.length > 0 && <section className="card tb-block"><h3>Resultados</h3><ul className="tb-list">{results.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {upcoming.length > 0 && <section className="card tb-block"><h3>Próximos partidos</h3><ul className="tb-list">{upcoming.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {data.tables.map((t) => (

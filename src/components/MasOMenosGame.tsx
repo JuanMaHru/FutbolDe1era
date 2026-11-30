@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildRounds, MAX_ROUNDS, themeOf, usableThemes, type HolItem, type Round } from "@/lib/game/masomenos";
 import { dayNumber, keyToDate } from "@/lib/game/daily";
@@ -171,7 +172,7 @@ export function MasOMenosGame({ day }: { day?: number }) {
           <div className="mm-themes">
             {usableThemes(new Date()).map((t) => (
               <button key={t.id} className="btn" onClick={() => { play("click"); setFree({ theme: t.id, seed: Math.floor(Math.random() * 1e9), answers: [], done: false }); }}>
-                {t.kind === "club" ? "🏟️" : "👟"} {t.label}{best[t.id] ? ` · ${best[t.id]}🔥` : ""}
+                <Ico id={t.kind === "club" ? "club" : "jugador"} />{t.label}{best[t.id] ? ` · ${best[t.id]}🔥` : ""}
               </button>
             ))}
           </div>

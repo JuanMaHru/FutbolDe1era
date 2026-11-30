@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useMemo, useRef, useState } from "react";
 import { buildPyramid, correctCount, orderLabel, ROWS, SIZE, themeById } from "@/lib/game/piramide";
 import type { HolItem } from "@/lib/game/masomenos";
@@ -81,7 +82,7 @@ export function PyramidGame({ day }: { day?: number }) {
     <>
       <Confetti fire={confetti} />
       <GameTop title="Pirámide" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">{s.done ? `${correct}/${SIZE}` : `${s.idx}/${SIZE}`}</span>{lv.badge}</>} />
-      <p className="pyr-theme"><span>{th.kind === "club" ? "🏟️" : "👟"}</span> <b>{orderLabel(th)}</b>{th.approx && <span className="muted small"> · valores aproximados</span>}</p>
+      <p className="pyr-theme"><Ico id={th.kind === "club" ? "club" : "jugador"} size={18} /> <b>{orderLabel(th)}</b>{th.approx && <span className="muted small"> · valores aproximados</span>}</p>
       <p className="muted small pyr-hint">Arriba, el #1. Abajo, el #10.</p>
 
       <div className="pyramid">

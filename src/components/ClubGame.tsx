@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useState } from "react";
 import { CLUB_OPTIONS, CLUB_TARGETS } from "@/lib/game/club";
 import { clubInfo } from "@/lib/career/world";
@@ -64,7 +65,7 @@ export function ClubGame({ day }: { day?: number }) {
       <div className="cl-clues">
         {clues.map((c, i) => (
           <div key={c.label} className={`hint ${i < open ? "open" : ""}`}>
-            <span className="hint-label">{i < open ? "💡" : "🔒"} {c.label}</span>
+            <span className="hint-label"><Ico id={i < open ? "foco" : "candado"} />{c.label}</span>
             <span className="hint-value">{i < open ? c.value : `con ${i} ${i === 1 ? "error" : "errores"}`}</span>
           </div>
         ))}

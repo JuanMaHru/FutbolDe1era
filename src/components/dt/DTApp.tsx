@@ -15,7 +15,7 @@ import { Confetti } from "../Confetti";
 import { TrophyIcon } from "../career/Trophy";
 import { clubColors } from "../career/CareerApp";
 import { TrophyLift } from "../career/Celebrate";
-import { GameIcon } from "../GameIcon";
+import { GameIcon, Ico } from "../GameIcon";
 
 const KEY = "dt:career";
 const R = Math.random;
@@ -143,7 +143,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
           </div>
         </div>
         <div className="pcard-stats">
-          <div><span>GANADOS</span><b>{s.record[0]}</b></div><div><span>EMPATES</span><b>{s.record[1]}</b></div><div><span>PERDIDOS</span><b>{s.record[2]}</b></div><div><span>TÍTULOS</span><b>{s.trophies.length}</b></div>
+          <div><span>GANADOS</span><b>{s.record[0]}</b></div><div><span>EMPATES</span><b>{s.record[1]}</b></div><div><span>PERDIDOS</span><b>{s.record[2]}</b></div><div><span><Ico id="comp-cup" size={13} />TÍTULOS</span><b>{s.trophies.length}</b></div>
         </div>
         <div className="pcard-meters">
           {([["DIRECTIVA", s.board], ["HINCHADA", s.fans], ["PRESTIGIO", s.prestige]] as [string, number][]).map(([k, v]) => (
@@ -344,7 +344,7 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
               <label key={i} className="dt-slot"><b>{slot}</b>
                 <select value={xi[i]} onChange={(e) => setSlot(i, e.target.value)}>
                   {[...s.squad].filter(D.available).sort((a, b) => D.posFit(b.pos, slot) * b.ovr - D.posFit(a.pos, slot) * a.ovr).map((p) => (
-                    <option key={p.id} value={p.id}>{p.name} · {p.pos} {p.ovr}{(p.fit ?? 100) < 75 ? ` · 🔋${p.fit}` : ""}</option>
+                    <option key={p.id} value={p.id}>{p.name} · {p.pos} {p.ovr}{(p.fit ?? 100) < 75 ? ` · físico ${p.fit}` : ""}</option>
                   ))}
                 </select>
               </label>
@@ -355,14 +355,14 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
       ) : null}
       <div className="table-scroll">
         <table className="table mini dt-squad">
-          <thead><tr><th>Pos</th><th className="name">Jugador</th><th>Edad</th><th>Nivel</th><th>Pot.</th><th>🔋</th><th>⚽</th></tr></thead>
+          <thead><tr><th>Pos</th><th className="name">Jugador</th><th>Edad</th><th>Nivel</th><th>Pot.</th><th title="Estado físico"><Ico id="bateria" size={14} /></th><th title="Goles"><Ico id="gol" size={14} /></th></tr></thead>
           <tbody>
             {sorted.map((p) => {
               const st = s.pstats[p.id];
               return (
                 <tr key={p.id} className={xi.includes(p.id) ? "me" : ""}>
                   <td>{POS_LABEL[p.pos]}</td>
-                  <td className="name">{p.num ? <span className="dt-num">{p.num}</span> : null} {p.name}{p.inj ? ` 🩹${p.inj}` : ""}{!p.real ? <span className="muted small"> *</span> : null}</td>
+                  <td className="name">{p.num ? <span className="dt-num">{p.num}</span> : null} {p.name}{p.inj ? <span className="dt-inj"><Ico id="lesion" size={13} />{p.inj}</span> : ""}{!p.real ? <span className="muted small"> *</span> : null}</td>
                   <td>{p.age}</td><td className="total">{p.ovr}</td><td>{p.pot > p.ovr ? p.pot : "–"}</td>
                   <td className={(p.fit ?? 100) < 70 ? "low" : ""}>{p.fit ?? 100}</td>
                   <td>{st?.[1] ?? 0}</td>
@@ -480,7 +480,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
         <div className="sb-team"><Crest club={club} size={46} /><span>{clubName(club)}</span></div>
         <div className="sb-center">
           <div className={`sb-score ${lastGoal && lastGoal.min === m.min ? "pop" : ""}`}>{m.gf} <span>-</span> {m.ga}</div>
-          <div className="sb-min">{m.done ? "Final" : `${m.min}'`}</div>
+          <div className="sb-min"><Ico id="reloj" />{m.done ? "Final" : `${m.min}'`}</div>
           {m.pens && <div className="sb-agg">Penales {m.pens[0]}-{m.pens[1]}</div>}
         </div>
         <div className="sb-team"><Crest club={m.rival} size={46} /><span>{clubName(m.rival)}</span></div>
@@ -514,14 +514,14 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
       )}
       {!m.done && s.playAll && !running && !m.ask && (
         <div className="dt-subs">
-          <b>Cambios ({m.subsLeft} disponibles)</b>
+          <b><Ico id="banco" />Cambios ({m.subsLeft} disponibles)</b>
           {m.subsLeft > 0 && (
             <>
               <p className="muted small">{subOut ? "¿Quién entra?" : "Tocá al que sale:"}</p>
               <div className="dt-chips">
                 {subOut
                   ? D.bench(sx, m).sort((a, b) => b.ovr - a.ovr).map((p) => <button key={p.id} className="chip-btn" onClick={() => { setM(D.substitute(sx, m, subOut, p.id)); setSubOut(null); play("click"); }}>{p.pos} {p.name.split(" ").slice(-1)[0]} {p.ovr}</button>)
-                  : m.xi.filter(Boolean).map((id) => { const p = byId.get(id)!; return <button key={id} className="chip-btn" onClick={() => setSubOut(id)}>{p.pos} {p.name.split(" ").slice(-1)[0]}{(p.fit ?? 100) < 70 && !m.fresh.includes(id) ? " 🔋" : ""}</button>; })}
+                  : m.xi.filter(Boolean).map((id) => { const p = byId.get(id)!; return <button key={id} className="chip-btn" onClick={() => setSubOut(id)}>{p.pos} {p.name.split(" ").slice(-1)[0]}{(p.fit ?? 100) < 70 && !m.fresh.includes(id) ? " (cansado)" : ""}</button>; })}
                 {subOut && <button className="chip-btn" onClick={() => setSubOut(null)}>✕</button>}
               </div>
             </>
@@ -585,11 +585,11 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
       {h && h.titles.length > 0 && <div className="season-trophies">{h.titles.map((t) => <div key={t} className="st-item"><TrophyIcon name={t} size={48} /><span>{t}</span></div>)}</div>}
       {h && (
         <div className="season-sum">
-          <div><span>{h.league}</span><b>{h.place}º de {h.size}</b></div>
-          {h.cup && <div><span>Copa</span><b>{h.cup === "Final" ? "Finalista" : h.cup}</b></div>}
-          {h.intl && <div><span>Internacional</span><b>{h.intl.split(": ")[1] === "Final" ? "Finalista" : h.intl.split(": ")[1]}</b></div>}
-          <div><span>Récord</span><b>{h.record[0]}G {h.record[1]}E {h.record[2]}P</b></div>
-          {h.top && <div><span>Goleador</span><b>{h.top[0]} ({h.top[1]})</b></div>}
+          <div><span><Ico id="comp-league" />{h.league}</span><b>{h.place}º de {h.size}</b></div>
+          {h.cup && <div><span><Ico id="comp-cup" />Copa</span><b>{h.cup === "Final" ? "Finalista" : h.cup}</b></div>}
+          {h.intl && <div><span><Ico id="comp-intl" />Internacional</span><b>{h.intl.split(": ")[1] === "Final" ? "Finalista" : h.intl.split(": ")[1]}</b></div>}
+          <div><span><Ico id="fixture" />Récord</span><b>{h.record[0]}G {h.record[1]}E {h.record[2]}P</b></div>
+          {h.top && <div><span><Ico id="gol" />Goleador</span><b>{h.top[0]} ({h.top[1]})</b></div>}
         </div>
       )}
       <p>{verdict}</p>

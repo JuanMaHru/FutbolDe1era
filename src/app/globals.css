@@ -1667,3 +1667,13 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .game-title { display: flex; align-items: center; gap: 10px; }
 .game-title-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
 .diff-name, .tag { display: inline-flex; align-items: center; gap: 5px; } .diff-name svg, .tag svg { flex: none; }
+.ico { display: inline-grid; vertical-align: -2px; line-height: 0; margin-right: 3px; color: var(--accent); }
+.pcard-stats span, .j-club-stats span, .season-sum span, .ef, .starter, .sb-min, .ef-sub, .efem-title, .hint-chip, .dt-subs b { display: inline-flex; align-items: center; gap: 4px; justify-content: center; }
+.season-sum span { justify-content: flex-start; }
+.pcard-stats .ico, .j-club-stats .ico { margin: 0; color: inherit; opacity: .9; }
+.tline-head .ico { margin: 0; color: var(--muted); }
+.starter .ico, .sb-min .ico { color: inherit; }
+.ef.down .ico { color: #f2a598; }
+.dt-inj { display: inline-flex; align-items: center; margin-left: 4px; color: #f2a598; font-weight: 800; }
+.dt-inj .ico { color: inherit; margin-right: 1px; }
+.tline-cn .muted { font-size: 11px; font-weight: 700; }

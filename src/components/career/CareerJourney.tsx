@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "../GameIcon";
 import { useEffect, useState } from "react";
 import type { CareerState, SeasonLine } from "@/lib/career/engine";
 import { role, seasonTitlesOf, talentOf } from "@/lib/career/engine";
@@ -106,7 +107,7 @@ export function CareerJourney({ s, demo = false }: { s: CareerState; demo?: bool
               <Crest club={club} size={58} />
               <b className="j-club-name">{clubName(club)}</b>
               <span className="j-club-years">{hs[0].year}{hs.length > 1 ? `–${hs[hs.length - 1].year}` : ""}</span>
-              <div className="j-club-stats"><div><span>PJ</span><b>{tot.pj}</b></div><div><span>{defensive ? "VI" : "GLS"}</span><b>{defensive ? tot.cs : tot.g}</b></div><div><span>AST</span><b>{tot.as}</b></div></div>
+              <div className="j-club-stats"><div><span><Ico id="pj" size={12} />PJ</span><b>{tot.pj}</b></div><div><span><Ico id={defensive ? "valla" : "gol"} size={12} />{defensive ? "VI" : "GLS"}</span><b>{defensive ? tot.cs : tot.g}</b></div><div><span><Ico id="asist" size={12} />AST</span><b>{tot.as}</b></div></div>
               {won.length > 0 && <div className="j-club-tr">{won.slice(0, 6).map((x) => <span key={x} title={x}><TrophyIcon name={x} size={34} /></span>)}</div>}
             </div>
           );
@@ -116,7 +117,7 @@ export function CareerJourney({ s, demo = false }: { s: CareerState; demo?: bool
             <span className="j-club-flag">{NATIONS[s.nationality]?.flag}</span>
             <b className="j-club-name">{NATIONS[s.nationality]?.name}</b>
             <span className="j-club-years">Selección</span>
-            <div className="j-club-stats"><div><span>PJ</span><b>{s.caps}</b></div><div><span>GLS</span><b>{s.natGoals}</b></div></div>
+            <div className="j-club-stats"><div><span><Ico id="pj" size={12} />PJ</span><b>{s.caps}</b></div><div><span><Ico id="gol" size={12} />GLS</span><b>{s.natGoals}</b></div></div>
             {(() => { const nt = s.trophies.filter((x) => / con /.test(x)).map((x) => x.replace(/ \d{4}.*$/, "")); return nt.length ? <div className="j-club-tr">{[...new Set(nt)].map((x) => <span key={x} title={x}><TrophyIcon name={x} size={34} /></span>)}</div> : null; })()}
           </div>
         )}

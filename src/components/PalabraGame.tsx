@@ -1,4 +1,5 @@
 "use client";
+import { Ico } from "./GameIcon";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { dayNumber, pickDaily } from "@/lib/game/daily";
 import { dailyMeta } from "@/lib/game/daily-games";
@@ -128,8 +129,8 @@ export function PalabraGame({ day }: { day?: number }) {
       {!s.done && (
         <div className="row" style={{ justifyContent: "center", margin: "6px 0 10px" }}>
           {canHint ? (
-            s.hint ? <span className="hint-chip">{target.hint}</span> : (
-              <button className="btn btn-ghost small" onClick={() => { play("click"); g.save({ ...s, hint: true }); }}>Ver pista</button>
+            s.hint ? <span className="hint-chip"><Ico id="foco" />{target.hint}</span> : (
+              <button className="btn btn-ghost small" onClick={() => { play("click"); g.save({ ...s, hint: true }); }}><Ico id="foco" />Ver pista</button>
             )
           ) : (
             <span className="muted small">La pista se habilita después del 3.er error</span>
