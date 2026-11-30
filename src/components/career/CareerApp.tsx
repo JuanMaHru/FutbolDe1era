@@ -10,7 +10,7 @@ import { POSITIONS, COUNTRIES } from "@/lib/game/meta";
 import { dateKey } from "@/lib/game/daily";
 import { repBalance, spendRep, loadProfile } from "@/lib/progress";
 import { read, write } from "@/lib/storage";
-import { clubStyle } from "@/lib/clubs";
+import { clubStyle, clubName } from "@/lib/clubs";
 import { play } from "@/lib/sound";
 import { Crest } from "../art/Crest";
 import { Kit } from "../art/Kit";
@@ -235,7 +235,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
         <div className="ch-main">
           <div className="ch-name">{s.nick ? `“${s.nick}”` : s.name}</div>
           {s.nick && <div className="ch-real">{s.name}</div>}
-          <div className="ch-sub"><Crest club={s.club} size={20} /> {clubStyle(s.club).short} · {POSITIONS[s.position]?.label} · {NATIONS[s.nationality]?.flag ?? COUNTRIES[s.nationality]?.flag} · {s.age} años</div>
+          <div className="ch-sub"><Crest club={s.club} size={20} /> {clubName(s.club)} · {POSITIONS[s.position]?.label} · {NATIONS[s.nationality]?.flag ?? COUNTRIES[s.nationality]?.flag} · {s.age} años</div>
           <div className="ch-season">Temporada {s.season} ({E.currentYear(s)}) · {lg.name} · <Stars n={t.stars} /></div>
         </div>
         <div className="ovr"><b>{s.ovr}</b><span>NIVEL</span></div>
@@ -270,7 +270,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
       {next && (
         <div className="next-fx">
           <span>{COMP_ICON[next.fx.kind]}</span> Próximo: <b>{next.fx.comp}</b> · {next.fx.stage}
-          {next.fx.rival && <> · vs <Crest club={next.fx.rival} size={16} /> <b>{clubStyle(next.fx.rival).short}</b></>}
+          {next.fx.rival && <> · vs <Crest club={next.fx.rival} size={16} /> <b>{clubName(next.fx.rival)}</b></>}
           {next.fx.rival && isDerby(team, next.fx.rival) && <span className="derby-tag">CLÁSICO</span>}
         </div>
       )}
@@ -316,7 +316,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
                 {s.history.map((h) => (
                   <tr key={h.season}>
                     <td>{h.year}</td>
-                    <td className="name"><Crest club={h.club} size={18} /> {clubStyle(h.club).short} {[...E.seasonTitlesOf(s, h), ...h.awards].slice(0, 4).map((x) => <TrophyIcon key={x} name={x} size={16} />)}</td>
+                    <td className="name"><Crest club={h.club} size={18} /> {clubName(h.club)} {[...E.seasonTitlesOf(s, h), ...h.awards].slice(0, 4).map((x) => <TrophyIcon key={x} name={x} size={16} />)}</td>
                     <td>{h.pj}</td><td>{r === "ARQ" || r === "DEF" ? h.cleanSheets : h.goals}</td><td>{r === "ARQ" ? h.goals : h.assists}</td><td>{h.avg}</td><td>{h.place}º</td>
                   </tr>
                 ))}
@@ -361,7 +361,7 @@ function TableView({ table, me }: { table: E.Table; me: string }) {
         <tbody>
           {shown.map(([c, r]) => {
             const i = rows.findIndex(([x]) => x === c);
-            return <tr key={c} className={c === me ? "me" : ""}><td>{i + 1}</td><td className="name"><Crest club={c} size={16} /> {clubStyle(c).short}</td><td>{r.pj}</td><td>{r.gf - r.ga}</td><td className="total">{r.pts}</td></tr>;
+            return <tr key={c} className={c === me ? "me" : ""}><td>{i + 1}</td><td className="name"><Crest club={c} size={16} /> {clubName(c)}</td><td>{r.pj}</td><td>{r.gf - r.ga}</td><td className="total">{r.pts}</td></tr>;
           })}
         </tbody>
       </table>
@@ -399,7 +399,7 @@ function FxRow({ f }: { f: Fixture }) {
   return (
     <li className={`fx ${won ? "w" : draw ? "d" : "l"} ${r.key ? "" : "sim"}`}>
       <span className="fx-comp">{COMP_ICON[f.kind]} {f.stage}</span>
-      <span className="fx-rival"><Crest club={f.rival} size={16} /> {clubStyle(f.rival).short}</span>
+      <span className="fx-rival"><Crest club={f.rival} size={16} /> {clubName(f.rival)}</span>
       <span className="fx-score">{r.gf}-{r.ga}{r.pens ? ` (${r.pens[0]}-${r.pens[1]})` : ""}</span>
       <span className="fx-rating">{r.played ? (r.goals ? "⚽".repeat(Math.min(r.goals, 3)) : r.rating) : "—"}</span>
     </li>
@@ -436,7 +436,7 @@ function AutoLog({ lines }: { lines: string[] }) {
       <ul>
         {lines.map((l, i) => {
           const [res, comp, rival, score, mine] = l.split("|");
-          return <li key={i} className={`al-${res}`}><span>{comp}</span><span><Crest club={rival} size={14} /> {clubStyle(rival).short}</span><b>{score}</b><span>{mine}</span></li>;
+          return <li key={i} className={`al-${res}`}><span>{comp}</span><span><Crest club={rival} size={14} /> {clubName(rival)}</span><b>{score}</b><span>{mine}</span></li>;
         })}
       </ul>
     </details>
@@ -532,13 +532,13 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       <p className="comp-badge"><span>{COMP_ICON[fx.kind]}</span> {fx.comp} · {fx.stage}</p>
       {derby && <p className="derby-banner">🔥 CLÁSICO 🔥</p>}
       <div className="scoreboard live" style={{ "--b1": colors[0], "--b2": colors[1] } as React.CSSProperties}>
-        <div className="sb-team"><Crest club={team} size={50} /><span>{clubStyle(team).short}</span></div>
+        <div className="sb-team"><Crest club={team} size={50} /><span>{clubName(team)}</span></div>
         <div className="sb-center">
           {phase === "pre" ? <div className="sb-vs">VS</div> : <div className="sb-score">{us} <span>-</span> {them}</div>}
           {phase !== "pre" && phase !== "post" && <div className="sb-min">⏱️ {minuteNow > 90 ? `90+${minuteNow - 90}` : minuteNow}&apos;</div>}
           {agg && <div className="sb-agg">Ida: {agg[0]}-{agg[1]}</div>}
         </div>
-        <div className="sb-team"><Crest club={rival} size={50} /><span>{clubStyle(rival).short}</span></div>
+        <div className="sb-team"><Crest club={rival} size={50} /><span>{clubName(rival)}</span></div>
       </div>
     </>
   );
@@ -766,7 +766,7 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
         <h3 className="offers-title">Ofertas para la próxima temporada</h3>
         <div className="offers">
           <button className="offer on" onClick={() => { play("click"); save(E.startNextSeason(s, null, R)); }}>
-            <Crest club={s.club} size={46} /><span className="offer-name">Quedarme en {clubStyle(s.club).short}</span><span className="muted small">{s.nextIntl ? `Jugás ${s.nextIntl}` : "Más confianza del DT"}</span>
+            <Crest club={s.club} size={46} /><span className="offer-name">Quedarme en {clubName(s.club)}</span><span className="muted small">{s.nextIntl ? `Jugás ${s.nextIntl}` : "Más confianza del DT"}</span>
           </button>
           {(s.offers ?? []).map((o: Offer) => (
             <button key={o.club} className={`offer ${o.tag ? `tag-${o.tag}` : ""}`} onClick={() => { play("win"); save(E.startNextSeason(s, o, R)); }}>
@@ -793,7 +793,7 @@ function Retired({ s, save }: { s: CareerState; save: (s: CareerState | null) =>
         onSkip={() => save({ ...s, farewell: null })}
         onDone={(r) => {
           const h = s.history[s.history.length - 1];
-          const line = `👋 Partido despedida: ${clubStyle(r.team).short} ${r.score[0]}-${r.score[1]} ${r.rival === "Estrellas del mundo" ? r.rival : clubStyle(r.rival).short}${r.goals ? ` (${r.goals === 1 ? "1 gol tuyo" : `${r.goals} goles tuyos`})` : ""}`;
+          const line = `👋 Partido despedida: ${clubName(r.team)} ${r.score[0]}-${r.score[1]} ${r.rival === "Estrellas del mundo" ? r.rival : clubName(r.rival)}${r.goals ? ` (${r.goals === 1 ? "1 gol tuyo" : `${r.goals} goles tuyos`})` : ""}`;
           save({ ...s, farewell: r, history: h ? [...s.history.slice(0, -1), { ...h, highlights: [...(h.highlights ?? []), line] }] : s.history });
         }} />
     );

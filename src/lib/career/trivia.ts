@@ -5,7 +5,7 @@ import type { Coach, Player } from "../game/types";
 import type { CareerEntry } from "../game/careers";
 import { COUNTRIES, LEAGUES as GAME_LEAGUES, POSITIONS } from "../game/meta";
 import { ageOn } from "../game/compare";
-import { clubStyle } from "../clubs";
+import { clubName } from "../clubs";
 import { read, write } from "../storage";
 
 /** Preguntas generadas desde la base: tu conocimiento real decide las jugadas. */
@@ -40,7 +40,7 @@ function build(key: string, text: string, correct: string, wrongs: string[], r: 
   return { key, text, options, answer: options.indexOf(correct) };
 }
 const flag = (c: string) => `${COUNTRIES[c]?.flag ?? ""} ${COUNTRIES[c]?.name ?? c}`.trim();
-const short = (c: string) => clubStyle(c).short;
+const short = (c: string) => clubName(c);
 const today = () => new Date();
 
 type Gen = (r: () => number) => Question | null;

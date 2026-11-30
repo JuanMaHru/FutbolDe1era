@@ -1,6 +1,6 @@
 import type { Attribute, Cell, Entity, GameId } from "@/lib/game/types";
 import { COUNTRIES, LEAGUES, LINE_LABEL, POSITIONS } from "@/lib/game/meta";
-import { clubStyle } from "@/lib/clubs";
+import { clubName as officialName } from "@/lib/clubs";
 import { Crest } from "./art/Crest";
 import { Kit } from "./art/Kit";
 
@@ -60,7 +60,7 @@ export function MysteryCard({
   const facts: { label: string; value: React.ReactNode; state: "hit" | "near" | "none" }[] = [
     {
       label: gameId === "jugador" ? "Club" : "Equipo",
-      value: club?.hit ? <><Crest club={clubName} size={18} /> {clubStyle(clubName).short}</> : club ? "Misma liga" : "?",
+      value: club?.hit ? <><Crest club={clubName} size={18} /> {officialName(clubName)}</> : club ? "Misma liga" : "?",
       state: club ? (club.hit ? "hit" : "near") : "none",
     },
     {

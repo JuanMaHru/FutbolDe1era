@@ -1191,3 +1191,6 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .mode-won .mode-cta { color: var(--hit); }
 .mode-playing { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
 .mode-playing .mode-cta { color: var(--accent); }
+/* Nombres oficiales completos: que entren sin romper el diseño */
+.sb-team span { text-align: center; line-height: 1.15; overflow-wrap: anywhere; font-size: 13px; }
+.fw-team { text-align: left; line-height: 1.15; font-size: 13px; }

@@ -5,7 +5,7 @@ import { NATIONS } from "@/lib/career/world";
 import { PLAYERS } from "@/lib/game/games";
 import { useExtraPlayers } from "@/lib/game/extra";
 import { fameOf } from "@/lib/difficulty";
-import { clubStyle } from "@/lib/clubs";
+import { clubStyle, clubName } from "@/lib/clubs";
 import { play } from "@/lib/sound";
 import { Crest } from "../art/Crest";
 import { Confetti } from "../Confetti";
@@ -67,8 +67,8 @@ export function Farewell({ s, onDone, onSkip }: { s: CareerState; onDone: (r: Fa
         <h2>Tu partido despedida</h2>
         <p className="muted small" style={{ margin: 0 }}>Elegí los equipos y a quiénes invitás. El estadio ya está lleno.</p>
         <div className="fw-teams">
-          <div><b>Tu equipo</b>{teams.map((t) => <button key={t} className={`fw-team ${team === t ? "on" : ""}`} onClick={() => { setTeam(t); if (rival === t) setRival(teams.find((x) => x !== t) ?? t); }}><Crest club={t} size={22} /> {clubStyle(t).short}</button>)}</div>
-          <div><b>Rival</b>{teams.filter((t) => t !== team).map((t) => <button key={t} className={`fw-team ${rival === t ? "on" : ""}`} onClick={() => setRival(t)}><Crest club={t} size={22} /> {clubStyle(t).short}</button>)}
+          <div><b>Tu equipo</b>{teams.map((t) => <button key={t} className={`fw-team ${team === t ? "on" : ""}`} onClick={() => { setTeam(t); if (rival === t) setRival(teams.find((x) => x !== t) ?? t); }}><Crest club={t} size={22} /> {clubName(t)}</button>)}</div>
+          <div><b>Rival</b>{teams.filter((t) => t !== team).map((t) => <button key={t} className={`fw-team ${rival === t ? "on" : ""}`} onClick={() => setRival(t)}><Crest club={t} size={22} /> {clubName(t)}</button>)}
             {teams.length < 2 && <span className="muted small">Jugaste en un solo club: enfrentás a un combinado de estrellas.</span>}</div>
         </div>
         {candidates.length > 0 && (
@@ -122,7 +122,7 @@ export function Farewell({ s, onDone, onSkip }: { s: CareerState; onDone: (r: Fa
         <section className="card farewell fw-scene">
           <Confetti fire={confetti + 1} />
           <div className="event-icon">🏆</div>
-          <h2>{clubStyle(team).short} {score[0]} - {score[1]} {teams.length < 2 ? rivalName : clubStyle(rival).short}</h2>
+          <h2>{clubName(team)} {score[0]} - {score[1]} {teams.length < 2 ? rivalName : clubName(rival)}</h2>
           <p>{GESTURES[gesture ?? 0][1]}</p>
           <p>{goals ? `Te despediste con ${goals === 1 ? "un gol" : `${goals} goles`}.` : "No hubo gol, pero nadie se va a olvidar de esta tarde."} {won ? "Y ganaste tu último partido." : ""} Después del pitazo final, das la vuelta olímpica con tus compañeros mientras suena tu canción.</p>
           {s.history.filter((h) => h.club === team).length >= 7 && <p className="notice">🔢 El club anunció que la {s.number} no la va a volver a usar nadie.</p>}
