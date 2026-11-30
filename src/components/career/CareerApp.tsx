@@ -373,12 +373,14 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
         </div>
       )}
 
+      <div key={s.post ? "post" : `${s.phase}-${s.season}-${s.idx}-${s.national?.idx ?? ""}`} className="screen-in">
       {s.post ? <PostMatchView s={s} save={save} /> : <>
       {s.phase === "event" && <EventStep s={s} save={save} />}
       {(s.phase === "match" || s.phase === "national") && <MatchStep key={`${s.season}-${s.idx}-${s.national?.idx ?? ""}`} s={s} save={save} />}
       {s.phase === "season-end" && <SeasonEnd s={s} save={save} />}
       {s.phase === "retired" && <Retired s={s} save={save} />}
       </>}
+      </div>
 
       {inSeason && (
         <div className="row" style={{ marginTop: 10 }}>
@@ -661,7 +663,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
     const p = { d, bonus: E.signatureBonus(s, isGk ? "penalty-save" : "penalty"), foot: s.foot, shots: s.shots, fame: s.fame, team, rival };
     const done = (ok: boolean, shot?: E.ShotRecord) => { if (shot) shots.current.push(shot); finishMatch({ ...res, pens: E.shootout(s, ok, R) }); };
     return (
-      <section className="match card">
+      <section key="pens" className="match card screen-in">
         {header}
         <p className="match-note">{agg ? "¡Global empatado!" : "¡Empate!"} Se define por penales.</p>
         {!res.played ? <button className="btn btn-primary big-cta" onClick={() => done(R() < 0.5)}>Ver la tanda desde afuera</button>
@@ -673,7 +675,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
 
   if (absent) {
     return (
-      <section className="match card">
+      <section key="absent" className="match card screen-in">
         {header}
         <h2>{s.injury > 0 ? "🩹 Estás lesionado" : "🟥 Estás suspendido"}</h2>
         <p>{s.injury > 0 ? `Te quedan ${plural(s.injury, "fecha", "fechas")} de recuperación.` : `Te quedan ${plural(s.suspension, "fecha", "fechas")} de suspensión.`}</p>
@@ -684,7 +686,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
 
   if (phase === "pre") {
     return (
-      <section className="match card">
+      <section key="pre" className="match card screen-in">
         {header}
         <p className="muted small" style={{ margin: 0 }}>Fuerza {Math.round(strengthOf(team))} vs {Math.round(strengthOf(rival))}{fx.knockout ? (fx.leg === 1 ? " · Partido de ida" : " · Eliminación: si empatan, penales") : ""}</p>
         <p className={`starter ${started ? "yes" : "no"}`}><Ico id={started ? "titular" : "banco"} size={18} />{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? `Suplente · entrás en el 2º tiempo · ${plan.kinds.length === 1 ? "1 jugada" : `${plan.kinds.length} jugadas`}` : "Suplente · capaz no entrás"}</p>
@@ -710,7 +712,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const [sa, sb] = E.scoreAt(plan, effects, i);
   const sit = situation(fx, plan.minutes[i], sa, sb, agg, defensive, derby);
   return (
-    <section className="match card live-card">
+    <section key={`m${i}-${phase}`} className="match card live-card screen-in">
       {header}
       {phase === "burst" && effects.length ? (
         <Burst kind={moments[moments.length - 1].kind} ok={moments[moments.length - 1].ok} effect={effects[effects.length - 1]} colors={colors} />
