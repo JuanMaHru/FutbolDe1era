@@ -117,3 +117,4 @@ Partidos simulados: ${lines.length} · ${w}G ${d}E ${p}P	Simulated matches: $1 �
 Firmaste como DT de ${input.club}. La directiva espera: ${expectation(cal).label.toLowerCase()}.	You signed as manager of $1. The board expects: $2.	Você assinou como técnico do $1. A diretoria espera: $2.
 La directiva de ${clubName(s.firedFrom ?? club)} perdió la paciencia. El resto de la temporada lo mirás desde tu casa; a fin de año llegan nuevas propuestas.	The $1 board ran out of patience. You'll watch the rest of the season from home; new offers arrive at the end of the year.	A diretoria do $1 perdeu a paciência. Você assiste ao resto da temporada de casa; no fim do ano chegam novas propostas.
 Finalista	Runner-up	Vice-campeão
+📋 ¿Preferís dirigir? Probá el Modo DT	📋 Rather manage? Try Manager Mode	📋 Prefere comandar? Experimente o Modo Técnico

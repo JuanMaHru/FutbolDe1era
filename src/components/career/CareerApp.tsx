@@ -112,6 +112,7 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
       <h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}><span className="hl">Modo Carrera</span></h1>
       <p className="lead">Creá tu jugador y viví toda su carrera: liga completa, copas, torneos internacionales y la selección. Los partidos importantes los jugás vos; el resto se simula pero cuenta.</p>
       <Link className="btn btn-ghost demo-btn" href="/vitrina">🏆 Ver todos los títulos, premios y logros</Link>
+      <Link className="btn btn-ghost demo-btn" href="/modo-dt">📋 ¿Preferís dirigir? Probá el Modo DT</Link>
       <button className="btn btn-ghost demo-btn" onClick={() => { play("click"); setDemo(demo ? null : demoCareer()); }}>{demo ? "✕ Cerrar ejemplo" : "👀 Ver un final de carrera de ejemplo"}</button>
       {demo && (
         <div className="demo-box">
