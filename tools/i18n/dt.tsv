@@ -163,3 +163,14 @@ Llevás ${e.goals} goles en ${r.where}. El récord es de ${e.prevHolder}: ${e.pr
 Llevás ${e.goals} goles en ${r.where}. Tu propio récord es de ${e.prev}: ¿vas por más?	You have $1 goals in $2. Your own record is $3: going for more?	Você tem $1 gols em $2. Seu próprio recorde é $3: vai atrás de mais?
 ¡Ya son ${e.goals} goles en ${r.where}! Superaste a ${e.prevHolder} (${e.prev}). Tu nombre queda en la historia del fútbol.	That's $1 goals in $2! You overtook $3 ($4). Your name goes down in football history.	Já são $1 gols em $2! Você superou $3 ($4). Seu nome fica na história do futebol.
 ¡${e.goals} goles en ${r.where}! Superaste tu propio récord (${e.prev}). Ya no competís con nadie más que con vos.	$1 goals in $2! You beat your own record ($3). Now you only compete with yourself.	$1 gols em $2! Você superou seu próprio recorde ($3). Agora só compete com você mesmo.
+⚽ ¡Gol de ${clubName(team)}! ${mate(s, k + 1)} la empuja adentro.	⚽ Goal for $1! $2 pokes it in.	⚽ Gol do $1! $2 empurra para dentro.
+Gol de ${clubName(rival)}.	$1 goal.	Gol do $1.
+⚽ ¡GOL TUYO!	⚽ YOUR GOAL!	⚽ GOL SEU!
+¡Asistencia tuya para el gol!	Your assist for the goal!	Assistência sua para o gol!
+¡Atajada tuya!	Your save!	Defesa sua!
+${L}: no salió y terminó en gol rival.	$1: it didn't work and ended in a rival goal.	$1: não deu certo e terminou em gol rival.
+${L}: bien resuelta.	$1: well executed.	$1: bem resolvida.
+${L}: no salió.	$1: it didn't work.	$1: não deu certo.
+Minuto a minuto	Minute by minute	Minuto a minuto
+¡GOOOL!	GOOOAL!	GOOOL!
+Gol rival	Rival goal	Gol rival

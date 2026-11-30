@@ -30,7 +30,7 @@ export const DONATE: { links: { amount: string; label: string; url: string }[]; 
     { amount: "$5.000", label: "Una entrada a la cancha 🎟️", url: "https://mpago.la/28JXdw2" },
   ],
   /** Alias de Mercado Pago para transferir cualquier monto (ej.: futbol.de.primera.mp). */
-  alias: "juanmahru",
+  alias: "",
   /** Opcional: link con monto libre (p. ej. un link.mercadopago.com.ar/tuusuario). */
   freeAmountUrl: "",
 };

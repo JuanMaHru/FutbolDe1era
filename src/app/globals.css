@@ -1343,3 +1343,13 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .acc-choice { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: var(--surface-2); }
 .acc-choice p { margin: 0; }
 .acc-opt { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); font-size: 13px; }
+/* Gol en pantalla (Modo DT) */
+.dt-live { position: relative; }
+.goal-flash { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; border-radius: inherit; padding: 16px; cursor: pointer;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c1) 80%, #000) 0%, color-mix(in srgb, var(--c1) 40%, #05080a) 70%); animation: liftIn .2s ease-out; }
+.goal-flash.them { background: radial-gradient(circle at 50% 40%, #3a1a17 0%, #0d0706 75%); }
+.gf-big { font-family: var(--display); font-size: clamp(46px, 14vw, 76px); line-height: 1; color: #fff; text-shadow: 0 4px 0 var(--c2), 0 0 30px rgba(255,255,255,.35); animation: liftPop .5s ease-out both; }
+.goal-flash.them .gf-big { font-size: clamp(30px, 9vw, 44px); color: #f2a598; text-shadow: none; }
+.gf-who { font-weight: 800; font-size: 17px; color: #fff; max-width: 320px; }
+.gf-score { font-size: 13px; color: rgba(255,255,255,.8); font-weight: 700; }
+.minlog { margin-top: 10px; text-align: left; }

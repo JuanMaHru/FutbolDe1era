@@ -375,6 +375,8 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
   const [subOut, setSubOut] = useState<string | null>(null);
   const [after, setAfter] = useState<DTState | null>(null);
   const [lifted, setLifted] = useState(false);
+  const [flash, setFlash] = useState<D.MatchEvent | null>(null);
+  const flashRef = useRef(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   // Al irte a otra pestaña el partido se pausa; al volver, sigue donde estaba.
   const wasRunning = useRef(false);
@@ -393,9 +395,14 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
     timer.current = setInterval(() => {
       setM((cur) => {
         if (!cur || cur.done || cur.ask) return cur;
+        if (flashRef.current) return cur; // el gol se está mostrando: el reloj espera
         const n = D.tick(sx, cur, R);
-        const g = n.events.length > cur.events.length ? n.events[n.events.length - 1] : null;
-        if (g?.kind === "goal") play(g.us ? "win" : "lose");
+        const g = n.events.slice(cur.events.length).find((e) => e.kind === "goal");
+        if (g) {
+          play(g.us ? "win" : "lose");
+          flashRef.current = true; setFlash(g);
+          setTimeout(() => { flashRef.current = false; setFlash(null); }, g.us ? 2200 : 1500);
+        }
         return n;
       });
     }, s.playAll ? 260 / speed : 90);
@@ -466,6 +473,15 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
         <div className="sb-team"><Crest club={m.rival} size={46} /><span>{clubName(m.rival)}</span></div>
       </div>
       <div className="dt-progress"><span style={{ width: `${(m.min / 90) * 100}%` }} /></div>
+      {flash && (
+        <div className={`goal-flash ${flash.us ? "us" : "them"}`} style={{ "--c1": colors[0], "--c2": colors[1] } as React.CSSProperties} onClick={() => { flashRef.current = false; setFlash(null); }}>
+          <Crest club={flash.us ? club : m.rival} size={64} />
+          <b className="gf-big">{flash.us ? "¡GOOOL!" : "Gol rival"}</b>
+          <span className="gf-who">{flash.text.replace(/\|a:.+$/, "").replace(/^\S+\s/, "").replace(/^¡Gol! /, "")}</span>
+          <span className="gf-score">{clubName(club)} {m.gf} - {m.ga} {clubName(m.rival)} · {flash.min}&apos;</span>
+          {flash.us && <Confetti fire={flash.min} colors={colors} />}
+        </div>
+      )}
 
       {m.ask && (
         <div className="dt-ask">

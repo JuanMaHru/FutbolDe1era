@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as E from "@/lib/career/engine";
 import type { CareerState, Fixture, MatchResult, Moment, MomentKind, Offer } from "@/lib/career/engine";
 import { CAREER_COUNTRIES, LEAGUES, NATIONS, clubInfo, isDerby, startingOffers, strengthOf } from "@/lib/career/world";
-import { eventById, resolveChoice, type Effect } from "@/lib/career/events";
+import { eventById, mate, resolveChoice, type Effect } from "@/lib/career/events";
 import { matchComments, situation } from "@/lib/career/comments";
 import { POSITIONS, COUNTRIES } from "@/lib/game/meta";
 import { dateKey } from "@/lib/game/daily";
@@ -16,7 +16,7 @@ import { Crest } from "../art/Crest";
 import { Kit } from "../art/Kit";
 import { Confetti } from "../Confetti";
 import { CareerJourney } from "./CareerJourney";
-import { MomentRunner, PenaltySave, PenaltyShoot } from "./Moments";
+import { MOMENT_LOOK, MomentRunner, PenaltySave, PenaltyShoot } from "./Moments";
 import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
 import { TrophyIcon } from "./Trophy";
@@ -563,7 +563,8 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
         {injuryNote && <p className="match-note injury-note">{injuryNote}{s.age >= 30 ? " Con los años, el cuerpo pide más cuidado." : ""}</p>}
         <p className="match-note">{won ? "¡Victoria!" : res.gf === res.ga && !res.pens ? "Empate" : "Derrota"} · {res.note}</p>
         <ul className="comments">{comments.map((c, k) => <li key={k} style={{ animationDelay: `${k * 120}ms` }}>{c}</li>)}</ul>
-        {showFeed && <Feed items={feed} title="Pelota parada" />}
+        {showFeed && moments.length > 0 && <MinuteLog items={liveLog(s, plan, feed, moments, effects, team, rival, 95)} title="Minuto a minuto" />}
+        {showFeed && moments.length === 0 && <Feed items={feed} title="Pelota parada" />}
         {res.timeline.length > 0 && (
           <div className="goals-line">{res.timeline.map((g, k) => <span key={k} className={g.us ? "us" : "them"}>{g.mine ? "⚽" : g.us ? "•" : "○"} {g.min}&apos;</span>)}</div>
         )}
@@ -636,7 +637,6 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
         <Burst kind={moments[moments.length - 1].kind} ok={moments[moments.length - 1].ok} effect={effects[effects.length - 1]} colors={colors} />
       ) : (
         <>
-          <Feed items={feed.filter((f) => f.min < minuteNow).slice(-1)} mini />
           <div className={`situation ${plan.minutes[i] >= 85 ? "late" : ""}`}>
             <div className="sit-top"><span className="sit-min">{sit.minute}</span>{sit.tags.map((t) => <span key={t} className="sit-tag">{t}</span>)}</div>
             <p className="sit-head">{sit.headline}</p>
@@ -648,8 +648,37 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
           <MomentRunner key={i} kind={kind} d={d} bonus={E.signatureBonus(s, kind)} foot={s.foot} shots={s.shots} fame={s.fame} team={team} rival={rival} onDone={onMoment} />
         </>
       )}
+      <MinuteLog items={liveLog(s, plan, feed, moments, effects, team, rival, minuteNow - 1)} />
       <Confetti fire={confetti} colors={colors} />
     </section>
+  );
+}
+
+/** Relato minuto a minuto del partido (modo jugador): goles, tus jugadas y las pelotas paradas, hasta `upTo`. */
+function liveLog(s: CareerState, plan: E.LivePlan, feed: E.FeedItem[], moments: Moment[], effects: E.Effect3[], team: string, rival: string, upTo: number): E.FeedItem[] {
+  const out: E.FeedItem[] = [];
+  const feedGoal = (min: number, us: boolean) => feed.some((f) => f.goal && f.min === min && f.us === us);
+  plan.baseFor.forEach((m, k) => { if (m <= upTo && !feedGoal(m, true)) out.push({ min: m, us: true, kind: "corner", goal: true, text: `⚽ ¡Gol de ${clubName(team)}! ${mate(s, k + 1)} la empuja adentro.` }); });
+  plan.baseAgainst.forEach((m) => { if (m <= upTo && !feedGoal(m, false)) out.push({ min: m, us: false, kind: "corner", goal: true, text: `Gol de ${clubName(rival)}.` }); });
+  feed.forEach((f) => { if (f.min <= upTo) out.push(f); });
+  moments.forEach((mo, k) => {
+    const e = effects[k], m = plan.minutes[k], L = MOMENT_LOOK[mo.kind]?.label ?? "Jugada";
+    const text = e?.goal ? "⚽ ¡GOL TUYO!" : e?.assist ? "¡Asistencia tuya para el gol!" : e?.save ? "¡Atajada tuya!" : e?.them ? `${L}: no salió y terminó en gol rival.` : mo.ok ? `${L}: bien resuelta.` : `${L}: no salió.`;
+    out.push({ min: m, us: mo.ok, kind: "corner", goal: !!(e?.goal || e?.assist), text });
+  });
+  return out.sort((a, b) => b.min - a.min);
+}
+
+/** Lista "minuto a minuto" (la más nueva arriba), igual que en el Modo DT. */
+function MinuteLog({ items, title }: { items: E.FeedItem[]; title?: string }) {
+  if (!items.length) return null;
+  return (
+    <div className="minlog">
+      {title && <p className="feed-title">{title}</p>}
+      <ul className="dt-feed">
+        {items.map((f, k) => <li key={`${f.min}-${k}`} className={`dt-ev ${f.goal ? "ev-goal" : ""} ${f.us ? "us" : "them"}`}><span className="dt-ev-min">{f.min}&apos;</span>{f.text}</li>)}
+      </ul>
+    </div>
   );
 }
 
