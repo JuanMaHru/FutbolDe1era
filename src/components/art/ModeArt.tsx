@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "intruso" | "conexion" | "anios" | "club";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -123,6 +123,14 @@ export function ModeArt({ mode }: { mode: ModeId }) {
       return (
         <div className="art art-cx">
           <span>A</span><i /><span>?</span><i /><span>B</span>
+        </div>
+      );
+    case "piramide":
+      return (
+        <div className="art art-pyr">
+          <span className="p1">1</span>
+          <span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span>
         </div>
       );
     case "masomenos":

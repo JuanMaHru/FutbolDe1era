@@ -42,6 +42,7 @@ const es = {
   "mode.bingo": "Bingo Futbolero",
   "mode.once": "Armá el 11",
   "mode.masomenos": "Más o Menos",
+  "mode.piramide": "Pirámide",
   "mode.intruso": "El intruso",
   "mode.anios": "¿En qué año?",
   "mode.club": "¿De qué club es?",

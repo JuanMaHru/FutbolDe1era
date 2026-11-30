@@ -11,6 +11,7 @@ import { Archive } from "@/components/Archive";
 import { TrayectoriaGame } from "@/components/TrayectoriaGame";
 import { OrderGame } from "@/components/OrderGame";
 import { MasOMenosGame } from "@/components/MasOMenosGame";
+import { PyramidGame } from "@/components/PyramidGame";
 import { IntrusoGame } from "@/components/IntrusoGame";
 import { AniosGame } from "@/components/AniosGame";
 import { ClubGame } from "@/components/ClubGame";
@@ -43,6 +44,8 @@ function Page({ path }: { path: string }) {
   if (ic) return ic[1] === "intruso" ? <IntrusoGame key={path} day={ic[2] ? Number(ic[2]) : undefined} /> : <ConexionGame key={path} day={ic[2] ? Number(ic[2]) : undefined} />;
   const mm = path.match(/^\/mas-o-menos(?:\/(\d+))?$/);
   if (mm) return <MasOMenosGame key={path} day={mm[1] ? Number(mm[1]) : undefined} />;
+  const py = path.match(/^\/piramide(?:\/(\d+))?$/);
+  if (py) return <PyramidGame key={path} day={py[1] ? Number(py[1]) : undefined} />;
   const other = path.match(/^\/(once|palabra|bingo)(?:\/(\d+))?$/);
   if (other) {
     const day = other[2] ? Number(other[2]) : undefined;

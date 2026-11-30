@@ -33,6 +33,7 @@ const MODES: Mode[] = [
   { id: "anios", href: "/en-que-anio", badge: "new", desc: "Momentos históricos: ¿en qué año fue?" },
   { id: "conexion", href: "/conexion", badge: "new", desc: "Uní dos jugadores con compañeros de equipo" },
   { id: "masomenos", href: "/mas-o-menos", badge: "new", desc: "¿Vale más o menos? Valores, goles, estadios…" },
+  { id: "piramide", href: "/piramide", badge: "new", desc: "Ordená 10 jugadores del #1 al #10" },
   { id: "ligas", href: "/ligas", desc: "Tabla semanal con tu grupo" },
   { id: "archivo", href: "/archivo", desc: "Jugá los días que te perdiste" },
 ];

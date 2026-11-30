@@ -29,6 +29,7 @@ export const DIFF: Partial<Record<GameId, Cfg & { unit: string }>> = {
   conexion: { ...c({ tries: 6, time: 0 }, { tries: 4, time: 240 }, { tries: 4, time: 150 }), unit: "vidas" },
   masomenos: { ...c({ tries: 0, time: 0 }, { tries: 0, time: 0, perRound: 15 }, { tries: 0, time: 0, perRound: 8 }), unit: "" },
   intruso: { ...c({ tries: 0, time: 0 }, { tries: 0, time: 0, perRound: 25 }, { tries: 0, time: 0, perRound: 15 }), unit: "" },
+  piramide: { ...c({ tries: 0, time: 0 }, { tries: 0, time: 0, perRound: 20 }, { tries: 0, time: 0, perRound: 12 }), unit: "" },
   anios: { ...c({ tries: 0, time: 0 }, { tries: 0, time: 0, perRound: 25 }, { tries: 0, time: 0, perRound: 15 }), unit: "" },
 };
 export const cfgOf = (game: GameId, level: Level): LevelCfg => DIFF[game]?.[level] ?? { tries: 0, time: 0 };

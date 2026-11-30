@@ -23,6 +23,7 @@ export const DAILY: DailyMeta[] = [
   { id: "club", title: "¿De qué club es?", short: "Club", path: "/club", max: 6, icon: "🏟️" },
   { id: "anios", title: "¿En qué año?", short: "Año", path: "/en-que-anio", max: 8, icon: "📅" },
   { id: "masomenos", title: "Más o Menos", short: "Más o Menos", path: "/mas-o-menos", max: 20, icon: "⚖️" },
+  { id: "piramide", title: "Pirámide", short: "Pirámide", path: "/piramide", max: 10, icon: "🔺" },
 ];
 export const DAILY_IDS = DAILY.map((d) => d.id);
 export const dailyMeta = (id: GameId) => DAILY.find((d) => d.id === id)!;

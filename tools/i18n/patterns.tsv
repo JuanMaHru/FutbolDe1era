@@ -271,3 +271,6 @@ Te faltan (\d+) de reputación\.	You're $1 reputation short.	Faltam $1 de reputa
 🔢 Cambiaste a la (\d+)\.	🔢 You switched to No. $1.	🔢 Você trocou para a $1.
 🤝 Llamar a tu representante · ⭐ (\d+)	🤝 Call your agent · ⭐ $1	🤝 Ligar para seu empresário · ⭐ $1
 🤝 Tu representante puede conseguirte un club mejor por ⭐ (\d+)\. Te faltan (\d+)\.	🤝 Your agent can get you a better club for ⭐ $1. You're $2 short.	🤝 Seu empresário pode te conseguir um clube melhor por ⭐ $1. Faltam $2.
+Jugador (\d+) de (\d+)	Player $1 of $2	Jogador $1 de $2
+🆘 Ayuda usada: tenías (\d+) bien	🆘 Help used: you had $1 right	🆘 Ajuda usada: você tinha $1 certos
+Puesto (\d+)	Spot $1	Posição $1
