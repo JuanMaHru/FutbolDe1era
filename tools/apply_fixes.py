@@ -3,6 +3,9 @@
 - Nacimiento: si el dato estaba marcado para revisar o difiere más de 40 días.
 - Saca la marca "check" a quien quedó verificado (ID confiable y sin diferencias)."""
 import json, os, re, sys, unicodedata, datetime
+# --auto (actualización diaria): solo pases y fechas de nacimiento. No saca marcas "check", así no cambia
+# qué jugadores entran en los retos diarios (eso movería los retos de todos los días, incluso los pasados).
+AUTO = "--auto" in sys.argv
 sys.path.insert(0, os.path.dirname(__file__))
 import wikidata as wd
 
@@ -42,7 +45,7 @@ for r in rep["players"]:
         changes.append(f"{p['name']}: nació {p['birthDate']} → {b}"); p["birthDate"] = b
     elif b: remaining.append("nac")
     if any(i.startswith("nacionalidad") for i in r["issues"]): remaining.append("pais")
-    if p.get("check") and not [x for x in remaining if x != "club-viejo"]:
+    if not AUTO and p.get("check") and not [x for x in remaining if x != "club-viejo"]:
         del p["check"]; changes.append(f"{p['name']}: verificado ✓")
 byc = {c["id"]: c for c in coaches}
 for r in rep["coaches"]:
@@ -50,7 +53,7 @@ for r in rep["coaches"]:
     if score < 6: continue
     if r.get("birth_wd") and c["birthDate"] != r["birth_wd"] and (c.get("check") or days(r["birth_wd"], c["birthDate"]) > 40):
         changes.append(f"DT {c['name']}: nació {c['birthDate']} → {r['birth_wd']}"); c["birthDate"] = r["birth_wd"]
-    if c.get("check") and not any(i.startswith("nacionalidad") for i in r["issues"]):
+    if not AUTO and c.get("check") and not any(i.startswith("nacionalidad") for i in r["issues"]):
         del c["check"]; changes.append(f"DT {c['name']}: verificado ✓")
 json.dump(players, open(P, "w"), ensure_ascii=False, indent=1); json.dump(coaches, open(C, "w"), ensure_ascii=False, indent=1)
 open(os.path.join(os.path.dirname(__file__), "fixes_log.txt"), "w").write("\n".join(changes) + "\n")

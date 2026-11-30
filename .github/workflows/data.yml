@@ -1,0 +1,99 @@
+name: Actualizar datos (pases de jugadores y DTs)
+
+# Dos pasos, para que los cambios se vean recién al empezar un día nuevo (nunca a mitad de un reto):
+# 1) "preparar" (todos los días a las 13:00 de Argentina): baja de Wikidata los pases de jugadores y los equipos
+#    actuales de los DTs; los lunes también rearma los planteles desde Wikipedia (Modo DT). Controla que no rompa
+#    nada (tools/check_update.py), prueba y guarda el resultado en la rama "datos-pendientes", sin publicarlo.
+# 2) "publicar" (todos los días a las 00:02 de Argentina): si hay datos pendientes, los pasa a main. Vercel publica
+#    en un par de minutos, ya con el día nuevo.
+# Se puede correr a mano desde GitHub: Actions → "Actualizar datos" → Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      paso:
+        description: "preparar o publicar"
+        type: choice
+        options: [preparar, publicar]
+        default: preparar
+      planteles:
+        description: "También rearmar los planteles desde Wikipedia (tarda ~1 hora)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 16 * * *" # 13:00 ART: preparar
+    - cron: "2 3 * * *" # 00:02 ART: publicar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+env:
+  DATA_FILES: src/data/players.json src/data/coaches.json src/data/squads.json src/data/names.json
+
+jobs:
+  preparar:
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 16 * * *') || (github.event_name == 'workflow_dispatch' && inputs.paso == 'preparar')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Pases de jugadores (Wikidata)
+        run: python3 tools/verify_data.py && python3 tools/apply_fixes.py --auto
+      - name: Equipo actual de los DTs (Wikidata)
+        run: python3 tools/update_coaches.py
+      - name: Planteles desde Wikipedia (a mano)
+        if: github.event_name == 'workflow_dispatch' && inputs.planteles
+        run: rm -f tools/wiki_squads.json && cd tools && python3 fetch_squads_wiki.py && python3 build_squads.py
+      - name: Planteles desde Wikipedia (programado, lunes)
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then rm -f tools/wiki_squads.json && cd tools && python3 fetch_squads_wiki.py && python3 build_squads.py; else echo "Hoy no toca"; fi
+      - name: Control de seguridad
+        run: python3 tools/check_update.py origin/main | tee resumen.txt
+      - name: Pruebas y build
+        run: npm test && npm run build
+      - name: Guardar en datos-pendientes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- $DATA_FILES; then echo "Sin cambios en los datos"; exit 0; fi
+          git checkout -B datos-pendientes
+          git add $DATA_FILES
+          git commit -m "Datos pendientes: pases de jugadores y DTs" -m "$(head -60 resumen.txt)"
+          git push -f origin datos-pendientes
+
+  publicar:
+    if: (github.event_name == 'schedule' && github.event.schedule == '2 3 * * *') || (github.event_name == 'workflow_dispatch' && inputs.paso == 'publicar')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: ¿Hay datos pendientes?
+        id: hay
+        run: |
+          if git ls-remote --exit-code --heads origin datos-pendientes >/dev/null; then echo "si=1" >> $GITHUB_OUTPUT; else echo "No hay datos pendientes"; fi
+      - uses: actions/setup-python@v5
+        if: steps.hay.outputs.si == '1'
+        with: { python-version: "3.12" }
+      - name: Pasar los datos a main
+        if: steps.hay.outputs.si == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin datos-pendientes
+          git checkout origin/datos-pendientes -- $DATA_FILES
+          python3 tools/check_update.py HEAD | tee resumen.txt
+          git add $DATA_FILES
+          git diff --cached --quiet || git commit -m "Actualizar pases de jugadores y DTs" -m "$(head -60 resumen.txt)"
+          git push origin HEAD:main
+          git push origin --delete datos-pendientes

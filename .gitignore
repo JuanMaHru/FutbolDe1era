@@ -12,3 +12,4 @@ tools/expand_raw.json
 tools/expand_other.json
 tools/wiki_squads.json
 .album.cjs
+tools/coaches_log.txt
