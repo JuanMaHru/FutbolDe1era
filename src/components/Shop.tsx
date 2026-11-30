@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { addShopPacks, SHOP_PACK_SIZE } from "@/lib/album";
 import { loadProfile, repBalance, spendRep } from "@/lib/progress";
 import { play } from "@/lib/sound";
+import { adsEnabled, countReward, rewardsLeft, showRewarded } from "@/lib/ads";
 import { PROFILE_EVENT } from "@/lib/storage";
 import { GameIcon } from "./GameIcon";
 
@@ -13,6 +14,9 @@ const PACKS: { n: number; cost: number; tag?: string }[] = [
   { n: 3, cost: 25, tag: "Ahorrás 5" },
   { n: 7, cost: 50, tag: "Mejor precio" },
 ];
+
+/** Sobres gratis por día mirando un anuncio. */
+const AD_PACKS_PER_DAY = 3;
 
 /** Lo que se consigue con reputación en el Modo Carrera (se canjea ahí mismo). */
 const CAREER_ITEMS: [string, string, string][] = [
@@ -30,6 +34,18 @@ export function Shop() {
     window.addEventListener(PROFILE_EVENT, sync);
     return () => window.removeEventListener(PROFILE_EVENT, sync);
   }, []);
+  const [adLeft, setAdLeft] = useState(0);
+  const [watching, setWatching] = useState(false);
+  useEffect(() => setAdLeft(rewardsLeft("pack", AD_PACKS_PER_DAY)), []);
+  const watchAd = async () => {
+    setWatching(true);
+    const ok = await showRewarded("sobre-gratis");
+    setWatching(false);
+    if (!ok) return;
+    countReward("pack"); addShopPacks(1); play("win");
+    setAdLeft(rewardsLeft("pack", AD_PACKS_PER_DAY));
+    setDone("¡Gracias! Te ganaste 1 sobre. Abrilo en el álbum.");
+  };
   const buy = (n: number, cost: number) => {
     if (!spendRep(cost)) { play("lose"); return; }
     addShopPacks(n);
@@ -61,11 +77,13 @@ export function Shop() {
             <button className="btn btn-primary" disabled={balance === null || balance < p.cost} onClick={() => buy(p.n, p.cost)}>{p.cost} de reputación</button>
           </div>
         ))}
-        <div className="shop-item soon">
+        <div className={`shop-item ${adsEnabled ? "" : "soon"}`}>
           <div className="shop-packs" aria-hidden><span className="shop-pack"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg></span></div>
           <b className="shop-name">1 sobre gratis</b>
           <span className="muted small">mirando un anuncio corto</span>
-          <button className="btn" disabled>Próximamente</button>
+          {adsEnabled ? (
+            <button className="btn btn-primary" disabled={!adLeft || watching} onClick={watchAd}>{watching ? "Cargando…" : adLeft ? `Ver anuncio (${adLeft} hoy)` : "Volvé mañana"}</button>
+          ) : <button className="btn" disabled>Próximamente</button>}
         </div>
       </div>
 

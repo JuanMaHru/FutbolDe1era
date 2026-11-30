@@ -5,6 +5,7 @@ import { THEME_BOOT } from "@/lib/theme";
 import { Footer } from "@/components/LegalNotice";
 import { TabBar } from "@/components/TabBar";
 import { CloudSync } from "@/components/Account";
+import { ADS_CLIENT, ADS_TEST } from "@/lib/ads";
 import { FONTS_URL, SITE_URL } from "@/lib/site";
 
 const DESCRIPTION = "Adiviná el jugador y el DT del día, competí con tus amigos y compartí tu resultado. Tu conocimiento de fútbol es tu stat.";
@@ -30,6 +31,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS_URL} />
+        {/* Anuncios recompensados (solo si hay cuenta de AdSense configurada; ver src/lib/ads.ts). */}
+        {ADS_CLIENT && (
+          <>
+            <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CLIENT}`} crossOrigin="anonymous" {...(ADS_TEST ? { "data-adbreak-test": "on" } : {})} />
+            <script dangerouslySetInnerHTML={{ __html: "window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});" }} />
+          </>
+        )}
       </head>
       <body>
         <Header />
