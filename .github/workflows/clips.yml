@@ -1,0 +1,40 @@
+name: Generar clips para redes
+
+# Genera videos verticales (TikTok / Reels / Shorts) con voz en español rioplatense.
+# Cómo usarlo: GitHub → pestaña Actions → "Generar clips para redes" → Run workflow (elegís cuántos).
+# Al terminar, abajo de todo en la página de la corrida aparece "clips" para descargar (MP4 + portada + texto con hashtags).
+on:
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cuántos clips"
+        type: number
+        default: 3
+      voz:
+        description: "Voz"
+        type: choice
+        options: [es-AR-TomasNeural, es-AR-ElenaNeural, none]
+        default: es-AR-TomasNeural
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: pip install edge-tts && sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run build
+      - name: Generar
+        run: |
+          (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --out clips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clips
+          path: clips/
