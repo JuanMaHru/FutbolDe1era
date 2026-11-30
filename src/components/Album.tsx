@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { loadAlbum, openPack, paste, RARITY_LABEL, SECTION_ORDER, STICKERS, stickerOf, type AlbumState, type Sticker } from "@/lib/album";
+import Link from "next/link";
+import { currentEdition, EDITIONS, editionById, loadAlbum, openPack, paste, RARITY_LABEL, sectionsOf, stickersOf, stickerOf, type AlbumState, type Sticker } from "@/lib/album";
 import { photoOf } from "@/lib/game/bios";
 import { COUNTRIES } from "@/lib/game/meta";
 import { play } from "@/lib/sound";
@@ -37,20 +38,26 @@ export function Album() {
   const [fly, setFly] = useState<{ s: Sticker; from: DOMRect; to?: DOMRect } | null>(null);
   const [just, setJust] = useState<string | null>(null);
   const slots = useRef(new Map<string, HTMLElement>());
-  useEffect(() => { setA(loadAlbum()); }, []);
+  // Edición que se está mirando (la vigente o una de temporadas anteriores, que quedan como colección).
+  const [edId, setEdId] = useState(currentEdition().id);
+  const ed = editionById(edId);
+  const STICKERS = stickersOf(ed);
+  const SECTION_ORDER = sectionsOf(ed);
+  const isCurrent = ed.id === currentEdition().id;
+  useEffect(() => { setA(loadAlbum(edId)); setOpened([]); }, [edId]);
   if (!a) return null;
 
   const pasted = new Set(a.pasted);
-  const toPaste = [...new Set(a.tray.filter((id) => !pasted.has(id)))].map((id) => stickerOf(id)!).filter(Boolean);
+  const toPaste = [...new Set(a.tray.filter((id) => !pasted.has(id)))].map((id) => stickerOf(id, ed)!).filter(Boolean);
   const repCount = a.tray.length - toPaste.length;
   const count = (r: Sticker["rarity"]) => [STICKERS.filter((s) => s.rarity === r && pasted.has(s.id)).length, STICKERS.filter((s) => s.rarity === r).length];
 
   const openOne = () => {
-    const got = openPack();
+    const got = openPack(ed.id);
     if (!got.length) return;
     play("win");
     if (got.some((s) => s.rarity !== "comun")) setConfetti((n) => n + 1);
-    setOpened(got); setFlip(0); setA(loadAlbum());
+    setOpened(got); setFlip(0); setA(loadAlbum(ed.id));
     got.forEach((_, i) => setTimeout(() => { setFlip(i + 1); play(got[i].rarity === "comun" ? "flip" : "hit"); }, 450 + i * 550));
   };
 
@@ -64,9 +71,9 @@ export function Album() {
     setFly({ s, from });
     setTimeout(() => setFly({ s, from, to: slot.getBoundingClientRect() }), 520);
     setTimeout(() => {
-      if (paste(s.id)) { play("hit"); setJust(s.id); setTimeout(() => setJust(null), 900); }
-      setFly(null); setA(loadAlbum());
-      if (STICKERS.every((x) => loadAlbum().pasted.includes(x.id))) setConfetti((n) => n + 1);
+      if (paste(s.id, ed.id)) { play("hit"); setJust(s.id); setTimeout(() => setJust(null), 900); }
+      setFly(null); setA(loadAlbum(ed.id));
+      if (STICKERS.every((x) => loadAlbum(ed.id).pasted.includes(x.id))) setConfetti((n) => n + 1);
     }, 1250);
   };
 
@@ -74,17 +81,24 @@ export function Album() {
   return (
     <>
       <Confetti fire={confetti} />
+      {EDITIONS.length > 1 && (
+        <div className="seg album-eds">
+          {[...EDITIONS].reverse().map((e) => <button key={e.id} className={e.id === edId ? "on" : ""} onClick={() => setEdId(e.id)}>{e.title}{e.id === currentEdition().id ? " · actual" : ""}</button>)}
+        </div>
+      )}
       <section className="card album-top">
+        <h2 className="album-ed-title">{ed.title}{!isCurrent && <span className="muted small"> · temporada terminada: queda en tu colección</span>}</h2>
         <div className="album-progress">
           <b>{pasted.size}</b>/{STICKERS.length} pegadas
           <div className="album-bar"><span style={{ width: `${(pasted.size / STICKERS.length) * 100}%` }} /></div>
-          <div className="album-rar"><span>⚪ Comunes {comun}/{comunT}</span><span className="r-esp">✨ Estrellas {esp}/{espT}</span><span className="r-ley">👑 Leyendas {ley}/{leyT}</span></div>
+          <div className="album-rar"><span>Comunes {comun}/{comunT}</span><span className="r-esp">Estrellas {esp}/{espT}</span><span className="r-ley">Leyendas {ley}/{leyT}</span></div>
         </div>
         {a.packs.length > 0 ? (
-          <button className="btn btn-primary big-cta pack-btn" onClick={openOne}>🎁 Abrir sobre ({a.packs.length} {a.packs.length === 1 ? "pendiente" : "pendientes"})</button>
+          <button className="btn btn-primary big-cta pack-btn" onClick={openOne}>Abrir sobre ({a.packs.length} {a.packs.length === 1 ? "pendiente" : "pendientes"})</button>
         ) : (
-          <p className="muted small" style={{ margin: 0 }}>Terminá los retos del día para ganar sobres: 3 figuritas si ganás, 1 si no. Son gratis: no se venden.</p>
+          <p className="muted small" style={{ margin: 0 }}>{isCurrent ? "Terminá los retos del día para ganar sobres: 3 figuritas si ganás, 1 si no." : "Los sobres nuevos son para el álbum actual."}</p>
         )}
+        {isCurrent && <Link href="/tienda" className="btn btn-ghost shop-link">Tienda: sobres de 5 figuritas con tu reputación →</Link>}
         {opened.length > 0 && (
           <div className="pack-open">
             {opened.map((s, i) => (
@@ -171,5 +185,5 @@ export function PackBadge() {
     window.addEventListener("storage", sync);
     return () => { window.removeEventListener("primera:album", sync); window.removeEventListener("storage", sync); };
   }, []);
-  return n ? <span className="pack-badge" aria-label={`${n} sobres o figuritas para pegar`}>🎁 {n}</span> : null;
+  return n ? <span className="pack-badge" aria-label={`${n} sobres o figuritas para pegar`}>{n}</span> : null;
 }

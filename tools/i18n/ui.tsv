@@ -962,3 +962,32 @@ Seguir	Continue	Continuar
 Más	More	Mais
 Próximamente	Coming soon	Em breve
 Estamos armando nuevos juegos. ¡Muy pronto!	We are building new games. Very soon!	Estamos criando novos jogos. Muito em breve!
+Tienda	Shop	Loja
+Todo se canjea con la reputación que ganás jugando. Nada se compra con plata.	Everything is redeemed with the reputation you earn by playing. Nothing is bought with money.	Tudo é trocado pela reputação que você ganha jogando. Nada se compra com dinheiro.
+reputación	reputation	reputação
+Sobres de figuritas	Sticker packs	Pacotes de figurinhas
+Cada sobre trae ${SHOP_PACK_SIZE} figuritas del álbum vigente, con chances de estrellas y leyendas.	Each pack has $1 stickers from the current album, with a chance of stars and legends.	Cada pacote traz $1 figurinhas do álbum atual, com chance de estrelas e lendas.
+Ahorrás 5	Save 5	Economize 5
+Mejor precio	Best price	Melhor preço
+1 sobre	1 pack	1 pacote
+${p.n} sobres	$1 packs	$1 pacotes
+${p.n * SHOP_PACK_SIZE} figuritas	$1 stickers	$1 figurinhas
+${p.cost} de reputación	$1 reputation	$1 de reputação
+1 sobre gratis	1 free pack	1 pacote grátis
+mirando un anuncio corto	by watching a short ad	assistindo a um anúncio curto
+En el Modo Carrera	In Career Mode	No Modo Carreira
+Segundo y tercer informe del ojeador	Second and third scout report	Segundo e terceiro relatório do olheiro
+Volvé a tirar el talento de tu jugador al crearlo.	Re-roll your player's talent when creating it.	Sorteie de novo o talento do seu jogador ao criá-lo.
+Oferta del representante	Agent's offer	Oferta do empresário
+Una oferta de un club mejor que todas las que tenés.	An offer from a club better than all the ones you have.	Uma oferta de um clube melhor do que todas as que você tem.
+Cambio de dorsal	Shirt number change	Troca de número
+Elegí otro número entre temporadas.	Pick another number between seasons.	Escolha outro número entre temporadas.
+La reputación se gana con los retos del día: cada victoria suma. Gastarla no baja tu nivel en las ligas ni en el perfil.	Reputation is earned with the daily challenges: every win counts. Spending it doesn't lower your level in leagues or your profile.	A reputação é ganha com os desafios do dia: cada vitória conta. Gastá-la não baixa seu nível nas ligas nem no perfil.
+Ir al álbum →	Go to the album →	Ir ao álbum →
+Tienda: sobres de 5 figuritas con tu reputación →	Shop: 5-sticker packs for your reputation →	Loja: pacotes de 5 figurinhas com sua reputação →
+Terminá los retos del día para ganar sobres: 3 figuritas si ganás, 1 si no.	Finish the daily challenges to earn packs: 3 stickers if you win, 1 if not.	Termine os desafios do dia para ganhar pacotes: 3 figurinhas se ganhar, 1 se não.
+Los sobres nuevos son para el álbum actual.	New packs go to the current album.	Os pacotes novos são para o álbum atual.
+Álbum 2026	Album 2026	Álbum 2026
+Comunes ${comun}/${comunT}	Common $1/$2	Comuns $1/$2
+Estrellas ${esp}/${espT}	Stars $1/$2	Estrelas $1/$2
+Leyendas ${ley}/${leyT}	Legends $1/$2	Lendas $1/$2

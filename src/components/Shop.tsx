@@ -1,0 +1,81 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { addShopPacks, SHOP_PACK_SIZE } from "@/lib/album";
+import { loadProfile, repBalance, spendRep } from "@/lib/progress";
+import { play } from "@/lib/sound";
+import { PROFILE_EVENT } from "@/lib/storage";
+import { GameIcon } from "./GameIcon";
+
+/** Ofertas de sobres: cuanto más grande el pack, mejor el precio. */
+const PACKS: { n: number; cost: number; tag?: string }[] = [
+  { n: 1, cost: 10 },
+  { n: 3, cost: 25, tag: "Ahorrás 5" },
+  { n: 7, cost: 50, tag: "Mejor precio" },
+];
+
+/** Lo que se consigue con reputación en el Modo Carrera (se canjea ahí mismo). */
+const CAREER_ITEMS: [string, string, string][] = [
+  ["Segundo y tercer informe del ojeador", "25 y 50", "Volvé a tirar el talento de tu jugador al crearlo."],
+  ["Oferta del representante", "60 (50 con descuento)", "Una oferta de un club mejor que todas las que tenés."],
+  ["Cambio de dorsal", "10", "Elegí otro número entre temporadas."],
+];
+
+export function Shop() {
+  const [balance, setBalance] = useState<number | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  useEffect(() => {
+    const sync = () => setBalance(repBalance(loadProfile()));
+    sync();
+    window.addEventListener(PROFILE_EVENT, sync);
+    return () => window.removeEventListener(PROFILE_EVENT, sync);
+  }, []);
+  const buy = (n: number, cost: number) => {
+    if (!spendRep(cost)) { play("lose"); return; }
+    addShopPacks(n);
+    play("win");
+    setBalance(repBalance(loadProfile()));
+    setDone(`¡Listo! ${n === 1 ? "Te llevaste 1 sobre" : `Te llevaste ${n} sobres`}. Abrilos en el álbum.`);
+  };
+  return (
+    <div className="shop">
+      <section className="card shop-head">
+        <div>
+          <h1 className="hero-title" style={{ fontSize: "clamp(26px,6vw,38px)", margin: 0 }}><span className="hl">Tienda</span></h1>
+          <p className="muted small" style={{ margin: "4px 0 0" }}>Todo se canjea con la reputación que ganás jugando. Nada se compra con plata.</p>
+        </div>
+        <div className="shop-balance"><b>{balance ?? "…"}</b><span>reputación</span></div>
+      </section>
+
+      {done && <p className="notice shop-done">{done} <Link href="/album">Ir al álbum →</Link></p>}
+
+      <h2 className="section-title"><GameIcon id="sobre" /> Sobres de figuritas</h2>
+      <p className="muted small">Cada sobre trae {SHOP_PACK_SIZE} figuritas del álbum vigente, con chances de estrellas y leyendas.</p>
+      <div className="shop-grid">
+        {PACKS.map((p) => (
+          <div key={p.n} className={`shop-item ${p.tag ? "promo" : ""}`}>
+            {p.tag && <span className="shop-tag">{p.tag}</span>}
+            <div className="shop-packs" aria-hidden>{Array.from({ length: Math.min(p.n, 4) }, (_, i) => <span key={i} className="shop-pack" style={{ transform: `rotate(${(i - (Math.min(p.n, 4) - 1) / 2) * 9}deg) translateY(${Math.abs(i - (Math.min(p.n, 4) - 1) / 2) * 4}px)` }}><GameIcon id="sobre" size={30} /></span>)}</div>
+            <b className="shop-name">{p.n === 1 ? "1 sobre" : `${p.n} sobres`}</b>
+            <span className="muted small">{p.n * SHOP_PACK_SIZE} figuritas</span>
+            <button className="btn btn-primary" disabled={balance === null || balance < p.cost} onClick={() => buy(p.n, p.cost)}>{p.cost} de reputación</button>
+          </div>
+        ))}
+        <div className="shop-item soon">
+          <div className="shop-packs" aria-hidden><span className="shop-pack"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg></span></div>
+          <b className="shop-name">1 sobre gratis</b>
+          <span className="muted small">mirando un anuncio corto</span>
+          <button className="btn" disabled>Próximamente</button>
+        </div>
+      </div>
+
+      <h2 className="section-title"><GameIcon id="jugador" /> En el Modo Carrera</h2>
+      <div className="shop-list">
+        {CAREER_ITEMS.map(([name, cost, desc]) => (
+          <Link key={name} href="/carrera" className="shop-row"><b>{name}</b><span className="muted small">{desc}</span><span className="shop-cost">{cost}</span></Link>
+        ))}
+      </div>
+      <p className="muted small">La reputación se gana con los retos del día: cada victoria suma. Gastarla no baja tu nivel en las ligas ni en el perfil.</p>
+    </div>
+  );
+}

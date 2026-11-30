@@ -8,6 +8,7 @@
     "start": "next start",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
     "build:standalone": "node standalone/build.mjs",
+    "album:freeze": "esbuild tools/freeze_album.ts --bundle --platform=node --alias:@=./src --outfile=.album.cjs --log-level=warning && node .album.cjs",
     "crests": "esbuild tools/fetch_crests.ts --bundle --platform=node --alias:@=./src --outfile=.crests.cjs --log-level=warning && node .crests.cjs"
   },
   "dependencies": {

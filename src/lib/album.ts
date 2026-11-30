@@ -1,5 +1,5 @@
 /**
- * Álbum de figuritas GRATIS: se consiguen jugando los retos del día (sin compras ni sobres pagos).
+ * Álbum de figuritas: los sobres se ganan jugando los retos del día o se canjean por reputación en la tienda (nunca con plata).
  * Cada reto diario terminado da un sobre (3 figuritas si ganaste, 1 si no). Determinístico por día y juego.
  * Las figuritas nuevas quedan "para pegar" hasta que las pegás en su lugar del álbum.
  */
@@ -12,7 +12,7 @@ import { rng } from "./game/daily";
 import { read, write } from "./storage";
 
 export type Rarity = "comun" | "especial" | "leyenda";
-export interface Sticker { id: string; name: string; club: string; nationality: string; n: number; rarity: Rarity; section: string; note?: string }
+export interface Sticker { id: string; name: string; club: string; nationality: string; n: number; rarity: Rarity; section: string; note?: string; since?: string }
 export const RARITY_LABEL: Record<Rarity, string> = { comun: "Común", especial: "Estrella", leyenda: "Leyenda" };
 
 const PH = photosData as Record<string, unknown>;
@@ -54,17 +54,47 @@ function build(): Sticker[] {
     for (const p of rest) if (!used.has(p.id) && s.test(p)) { used.add(p.id); out.push({ id: p.id, name: p.name, club: p.club, nationality: p.nationality, rarity: "comun", section: s.title }); }
   return out.map((s, i) => ({ ...s, n: i + 1 }));
 }
-export const STICKERS = build();
-export const SECTION_ORDER = [...new Set(STICKERS.map((s) => s.section))];
-const BY_ID = new Map(STICKERS.map((s) => [s.id, s]));
-export const stickerOf = (id: string) => BY_ID.get(id);
+/**
+ * Ediciones del álbum (una por temporada). Cada edición queda CONGELADA en su archivo: si después un jugador
+ * cambia de club o sale de la base, su figurita sigue igual en ese álbum. Para abrir una edición nueva:
+ * `npx tsx tools/freeze_album.ts 2027` (arma src/data/album-2027.json con los datos del momento) y sumarla acá
+ * con su fecha de inicio. Las figuritas con `since` (ej. la sección "Fichajes" de mitad de temporada) aparecen
+ * recién desde esa fecha.
+ */
+import album2026 from "@/data/album-2026.json";
+type Frozen = [string, string, string, string, Rarity, string, string, string?][];
+export interface Edition { id: string; title: string; from: string; stickers: Sticker[] }
+const thaw = (rows: Frozen): Sticker[] => rows.map(([id, name, club, nationality, rarity, section, note, since], i) => ({ id, name, club, nationality, rarity, section, n: i + 1, ...(note ? { note } : {}), ...(since ? { since } : {}) }));
+export const EDITIONS: Edition[] = [
+  { id: "2026", title: "Álbum 2026", from: "2026-01-01", stickers: thaw(album2026 as Frozen) },
+];
+const today = () => new Date().toISOString().slice(0, 10);
+/** La edición vigente: la última que ya empezó. */
+export const currentEdition = (day = today()) => [...EDITIONS].reverse().find((e) => e.from <= day) ?? EDITIONS[0];
+export const editionById = (id?: string) => EDITIONS.find((e) => e.id === id) ?? currentEdition();
+/** Figuritas visibles de una edición (las de actualizaciones, desde su fecha). */
+export const stickersOf = (ed: Edition, day = today()) => ed.stickers.filter((s) => !s.since || s.since <= day);
+export const sectionsOf = (ed: Edition) => [...new Set(stickersOf(ed).map((s) => s.section))];
+
+/** Compatibilidad: la edición vigente. */
+export const STICKERS = stickersOf(currentEdition());
+export const SECTION_ORDER = sectionsOf(currentEdition());
+const byId = (ed: Edition) => new Map(ed.stickers.map((s) => [s.id, s]));
+export const stickerOf = (id: string, ed: Edition = currentEdition()) => byId(ed).get(id);
+/** Para herramientas: las figuritas que tendría una edición nueva con los datos de hoy. */
+export const buildStickers = build;
 
 /** pasted: pegadas en el álbum. tray: figuritas sueltas (nuevas para pegar o repetidas). */
 export interface AlbumState { pasted: string[]; tray: string[]; packs: { from: string; size: number }[]; claimed: string[] }
 const EMPTY: AlbumState = { pasted: [], tray: [], packs: [], claimed: [] };
 
-export function loadAlbum(): AlbumState {
-  const a = read<AlbumState & { have?: Record<string, number> }>("album", EMPTY);
+/** El álbum 2026 usa la clave original ("album"): así nadie pierde lo que ya pegó. */
+const keyOf = (ed: Edition) => (ed.id === "2026" ? "album" : `album:${ed.id}`);
+
+export function loadAlbum(edId?: string): AlbumState {
+  const ed = editionById(edId);
+  const BY_ID = byId(ed);
+  const a = read<AlbumState & { have?: Record<string, number> }>(keyOf(ed), EMPTY);
   // Migración del álbum anterior (todo pegado, repetidas a la pila).
   if (a.have && !a.pasted) {
     const pasted = Object.keys(a.have).filter((id) => BY_ID.has(id));
@@ -73,8 +103,8 @@ export function loadAlbum(): AlbumState {
   }
   return { ...EMPTY, ...a };
 }
-const save = (a: AlbumState) => {
-  write("album", { pasted: a.pasted, tray: a.tray, packs: a.packs, claimed: a.claimed });
+const save = (a: AlbumState, ed: Edition = currentEdition()) => {
+  write(keyOf(ed), { pasted: a.pasted, tray: a.tray, packs: a.packs, claimed: a.claimed });
   if (typeof window !== "undefined") window.dispatchEvent(new Event("primera:album"));
 };
 
@@ -86,8 +116,10 @@ export function grantPack(game: string, key: string, won: boolean) {
 }
 
 /** Abre el próximo sobre: 6% leyenda, 16% estrella, el resto comunes. Suele traer figuritas que te faltan. */
-export function openPack(): Sticker[] {
-  const a = loadAlbum(); const pack = a.packs[0];
+export function openPack(edId?: string): Sticker[] {
+  const ed = editionById(edId);
+  const STICKERS = stickersOf(ed);
+  const a = loadAlbum(ed.id); const pack = a.packs[0];
   if (!pack) return [];
   let seed = 0; for (const ch of pack.from) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const r = rng(seed); const got: Sticker[] = [];
@@ -101,16 +133,25 @@ export function openPack(): Sticker[] {
     const s = pool[Math.floor(r() * pool.length)];
     got.push(s); owned.add(s.id);
   }
-  save({ ...a, tray: [...a.tray, ...got.map((s) => s.id)], packs: a.packs.slice(1) });
+  save({ ...a, tray: [...a.tray, ...got.map((s) => s.id)], packs: a.packs.slice(1) }, ed);
   return got;
 }
 
 /** Pega una figurita de la pila en su lugar. Devuelve false si no la tenés o ya estaba pegada. */
-export function paste(id: string): boolean {
-  const a = loadAlbum();
+export function paste(id: string, edId?: string): boolean {
+  const ed = editionById(edId);
+  const a = loadAlbum(ed.id);
   const i = a.tray.indexOf(id);
   if (i < 0 || a.pasted.includes(id)) return false;
   const tray = [...a.tray]; tray.splice(i, 1);
-  save({ ...a, pasted: [...a.pasted, id], tray });
+  save({ ...a, pasted: [...a.pasted, id], tray }, ed);
   return true;
+}
+
+/** Tienda: sobres de 5 figuritas a cambio de reputación (lo cobra quien llama, con spendRep). */
+export const SHOP_PACK_SIZE = 5;
+export function addShopPacks(n: number) {
+  const a = loadAlbum();
+  const t = Date.now().toString(36);
+  save({ ...a, packs: [...a.packs, ...Array.from({ length: n }, (_, i) => ({ from: `shop:${t}:${i}`, size: SHOP_PACK_SIZE }))] });
 }

@@ -116,7 +116,7 @@ export function Header() {
               {l.label}{l.href === "/album" && <PackBadge />}
             </Link>
           ))}
-          <Link href="/perfil" className="rep-pill" title="Tu perfil · reputación para gastar">
+          <Link href="/tienda" className="rep-pill" title="Tu reputación · gastala en la tienda">
             ⭐ {profile ? repBalance(profile) : 0}
           </Link>
         </nav>

@@ -11,3 +11,4 @@ __pycache__/
 tools/expand_raw.json
 tools/expand_other.json
 tools/wiki_squads.json
+.album.cjs
