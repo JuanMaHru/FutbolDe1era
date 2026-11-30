@@ -16,6 +16,8 @@ import { TrophyIcon } from "../career/Trophy";
 import { clubColors } from "../career/CareerApp";
 import { TrophyLift } from "../career/Celebrate";
 import { GameIcon, Ico } from "../GameIcon";
+import { MarketPanel, NationalPanel } from "./Market";
+import * as M from "@/lib/dt/market";
 
 const KEY = "dt:career";
 const R = Math.random;
@@ -28,7 +30,7 @@ export function DTApp() {
   const [s, setS] = useState<DTState | null | undefined>(undefined);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    loadSquadData().then(() => { setReady(true); setS(read<DTState | null>(KEY, null)); });
+    loadSquadData().then(() => { setReady(true); const saved = read<DTState | null>(KEY, null); setS(saved ? D.migrateDT(saved) : null); });
   }, []);
   const save = (n: DTState | null) => { setS(n); write(KEY, n); };
   if (!ready || s === undefined) return <div className="card muted" style={{ marginTop: 24 }}>Cargando los planteles…</div>;
@@ -105,8 +107,8 @@ function Bar({ label, v, icon }: { label: string; v: number; icon: string }) {
   );
 }
 
-type Tab = "match" | "squad" | "table" | "fixture" | "news" | "history";
-const TABS: [Tab, string, string][] = [["match", "partido", "Partido"], ["squad", "plantel", "Plantel"], ["table", "tabla", "Tabla"], ["fixture", "fixture", "Fixture"], ["news", "noticias", "Noticias"], ["history", "historial", "Historial"]];
+type Tab = "match" | "squad" | "market" | "table" | "fixture" | "news" | "history";
+const TABS: [Tab, string, string][] = [["match", "partido", "Partido"], ["squad", "plantel", "Plantel"], ["market", "dinero", "Mercado"], ["table", "tabla", "Tabla"], ["fixture", "fixture", "Fixture"], ["news", "noticias", "Noticias"], ["history", "historial", "Historial"]];
 
 function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
   const [live, setLive] = useState(false);
@@ -198,6 +200,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
       </div>
 
       {tab === "squad" && <SquadPanel s={s} save={save} />}
+      {tab === "market" && <MarketPanel s={s} save={save} />}
       {tab === "table" && (
         <section className="card dt-panel">
           <h3 className="dt-h">{table?.name ?? "Tabla"}</h3>
@@ -355,7 +358,7 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
       ) : null}
       <div className="table-scroll">
         <table className="table mini dt-squad">
-          <thead><tr><th>Pos</th><th className="name">Jugador</th><th>Edad</th><th>Nivel</th><th>Pot.</th><th title="Estado físico"><Ico id="bateria" size={14} /></th><th title="Goles"><Ico id="gol" size={14} /></th></tr></thead>
+          <thead><tr><th>Pos</th><th className="name">Jugador</th><th>Edad</th><th>Nivel</th><th>Pot.</th><th title="Estado físico"><Ico id="bateria" size={14} /></th><th title="Goles"><Ico id="gol" size={14} /></th><th title="Años de contrato">Contr.</th></tr></thead>
           <tbody>
             {sorted.map((p) => {
               const st = s.pstats[p.id];
@@ -366,6 +369,7 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
                   <td>{p.age}</td><td className="total">{p.ovr}</td><td>{p.pot > p.ovr ? p.pot : "–"}</td>
                   <td className={(p.fit ?? 100) < 70 ? "low" : ""}>{p.fit ?? 100}</td>
                   <td>{st?.[1] ?? 0}</td>
+                  <td className={(p.contract ?? 2) <= 1 ? "low" : ""}>{p.contract ?? "–"}</td>
                 </tr>
               );
             })}
@@ -593,6 +597,8 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
         </div>
       )}
       <p>{verdict}</p>
+      <NationalPanel s={s} save={save} />
+      {s.natCup && !s.natCup.done ? <p className="muted small">Terminá el torneo de selecciones para elegir dónde seguís.</p> : <>
       <h3 className="offers-title">¿Dónde dirigís la próxima temporada?</h3>
       <div className="offers">
         {!fired && (
@@ -609,6 +615,8 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
           </button>
         ))}
       </div>
+      </>}
+      {M.marketOpen(s) && <p className="muted small">El mercado de pases está abierto: mirá la pestaña Mercado antes de arrancar.</p>}
     </section>
   );
 }

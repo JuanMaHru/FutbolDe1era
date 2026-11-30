@@ -1250,7 +1250,7 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .dt-controls .seg button { white-space: nowrap; padding: 8px 12px; }
 .dt-controls .dt-style-seg { flex-basis: 100%; justify-content: center; }
 .dt-feed, .dt-subs, .dt-ask { text-align: left; }
-.dt-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 12px 0 10px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); position: sticky; top: 64px; z-index: 5; }
+.dt-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0 10px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); position: sticky; top: 64px; z-index: 5; }
 .dt-tabs button { position: relative; display: grid; justify-items: center; gap: 2px; padding: 7px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
 .dt-tabs button.on { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); color: var(--chalk); }
 .dt-tab-icon { line-height: 0; }
@@ -1677,3 +1677,32 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .dt-inj { display: inline-flex; align-items: center; margin-left: 4px; color: #f2a598; font-weight: 800; }
 .dt-inj .ico { color: inherit; margin-right: 1px; }
 .tline-cn .muted { font-size: 11px; font-weight: 700; }
+/* ===== DT: mercado y selección ===== */
+.mk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mk-label { display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; color: var(--muted); }
+.mk-budget { font-family: var(--display); font-size: 32px; line-height: 1; color: #f5c542; }
+.mk-state { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; background: var(--surface-2); color: var(--muted); }
+.mk-state.on { background: color-mix(in srgb, #22c55e 22%, var(--surface)); color: #22c55e; }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.mk-card { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.mk-top { display: flex; gap: 10px; align-items: center; }
+.mk-ovr { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(160deg, #c9d1db, #7c8796); color: #16202c; font-family: var(--display); font-size: 22px; }
+.mk-ovr.sm { width: 34px; height: 34px; font-size: 18px; }
+.mk-id { display: grid; min-width: 0; }
+.mk-id b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-club { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.mk-price { font-weight: 900; color: #f5c542; }
+.mk-filters { display: grid; gap: 6px; }
+.mk-pos { display: flex; flex-wrap: wrap; }
+.mk-pos button { flex: 1 0 auto; padding: 6px 8px; }
+.mk-deal { display: grid; gap: 8px; padding: 12px; border-radius: 14px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.mk-deal input[type=range] { width: 100%; accent-color: var(--accent); }
+.mk-mine { display: grid; gap: 6px; }
+.mk-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); }
+.mk-row.ending { border: 1px solid #e3b23c; }
+.mk-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.nat-offer { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 12px; border-radius: 14px; border: 2px solid var(--accent); text-align: left; margin: 10px 0; }
+.nat-offer .row { grid-column: 1 / -1; }
+.nat-big { font-size: 46px; line-height: 1; }
+.nat-cup { display: grid; gap: 8px; text-align: left; margin: 10px 0; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+.nat-won { display: grid; justify-items: center; gap: 6px; text-align: center; }

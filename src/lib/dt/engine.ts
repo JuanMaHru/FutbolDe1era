@@ -13,6 +13,8 @@ import {
 } from "../career/engine";
 import { CLUBS_W, LEAGUES, NATIONS, clubInfo, clubsInLeague, isDerby, leagueOf, strengthOf, INTL_CLUBS } from "../career/world";
 import { buildSquads, evolveYear, genericSquad, teamRating, type Pos, type SquadPlayer, type Squads } from "../world/squads";
+import { applyMoves, clubBudget, expireContracts, initialContract, seasonIncome } from "./market";
+import { nationalRival, nationalTournament } from "../career/world";
 
 export type Formation = "4-3-3" | "4-4-2" | "4-2-3-1" | "3-5-2" | "5-3-2";
 export type Style = "ataque" | "equilibrio" | "defensa";
@@ -35,11 +37,15 @@ export interface DTPlayer extends SquadPlayer {
   fit?: number;
   /** Partidos que le faltan por lesión. */
   inj?: number;
+  /** Años de contrato que le quedan. */
+  contract?: number;
 }
 export interface DTSeason {
   year: number; club: string; league: string; place: number; size: number; cup: string; intl?: string;
   titles: string[]; top?: [string, number]; board: number; record: [number, number, number];
 }
+export interface NatGame { stage: string; rival: string; gf: number; ga: number; pens?: [number, number]; scorers: string[] }
+export interface NatCup { name: string; code: string; stages: string[]; games: NatGame[]; alive: boolean; done: boolean; won?: boolean }
 export interface LastMatch { comp: string; stage: string; rival: string; home: boolean; gf: number; ga: number; pens?: [number, number]; scorers: string[]; board: number; text: string }
 
 export interface DTState {
@@ -67,6 +73,14 @@ export interface DTState {
   firedFrom?: string;
   /** Año del último festejo de liga ya mostrado. */
   liftSeen?: number;
+  /** Mercado: presupuesto (millones de euros), pases hechos (id → club) y llegadas a otros clubes. */
+  budget?: number;
+  moves?: Record<string, string>;
+  arrivals?: Record<string, SquadPlayer[]>;
+  /** Selección que dirigís además del club (código de país), la oferta pendiente y el torneo en curso. */
+  national?: string;
+  natOffer?: string;
+  natCup?: NatCup;
   /** Objetivo de la directiva para esta temporada (se fija al empezarla). */
   goal?: { place: number; label: string; size: number };
 }
@@ -98,7 +112,7 @@ export function worldSquads(seed: number, season: number): Squads {
 /** Plantel del rival (base real si es del mundo; generado si es un club o selección de afuera). */
 export function rivalSquad(s: DTState, rival: string): SquadPlayer[] {
   const w = worldSquads(s.seed, s.cal.season)[rival];
-  if (w) return w;
+  if (w) return applyMoves(s, rival, w);
   const nat = Object.entries(NATIONS).find(([, n]) => n.team === rival);
   const intl = INTL_CLUBS.find((c) => c.name === rival);
   const country = nat ? nat[0] : intl ? ({ CONMEBOL: "BRA", UEFA: "ESP", CONCACAF: "MEX", AFC: "KSA" } as Record<string, string>)[intl.continent] ?? "ARG" : "ARG";
@@ -168,11 +182,11 @@ export function newDT(input: { name: string; nat: string; club: string; playAll:
   const r = rng(seed);
   const cal = newCareer({ name: input.name, nick: "", nationality: "DT", position: "MC", archetype: "", foot: "derecho", number: 0, age: 20, club: input.club, repBonus: 0, talent: TALENTS[0].id }, r);
   cal.phase = "match"; cal.pendingEvent = undefined; cal.ovr = 0; cal.log = [];
-  const squad = (worldSquads(seed, 1)[input.club] ?? []).map((p) => ({ ...p, fit: 100 }));
+  const squad = (worldSquads(seed, 1)[input.club] ?? []).map((p) => ({ ...p, fit: 100, contract: initialContract(p.id) }));
   const s: DTState = {
     v: 1, name: input.name.trim() || "DT sin nombre", nat: input.nat, seed, cal, squad, formation: "4-3-3", style: "equilibrio", playAll: input.playAll || undefined,
     board: 60, fans: 55, prestige: 15, pstats: {}, record: [0, 0, 0], totals: [0, 0, 0], history: [], trophies: [], news: [`✍️ Firmaste como DT de ${input.club}. La directiva espera: ${expectation(cal).label.toLowerCase()}.`],
-    phase: "hub", autoLog: [], goal: expectation(cal),
+    phase: "hub", autoLog: [], goal: expectation(cal), budget: clubBudget(input.club),
   };
   s.formation = bestFormation(s.squad);
   return advance(s, r);
@@ -513,7 +527,77 @@ function closeSeason(s0: DTState, rand: () => number): DTState {
   if (home.length) offers.add(pick(home, rand).name);
   for (let i = 0; i < 10 && offers.size < 3 && pool.length; i++) offers.add(pick(pool, rand).name);
   s.offers = [...offers];
+  // Selección: con prestigio, la de tu país te llama (se dirige además del club).
+  if (!s.national && !s.natOffer && NATIONS[s.nat] && s.prestige >= 45 && rand() < 0.6) s.natOffer = s.nat;
+  // Si dirigís una selección y ese año hay torneo, se juega ahora.
+  const tour = s.national ? nationalTournament(s.national, year) : null;
+  if (tour && s.national) {
+    const ko = tour.rounds.filter((r) => !r.startsWith("Fase"));
+    s.natCup = { name: tour.name, code: s.national, stages: ["Fase de grupos · Fecha 1", "Fase de grupos · Fecha 2", "Fase de grupos · Fecha 3", ...ko], games: [], alive: true, done: false };
+  }
   s.phase = "season-end";
+  return s;
+}
+
+/** Convocatoria: los mejores jugadores de ese país en todo el mundo (por puesto, como un plantel). */
+export function callUp(s: DTState, code: string): DTPlayer[] {
+  const world = worldSquads(s.seed, s.cal.season);
+  const all = [...Object.entries(world).flatMap(([c, l]) => applyMoves(s, c, l)), ...s.squad].filter((p) => p.nat === code);
+  const seen = new Set<string>();
+  const uniq = all.filter((p) => !seen.has(p.id) && seen.add(p.id)).sort((a, b) => b.ovr - a.ovr);
+  const need: [Pos, number][] = [["ARQ", 3], ["DFC", 4], ["LAT", 4], ["MC", 4], ["MCO", 2], ["EXT", 3], ["DC", 3]];
+  const out: DTPlayer[] = [];
+  for (const [pos, n] of need) out.push(...uniq.filter((p) => p.pos === pos).slice(0, n).map((p) => ({ ...p, fit: 100 })));
+  for (const p of uniq) { if (out.length >= 23) break; if (!out.includes(p as DTPlayer)) out.push({ ...p, fit: 100 }); }
+  if (out.length < 15) out.push(...genericSquad(NATIONS[code]?.team ?? code, code, NATIONS[code]?.strength ?? 70, s.seed).slice(0, 23 - out.length));
+  return out.slice(0, 23);
+}
+
+/** Juega el próximo partido del torneo de selecciones. */
+export function playNational(s0: DTState, style: Style, rand: () => number): DTState {
+  const cup = s0.natCup;
+  if (!cup || cup.done) return s0;
+  const s: DTState = { ...s0, news: [...s0.news] };
+  const k = cup.games.length;
+  const stage = cup.stages[k];
+  const used = cup.games.map((g) => g.rival);
+  const rival = nationalRival(cup.code, cup.name, used, rand);
+  const squad = callUp(s0, cup.code);
+  const xi = autoLineup(squad, "4-3-3");
+  const mine = xiPower(squad, xi, "4-3-3");
+  // El rival también convoca a sus mejores jugadores (misma escala que la tuya).
+  const rivalCode = Object.keys(NATIONS).find((c) => NATIONS[c].team === rival);
+  const rsq = rivalCode ? callUp(s0, rivalCode) : [];
+  const theirs = rsq.length >= 11 ? xiPower(rsq, autoLineup(rsq, "4-3-3"), "4-3-3") : (NATIONS[rivalCode ?? ""]?.strength ?? 72);
+  const d = (mine - theirs) * 0.05;
+  const [sa, sd] = STYLE_FX[style];
+  const poisson = (l: number) => { l = Math.max(0.15, l); let n = 0, p = Math.exp(-l), F = p; const u = rand(); while (u > F && n < 8) { n++; p *= l / n; F += p; } return n; };
+  const gf = poisson((1.25 + d) * sa), ga = poisson((1.1 - d) * sd);
+  const onPitch = xi.map((id) => squad.find((p) => p.id === id)!).filter(Boolean);
+  const scorers = Array.from({ length: gf }, () => surname((weighted(onPitch, SCORE_W, rand) ?? onPitch[0]).name));
+  const knockout = !stage.startsWith("Fase");
+  const pens: [number, number] | undefined = knockout && gf === ga ? (rand() < 0.5 + (mine - theirs) * 0.01 ? [4, 3] : [3, 4]) : undefined;
+  const game: NatGame = { stage, rival, gf, ga, pens, scorers };
+  const games = [...cup.games, game];
+  let alive = true, done = false, won: boolean | undefined;
+  const nation = NATIONS[cup.code]?.name ?? cup.code;
+  if (!knockout && k === 2) {
+    const pts = games.reduce((a, g) => a + (g.gf > g.ga ? 3 : g.gf === g.ga ? 1 : 0), 0);
+    const gd = games.reduce((a, g) => a + g.gf - g.ga, 0);
+    if (pts < 4 && !(pts === 3 && gd > 0)) { alive = false; done = true; s.news.unshift(`🎽 ${nation} quedó afuera en la fase de grupos de la ${cup.name}.`); }
+  }
+  if (knockout) {
+    const pass = gf > ga || (!!pens && pens[0] > pens[1]);
+    if (!pass) { alive = false; done = true; s.news.unshift(`🎽 ${nation} quedó eliminada en ${stage} de la ${cup.name}.`); }
+    else if (stage === "Final") {
+      done = true; won = true;
+      const t = `${cup.name} con ${nation}`;
+      s.trophies = [...s.trophies, t];
+      s.prestige = clamp(s.prestige + 12);
+      s.news.unshift(`🏆 ¡${nation} campeón de la ${cup.name}!`);
+    }
+  }
+  s.natCup = { ...cup, games, alive, done, won };
   return s;
 }
 
@@ -527,12 +611,16 @@ export function nextSeason(s0: DTState, club: string | null, rand: () => number)
   cal = { ...cal, phase: "match", pendingEvent: undefined, age: 20, ovr: 0, log: [] };
   s.cal = cal;
   if (moving) {
-    s.squad = (worldSquads(s.seed, cal.season)[club!] ?? []).map((p) => ({ ...p, fit: 100 }));
+    s.squad = applyMoves(s0, club!, worldSquads(s.seed, cal.season)[club!] ?? []).map((p) => ({ ...p, fit: 100, contract: initialContract(p.id) }));
+    s.budget = clubBudget(club!);
     s.board = 60; s.fans = 55; s.lineup = undefined;
     s.formation = bestFormation(s.squad);
     s.news.unshift(`✍️ Nuevo desafío: firmaste con ${club}. Objetivo: ${expectation(cal).label.toLowerCase()}.`);
   } else {
-    const { squads, retired } = evolveYear({ [s0.cal.club]: s0.squad }, s.seed + s0.cal.season * 7919);
+    // Primero vencen los contratos; después suben juveniles para completar el plantel.
+    const afterContracts = expireContracts({ ...s0, squad: s0.squad.map((p) => ({ ...p, contract: p.contract ?? initialContract(p.id) })) });
+    s.moves = afterContracts.moves; s.news = afterContracts.news;
+    const { squads, retired } = evolveYear({ [s0.cal.club]: afterContracts.squad }, s.seed + s0.cal.season * 7919);
     const before = new Set(s0.squad.map((p) => p.id));
     s.squad = (squads[s0.cal.club] ?? s0.squad).map((p) => ({ ...p, fit: 100, inj: 0 }));
     retired.forEach((p) => s.news.unshift(`👋 Se retiró ${p.name} (${p.age} años).`));
@@ -540,10 +628,16 @@ export function nextSeason(s0: DTState, club: string | null, rand: () => number)
     if (kids.length === 1) s.news.unshift(`🌱 Subió un juvenil de inferiores: ${kids[0].name} (${kids[0].pos}).`);
     else if (kids[0]) s.news.unshift(`🌱 Subieron ${kids.length} juveniles de inferiores. El que más promete: ${kids[0].name} (${kids[0].pos}).`);
     s.board = clamp(s.board * 0.6 + 30);
+    // Contratos que vencen y plata nueva para el mercado.
+    const h = s0.history[s0.history.length - 1];
+    s.budget = Math.round(((s0.budget ?? 0) + seasonIncome(s0, h?.titles.length ?? 0, !!(s0.goal && h && h.place <= s0.goal.place))) * 10) / 10;
+    s.squad = s.squad.map((p) => ({ ...p, contract: p.contract ?? initialContract(p.id) }));
     s.lineup = s.lineup?.filter((id) => s.squad.some((p) => p.id === id));
     if (s.lineup && s.lineup.length !== FORMATIONS[s.formation].length) s.lineup = undefined;
   }
   s.firedFrom = undefined;
+  s.natCup = undefined;
+  s.natOffer = undefined;
   s.goal = expectation(cal);
   s.offers = undefined;
   s.pstats = {};
@@ -559,4 +653,10 @@ export function myTable(s: DTState) {
   const lgT = s.cal.tables.filter((x) => x.rows[s.cal.club] && !x.id.startsWith("intl") && !x.id.startsWith("nat"));
   const t = lgT.find((x) => x.played < x.rounds.length) ?? lgT[lgT.length - 1];
   return t ? { name: t.name, rows: standings(t), place: placeIn(t, s.cal.club) } : null;
+}
+
+/** Partidas guardadas antes del mercado: les damos presupuesto y contratos (sin tocar nada más). */
+export function migrateDT(s: DTState): DTState {
+  if (s.budget !== undefined && s.squad.every((p) => p.contract !== undefined)) return s;
+  return { ...s, budget: s.budget ?? clubBudget(s.cal.club), squad: s.squad.map((p) => ({ ...p, contract: p.contract ?? initialContract(p.id) })) };
 }
