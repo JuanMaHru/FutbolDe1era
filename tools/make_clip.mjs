@@ -56,16 +56,30 @@ for (let k = 0; k < N; k++) {
   ];
   const audio = lines.map(([at, text], i) => ({ at, text, file: join(tmp, `v${i}.mp3`) })).filter((l) => tts(l.text, l.file));
 
+  // Efectos de sonido sintetizados (sin derechos de terceros): pulso de fondo, whoosh por club, tic de cuenta,
+  // acorde en la revelación y una "hinchada" de fondo.
+  const sfx = (file, expr) => { const f = join(tmp, file); execFileSync("ffmpeg", ["-y", "-f", "lavfi", "-i", expr, "-ar", "44100", "-ac", "2", f], { stdio: "ignore" }); return f; };
+  const total = info.total + 0.2;
+  const beat = sfx("beat.wav", `aevalsrc='0.35*sin(2*PI*(48+70*exp(-28*mod(t,0.5)))*t)*exp(-8*mod(t,0.5))':d=${total.toFixed(2)}:s=44100`);
+  const whoosh = sfx("whoosh.wav", "anoisesrc=d=0.45:c=pink:a=0.5,highpass=f=700,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27");
+  const tick = sfx("tick.wav", "sine=f=1250:d=0.09,afade=t=out:st=0.02:d=0.07");
+  const ding = sfx("ding.wav", "aevalsrc='0.22*(sin(2*PI*784*t)+sin(2*PI*988*t)+sin(2*PI*1175*t)+sin(2*PI*1568*t))*exp(-2.6*t)':d=1.8:s=44100");
+  const crowd = sfx("crowd.wav", "anoisesrc=d=3.2:c=brown:a=0.45,bandpass=f=900:w=800,afade=t=in:d=0.3,afade=t=out:st=2:d=1.2");
+  const cues = [
+    { file: beat, at: 0, vol: 0.55 },
+    ...info.clubs.map((_, i) => ({ file: whoosh, at: tClubs + i * T.perClub, vol: 0.9 })),
+    ...[0, 1, 2].map((k) => ({ file: tick, at: tThink + (k * T.think) / 3, vol: 0.8 })),
+    { file: ding, at: tReveal, vol: 0.9 },
+    { file: crowd, at: tReveal + 0.05, vol: 0.7 },
+    ...audio.map((a) => ({ file: a.file, at: a.at, vol: 1.6 })),
+  ];
+
   const mp4 = join(OUT, `${name}.mp4`);
   const args = ["-y", "-ss", offset.toFixed(2), "-i", webm];
-  audio.forEach((a) => args.push("-i", a.file));
-  args.push("-t", (info.total + 0.2).toFixed(2));
-  if (audio.length) {
-    const mix = audio.map((a, i) => `[${i + 1}:a]adelay=${Math.round(a.at * 1000)}|${Math.round(a.at * 1000)}[a${i}]`).join(";");
-    args.push("-filter_complex", `${mix};${audio.map((_, i) => `[a${i}]`).join("")}amix=inputs=${audio.length}:normalize=0[aout]`, "-map", "0:v", "-map", "[aout]", "-c:a", "aac", "-b:a", "160k");
-  } else {
-    args.push("-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", `${1}:a`, "-shortest", "-c:a", "aac");
-  }
+  cues.forEach((c) => args.push("-i", c.file));
+  const parts = cues.map((c, i) => `[${i + 1}:a]adelay=${Math.round(c.at * 1000)}|${Math.round(c.at * 1000)},volume=${c.vol}[a${i}]`).join(";");
+  args.push("-filter_complex", `${parts};${cues.map((_, i) => `[a${i}]`).join("")}amix=inputs=${cues.length}:normalize=0,alimiter=limit=0.9[aout]`,
+    "-map", "0:v", "-map", "[aout]", "-t", total.toFixed(2), "-c:a", "aac", "-b:a", "160k");
   args.push("-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20", "-movflags", "+faststart", mp4);
   execFileSync("ffmpeg", args, { stdio: "ignore" });
   // Portada: el momento de la revelación.
@@ -83,7 +97,7 @@ for (let k = 0; k < N; k++) {
   ].join("\n");
   writeFileSync(join(OUT, `${name}.txt`), caption + "\n");
   rmSync(webm);
-  audio.forEach((a) => rmSync(a.file, { force: true }));
+  [...audio.map((a) => a.file), beat, whoosh, tick, ding, crowd].forEach((f) => rmSync(f, { force: true }));
   console.log(`✓ ${mp4} (${info.name}, ${info.clubs.length} clubes, ${audio.length ? "con voz" : "sin voz"})`);
 }
 await browser.close();

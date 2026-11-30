@@ -58,25 +58,42 @@ export function Clip() {
 
       {phase === "hook" && (
         <div className="clip-hook">
-          <p className="clip-kicker">RETO</p>
-          <h1>¿Lo adivinás<br />por su <span>carrera</span>?</h1>
+          <p className="clip-kicker">RETO DEL DÍA</p>
+          <h1>
+            <span className="w" style={{ animationDelay: "0s" }}>¿Lo</span> <span className="w" style={{ animationDelay: ".25s" }}>adivinás</span><br />
+            <span className="w" style={{ animationDelay: ".5s" }}>por</span> <span className="w" style={{ animationDelay: ".7s" }}>su</span> <span className="w hl" style={{ animationDelay: ".95s" }}>carrera?</span>
+          </h1>
+          <span className="clip-q" aria-hidden>?</span>
         </div>
       )}
 
       {(phase === "clubs" || phase === "think") && (
-        <div className="clip-clubs">
-          {steps.map((s, i) => (
-            <div key={s.club + i} className={`clip-club ${i < shown ? "in" : ""}`}>
-              <Crest club={s.club} size={110} />
-              <div><b>{clubName(s.club)}</b><span>{yearsLabel(s)}</span></div>
+        <div className="clip-mid">
+          <div className="clip-clubs">
+            {steps.map((s, i) => (
+              <div key={s.club + i} className={`clip-club ${i % 2 ? "from-r" : "from-l"} ${i < shown ? "in" : ""}`}>
+                <span className="clip-step">{i + 1}</span>
+                <Crest club={s.club} size={110} />
+                <div><b>{clubName(s.club)}</b><span>{yearsLabel(s)}</span></div>
+              </div>
+            ))}
+          </div>
+          {phase === "think" && (
+            <div className="clip-count">
+              <svg viewBox="0 0 100 100" className="clip-ring" aria-hidden>
+                <circle cx="50" cy="50" r="44" className="bg" />
+                <circle cx="50" cy="50" r="44" className="fg" style={{ strokeDashoffset: `${Math.min(276, ((t - tThink) / T.think) * 276)}` }} />
+              </svg>
+              <span key={count} className="clip-num">{count}</span>
+              <p>¿Quién es?</p>
             </div>
-          ))}
+          )}
         </div>
       )}
-      {phase === "think" && <div className="clip-count"><span key={count}>{count}</span><p>¿Quién es?</p></div>}
 
       {phase === "reveal" && (
         <div className="clip-reveal">
+          <span className="clip-flash" aria-hidden />
           {ph && <img src={ph.url} alt="" referrerPolicy="no-referrer" />}
           <h2>{who.name}</h2>
           <p>{COUNTRIES[who.nationality]?.name ?? ""} · {steps.length} clubes</p>
@@ -89,6 +106,7 @@ export function Clip() {
           <h2>¿Lo sacaste?</h2>
           <p>Retos de fútbol nuevos <b>todos los días</b>.<br />Gratis, sin registrarte.</p>
           <div className="clip-url">futbol-de1era.vercel.app</div>
+          <span className="clip-arrow" aria-hidden>▲</span>
           <p className="clip-small">Comentá cuántos clubes necesitaste</p>
         </div>
       )}
