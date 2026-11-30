@@ -1250,3 +1250,12 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .dt-controls .seg button { white-space: nowrap; padding: 8px 12px; }
 .dt-controls .dt-style-seg { flex-basis: 100%; justify-content: center; }
 .dt-feed, .dt-subs, .dt-ask { text-align: left; }
+.dt-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 12px 0 10px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); position: sticky; top: 64px; z-index: 5; }
+.dt-tabs button { position: relative; display: grid; justify-items: center; gap: 2px; padding: 7px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
+.dt-tabs button.on { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); color: var(--chalk); }
+.dt-tab-icon { font-size: 19px; line-height: 1; }
+.dt-tab-label { font-size: 10.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.dt-tab-dot { position: absolute; top: 5px; right: 18%; width: 8px; height: 8px; border-radius: 50%; background: #e06c5a; animation: pulse 1.2s infinite; }
+.dt-paused { margin: 0 0 8px; font-size: 13px; text-align: center; color: var(--muted); }
+.dt-panel { display: grid; gap: 8px; }
+.dt-tactic .seg button { font-size: 13px; padding: 8px 10px; }
