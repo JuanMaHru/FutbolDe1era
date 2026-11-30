@@ -11,7 +11,7 @@ OUT = "tools/trophies/out"
 os.makedirs(OUT, exist_ok=True)
 session = new_session("isnet-general-use")
 
-def thumb(c, w=640):
+def thumb(c, w=500):
     m = re.match(r"https://upload.wikimedia.org/wikipedia/commons/(\w)/(\w\w)/([^?]+)", c["url"])
     a, b, n = m.groups()
     if c["w"] <= w:
