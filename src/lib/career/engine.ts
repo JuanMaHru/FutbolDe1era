@@ -94,6 +94,10 @@ export interface Fixture {
   result?: FxResult;
 }
 
+export interface PostMatch {
+  fx: Fixture; team: string; rival: string; res: MatchResult; agg: [number, number] | null;
+  comments: string[]; log: FeedItem[]; feed: FeedItem[]; trophy?: string; injury?: string; lifted?: boolean; role: Role; age: number;
+}
 export interface MatchResult {
   gf: number;
   ga: number;
@@ -178,6 +182,10 @@ export interface CareerState {
   recordEvt?: RecordNews;
   /** Tu mejor marca en cada récord que rompiste (pasa a ser el récord a superar). */
   recordBest?: Record<string, { goals: number; year: number }>;
+  /** Partido en curso guardado (para no perder nada si salís y volvés): titular, jugadas, jugada extra y avance. */
+  prematch?: { key: string; started: boolean; plan: LivePlan; feed: FeedItem[]; extra?: boolean; moments: Moment[]; effects: Effect3[]; pendingRes?: MatchResult };
+  /** Pantalla de resultado guardada: el partido ya se aplicó; se muestra hasta tocar "Seguir". */
+  post?: PostMatch;
   /** Compañeros que se fueron o se retiraron (no se los vuelve a nombrar) y los que llegaron por eventos. */
   gone?: string[];
   joined?: { name: string; club: string }[];

@@ -374,10 +374,12 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
         </div>
       )}
 
+      {s.post ? <PostMatchView s={s} save={save} /> : <>
       {s.phase === "event" && <EventStep s={s} save={save} />}
       {(s.phase === "match" || s.phase === "national") && <MatchStep key={`${s.season}-${s.idx}-${s.national?.idx ?? ""}`} s={s} save={save} />}
       {s.phase === "season-end" && <SeasonEnd s={s} save={save} />}
       {s.phase === "retired" && <Retired s={s} save={save} />}
+      </>}
 
       {inSeason && (
         <div className="row" style={{ marginTop: 10 }}>
@@ -562,27 +564,32 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const fx = nx?.fx;
   const team = E.myTeam(s);
   const rival = fx?.rival ?? "";
-  const [started] = useState(() => R() < E.startChance(s));
-  const [plan, setPlan] = useState(() => E.prepareMatch(s, rival, E.planMoments(s, started, R), R, started));
+  // El partido queda guardado en la partida apenas se arma: si salís y volvés, es el mismo (titular, jugadas, avance).
+  const mkey = `${s.season}-${s.idx}-${s.national?.idx ?? ""}-${s.phase}`;
+  const saved0 = s.prematch?.key === mkey ? s.prematch : null;
+  const [started] = useState(() => saved0?.started ?? R() < E.startChance(s));
+  const [plan, setPlan] = useState(() => saved0?.plan ?? E.prepareMatch(s, rival, E.planMoments(s, started, R), R, started));
   // Jugada extra comprada con reputación (una por partido).
-  const [extraBought, setExtraBought] = useState(false);
+  const [extraBought, setExtraBought] = useState(!!saved0?.extra);
   const [balance, setBalance] = useState(0);
   useEffect(() => setBalance(repBalance()), []);
   const buyExtra = () => {
     if (extraBought || !spendRep(EXTRA_PLAY_COST)) return;
     const k = E.planMoments({ ...s, boost: 0 }, true, R)[0] ?? plan.kinds[0] ?? "finish";
-    setPlan(E.prepareMatch(s, rival, [...plan.kinds, k], R, started));
+    const np = E.prepareMatch(s, rival, [...plan.kinds, k], R, started);
+    setPlan(np);
     setExtraBought(true); setBalance(repBalance()); play("hit");
+    save({ ...s, prematch: { key: mkey, started, plan: np, feed, extra: true, moments: [], effects: [] } });
   };
   // Pelotas paradas que patean otros: se cuentan en el relato. Si simulás, el partido es otro y no se muestran.
-  const [feed] = useState(() => E.setPieceFeed(s, plan, rival, R));
+  const [feed] = useState(() => saved0?.feed ?? E.setPieceFeed(s, plan, rival, R));
   const [showFeed, setShowFeed] = useState(true);
-  const [phase, setPhase] = useState<"pre" | "play" | "burst" | "pens" | "post">("pre");
-  const [lifted, setLifted] = useState(false);
-  const [moments, setMoments] = useState<Moment[]>([]);
-  const [effects, setEffects] = useState<E.Effect3[]>([]);
-  const [res, setRes] = useState<MatchResult | null>(null);
-  const [after, setAfter] = useState<CareerState | null>(null);
+  const [phase, setPhase] = useState<"pre" | "play" | "burst" | "pens" | "post">(saved0?.pendingRes ? "pens" : saved0?.moments.length ? "play" : "pre");
+  const [moments, setMoments] = useState<Moment[]>(saved0?.moments ?? []);
+  const [effects, setEffects] = useState<E.Effect3[]>(saved0?.effects ?? []);
+  const [res, setRes] = useState<MatchResult | null>(saved0?.pendingRes ?? null);
+  // Guardar el partido armado la primera vez (así no se vuelve a sortear titular ni jugadas).
+  useEffect(() => { if (!saved0 && fx) save({ ...s, prematch: { key: mkey, started, plan, feed, moments: [], effects: [] } }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [confetti, setConfetti] = useState(0);
   const shots = useRef<E.ShotRecord[]>([]);
   if (!nx || !fx) return null;
@@ -593,12 +600,26 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const d = E.difficulty(s, rival);
 
   const finishMatch = (r: MatchResult) => {
-    if (E.needsPens(s, fx, r) && !r.pens) { setRes(r); setPhase("pens"); return; }
-    const n = E.recordShots(E.applyResult({ ...s, lastKinds: plan.kinds }, nx.idx, r, R), shots.current);
-    setRes(r); setAfter(n); setPhase("post");
-    const tot = agg ? [agg[0] + r.gf, agg[1] + r.ga] : null;
+    if (E.needsPens(s, fx, r) && !r.pens) {
+      setRes(r); setPhase("pens");
+      save({ ...s, prematch: { key: mkey, started, plan, feed, extra: extraBought, moments, effects, pendingRes: r } });
+      return;
+    }
+    const base = { ...s, prematch: undefined, lastKinds: plan.kinds };
+    const n = E.recordShots(E.applyResult(base, nx.idx, r, R), shots.current);
+    const tot: [number, number] | null = agg ? [agg[0] + r.gf, agg[1] + r.ga] : null;
     const won = r.gf > r.ga || (!!r.pens && r.pens[0] > r.pens[1]) || (!!tot && tot[0] > tot[1] && fx.leg === 2);
-    if (won) { play("win"); setConfetti((x) => x + 1); } else if (r.gf < r.ga) play("lose"); else play("flip");
+    if (won) play("win"); else if (r.gf < r.ga) play("lose"); else play("flip");
+    // El resultado se guarda YA; la pantalla del resultado sale de lo guardado (aunque salgas y vuelvas).
+    const fresh = n.log.slice(0, Math.max(0, n.log.indexOf(s.log[0])));
+    save({ ...n, post: {
+      fx, team, rival, res: r, agg,
+      comments: matchComments(s, fx, r, tot),
+      log: showFeed && moments.length ? liveLog(s, plan, feed, moments, effects, team, rival, 95) : [],
+      feed: showFeed && !moments.length ? feed : [],
+      trophy: n.trophies.slice(s.trophies.length)[0],
+      injury: fresh.find((l) => l.startsWith("🩹")), role: E.role(s), age: s.age,
+    } });
   };
   const onMoment = (ok: boolean, shot?: E.ShotRecord) => {
     if (shot) shots.current.push(shot);
@@ -607,6 +628,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
     const ms = [...moments, { kind: k, ok }];
     const es = [...effects, e];
     setMoments(ms); setEffects(es);
+    if (ms.length < plan.kinds.length) save({ ...s, prematch: { key: mkey, started, plan, feed, extra: extraBought, moments: ms, effects: es } });
     setPhase("burst");
     if (e.us) { play("win"); setConfetti((x) => x + 1); } else if (e.them) play("lose");
     setTimeout(() => {
@@ -634,42 +656,6 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       </div>
     </>
   );
-
-  if (phase === "post" && res && after) {
-    const tot: [number, number] | null = agg ? [agg[0] + res.gf, agg[1] + res.ga] : null;
-    const comments = matchComments(s, fx, res, tot);
-    const won = res.gf > res.ga || (!!res.pens && res.pens[0] > res.pens[1]);
-    const fresh = after.log.slice(0, Math.max(0, after.log.indexOf(s.log[0])));
-    const injuryNote = fresh.find((l) => l.startsWith("🩹"));
-    // ¿Este partido te dio un título? Festejo con el trofeo levantado.
-    const newTrophy = after.trophies.slice(s.trophies.length)[0];
-    if (newTrophy && !lifted) return <TrophyLift club={team} trophy={newTrophy} onDone={() => setLifted(true)} />;
-    return (
-      <section className="match card">
-        <Confetti fire={won ? confetti + 1000 : 0} colors={colors} />
-        {header}
-        {res.pens && <p className="match-note">Penales: {res.pens[0]} - {res.pens[1]}</p>}
-        {injuryNote && <p className="match-note injury-note">{injuryNote}{s.age >= 30 ? " Con los años, el cuerpo pide más cuidado." : ""}</p>}
-        <p className="match-note">{won ? "¡Victoria!" : res.gf === res.ga && !res.pens ? "Empate" : "Derrota"} · {res.note}</p>
-        <ul className="comments">{comments.map((c, k) => <li key={k} style={{ animationDelay: `${k * 120}ms` }}>{c}</li>)}</ul>
-        {showFeed && moments.length > 0 && <MinuteLog items={liveLog(s, plan, feed, moments, effects, team, rival, 95)} title="Minuto a minuto" />}
-        {showFeed && moments.length === 0 && <Feed items={feed} title="Pelota parada" />}
-        {res.timeline.length > 0 && (
-          <div className="goals-line">{res.timeline.map((g, k) => <span key={k} className={g.us ? "us" : "them"}>{g.mine ? "⚽" : g.us ? "•" : "○"} {g.min}&apos;</span>)}</div>
-        )}
-        {res.played && (
-          <div className="reward">
-            <div><b>{res.rating}</b><small>tu nota</small></div>
-            {E.role(s) === "ARQ" ? <div><b>{res.saves}</b><small>penales atajados</small></div> : <div><b>{res.goals}</b><small>{res.goals === 1 ? "gol" : "goles"}</small></div>}
-            <div><b>{res.assists}</b><small>{res.assists === 1 ? "asistencia" : "asistencias"}</small></div>
-          </div>
-        )}
-        <button className="btn btn-primary big-cta" onClick={() => { play("click"); save(after); }}>
-          {after.phase === "season-end" || after.phase === "retired" ? "Ver cierre de temporada →" : "Seguir →"}
-        </button>
-      </section>
-    );
-  }
 
   if (phase === "pens" && res) {
     const isGk = E.role(s) === "ARQ";
@@ -744,6 +730,48 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       )}
       <MinuteLog items={liveLog(s, plan, feed, moments, effects, team, rival, minuteNow - 1)} />
       <Confetti fire={confetti} colors={colors} />
+    </section>
+  );
+}
+
+/** Resultado del partido (ya aplicado y guardado). Queda en pantalla hasta tocar "Seguir", aunque salgas y vuelvas. */
+function PostMatchView({ s, save }: { s: CareerState; save: (s: CareerState) => void }) {
+  const p = s.post!;
+  const { fx, team, rival, res, agg } = p;
+  const colors = clubColors(team);
+  const won = res.gf > res.ga || (!!res.pens && res.pens[0] > res.pens[1]);
+  if (p.trophy && !p.lifted) return <TrophyLift club={team} trophy={p.trophy} onDone={() => save({ ...s, post: { ...p, lifted: true } })} />;
+  return (
+    <section className="match card">
+      <Confetti fire={won ? 1 : 0} colors={colors} />
+      <p className="comp-badge"><span className="comp-ico"><GameIcon id={`comp-${fx.kind}`} size={16} /></span> {fx.comp} · {fx.stage}</p>
+      <div className="scoreboard live" style={{ "--b1": colors[0], "--b2": colors[1] } as React.CSSProperties}>
+        <div className="sb-team"><Crest club={team} size={50} /><span>{clubName(team)}</span></div>
+        <div className="sb-center">
+          <div className="sb-score">{res.gf} <span>-</span> {res.ga}</div>
+          {agg && <div className="sb-agg">Ida: {agg[0]}-{agg[1]}</div>}
+        </div>
+        <div className="sb-team"><Crest club={rival} size={50} /><span>{clubName(rival)}</span></div>
+      </div>
+      {res.pens && <p className="match-note">Penales: {res.pens[0]} - {res.pens[1]}</p>}
+      {p.injury && <p className="match-note injury-note">{p.injury}{p.age >= 30 ? " Con los años, el cuerpo pide más cuidado." : ""}</p>}
+      <p className="match-note">{won ? "¡Victoria!" : res.gf === res.ga && !res.pens ? "Empate" : "Derrota"} · {res.note}</p>
+      <ul className="comments">{p.comments.map((c, k) => <li key={k} style={{ animationDelay: `${k * 120}ms` }}>{c}</li>)}</ul>
+      {p.log.length > 0 && <MinuteLog items={p.log} title="Minuto a minuto" />}
+      {p.feed.length > 0 && <Feed items={p.feed} title="Pelota parada" />}
+      {res.timeline.length > 0 && (
+        <div className="goals-line">{res.timeline.map((g, k) => <span key={k} className={g.us ? "us" : "them"}>{g.mine ? "⚽" : g.us ? "•" : "○"} {g.min}&apos;</span>)}</div>
+      )}
+      {res.played && (
+        <div className="reward">
+          <div><b>{res.rating}</b><small>tu nota</small></div>
+          {p.role === "ARQ" ? <div><b>{res.saves}</b><small>penales atajados</small></div> : <div><b>{res.goals}</b><small>{res.goals === 1 ? "gol" : "goles"}</small></div>}
+          <div><b>{res.assists}</b><small>{res.assists === 1 ? "asistencia" : "asistencias"}</small></div>
+        </div>
+      )}
+      <button className="btn btn-primary big-cta" onClick={() => { play("click"); save({ ...s, post: undefined }); }}>
+        {s.phase === "season-end" || s.phase === "retired" ? "Ver cierre de temporada →" : "Seguir →"}
+      </button>
     </section>
   );
 }

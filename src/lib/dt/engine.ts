@@ -73,6 +73,9 @@ export interface DTState {
   firedFrom?: string;
   /** Año del último festejo de liga ya mostrado. */
   liftSeen?: number;
+  /** Partido en curso (para seguirlo si salís de la página) y festejo de copa que falta mostrar. */
+  liveMatch?: { m: Live; base: DTState };
+  pendingLift?: string;
   /** Mercado: presupuesto (millones de euros), pases hechos (id → club) y llegadas a otros clubes. */
   budget?: number;
   moves?: Record<string, string>;

@@ -111,7 +111,11 @@ type Tab = "match" | "squad" | "market" | "table" | "fixture" | "news" | "histor
 const TABS: [Tab, string, string][] = [["match", "partido", "Partido"], ["squad", "plantel", "Plantel"], ["market", "dinero", "Mercado"], ["table", "tabla", "Tabla"], ["fixture", "fixture", "Fixture"], ["news", "noticias", "Noticias"], ["history", "historial", "Historial"]];
 
 function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
-  const [live, setLive] = useState(false);
+  // El partido en vivo trabaja sobre una foto del estado al empezar: el resultado se guarda apenas termina,
+  // y si salís de la página a mitad de partido, al volver sigue donde estaba.
+  const [liveS, setLiveS] = useState<DTState | null>(() => s.liveMatch?.base ?? null);
+  const live = !!liveS;
+  const setLive = (on: boolean) => setLiveS(on ? s : null);
   const [tab, setTab] = useState<Tab>("match");
   const [confirm, setConfirm] = useState(false);
   const club = s.cal.club;
@@ -167,8 +171,10 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
 
       {/* El partido queda montado al cambiar de pestaña: se pausa y sigue al volver. */}
       <div hidden={tab !== "match"}>
-        {live && next ? (
-          <MatchView s={s} active={tab === "match"} onExit={() => setLive(false)} save={(n) => { setLive(false); save(n); }} />
+        {liveS ? (
+          <MatchView s={liveS} resume={s.liveMatch?.m} active={tab === "match"} onExit={() => { setLive(false); if (s.liveMatch) save({ ...s, liveMatch: undefined }); }} persist={save} save={(n) => { setLive(false); save(n); }} />
+        ) : s.pendingLift ? (
+          <TrophyLift club={club} trophy={s.pendingLift} sub={`${clubName(club)} · DT ${s.name}`} onDone={() => save({ ...s, pendingLift: undefined })} />
         ) : (
           <>
             {s.phase === "hub" && <PaceSwitch s={s} save={save} />}
@@ -199,8 +205,9 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
         )}
       </div>
 
-      {tab === "squad" && <SquadPanel s={s} save={save} />}
-      {tab === "market" && <MarketPanel s={s} save={save} />}
+      {(tab === "squad" || tab === "market") && live && <p className="card muted small">Con el partido en juego no se pueden hacer cambios acá: terminalo y volvé.</p>}
+      {tab === "squad" && !live && <SquadPanel s={s} save={save} />}
+      {tab === "market" && !live && <MarketPanel s={s} save={save} />}
       {tab === "table" && (
         <section className="card dt-panel">
           <h3 className="dt-h">{table?.name ?? "Tabla"}</h3>
@@ -383,11 +390,11 @@ function SquadPanel({ s, save }: { s: DTState; save: (s: DTState) => void }) {
 
 /* ================= Partido ================= */
 
-function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: DTState) => void; onExit: () => void; active?: boolean }) {
-  const [style, setStyle] = useState<Style>(s.style);
-  const [formation, setFormation] = useState<Formation>(s.formation);
-  const [m, setM] = useState<Live | null>(null);
-  const [running, setRunning] = useState(false);
+function MatchView({ s, save, persist, resume, onExit, active = true }: { s: DTState; save: (s: DTState) => void; persist: (s: DTState) => void; resume?: Live; onExit: () => void; active?: boolean }) {
+  const [style, setStyle] = useState<Style>(resume?.style ?? s.style);
+  const [formation, setFormation] = useState<Formation>(resume?.formation ?? s.formation);
+  const [m, setM] = useState<Live | null>(resume ?? null);
+  const [running, setRunning] = useState(!!resume && !resume.done);
   const [speed, setSpeed] = useState(1);
   const [subOut, setSubOut] = useState<string | null>(null);
   const [after, setAfter] = useState<DTState | null>(null);
@@ -426,12 +433,22 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
     return () => { if (timer.current) clearInterval(timer.current); };
   }, [running, m?.done, m?.ask, speed]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Final: aplicar el resultado.
+  // Guardar el partido en curso de a ratos (cada gol, decisión o 5 minutos).
+  useEffect(() => {
+    if (!m || m.done) return;
+    if (m.min % 5 === 0 || m.ask || m.events.length) persist({ ...s, liveMatch: { m, base: s } });
+  }, [m?.min, m?.events.length, m?.ask, m?.xi.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Final: aplicar el resultado y guardarlo enseguida (si salís de la página, no se pierde).
+  const advanced = useRef<DTState | null>(null);
   useEffect(() => {
     if (m?.done && !after) {
       setRunning(false);
       const n = D.finishMatch(sx, m, R);
       setAfter(n);
+      const trophy = n.trophies.slice(s.trophies.length)[0];
+      advanced.current = { ...D.advance(n, R), liveMatch: undefined };
+      persist(trophy ? { ...advanced.current, pendingLift: trophy } : advanced.current);
     }
   }, [m?.done]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -472,7 +489,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
   }
 
   const newTrophy = after?.trophies.slice(s.trophies.length)[0];
-  if (newTrophy && !lifted) return <TrophyLift club={club} trophy={newTrophy} sub={`${clubName(club)} · DT ${s.name}`} onDone={() => setLifted(true)} />;
+  if (newTrophy && !lifted) return <TrophyLift club={club} trophy={newTrophy} sub={`${clubName(club)} · DT ${s.name}`} onDone={() => { setLifted(true); if (advanced.current) persist(advanced.current); }} />;
   const ev = [...m.events].reverse();
   const won = m.gf > m.ga || (!!m.pens && m.pens[0] > m.pens[1]);
   const lastGoal = m.events.filter((e) => e.kind === "goal").slice(-1)[0];
@@ -548,7 +565,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
           <p className="match-note">{won ? "¡Victoria!" : m.gf === m.ga && !m.pens ? "Empate" : "Derrota"}</p>
           <p>{after.last?.text}</p>
           {after.last && <p className={`dt-board ${after.last.board >= 0 ? "up" : "down"}`}>Directiva {after.last.board >= 0 ? "+" : ""}{after.last.board}</p>}
-          <button className="btn btn-primary big-cta" onClick={() => { play("click"); save(D.advance(after, R)); }}>Seguir →</button>
+          <button className="btn btn-primary big-cta" onClick={() => { play("click"); save(advanced.current ?? D.advance(after, R)); }}>Seguir →</button>
         </div>
       )}
     </section>
