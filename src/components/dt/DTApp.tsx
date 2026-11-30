@@ -122,28 +122,36 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
 
   return (
     <div className="career dt">
-      <section className="career-head" style={{ "--club": c1 } as React.CSSProperties}>
-        <Crest club={club} size={76} />
-        <div className="ch-main">
-          <div className="ch-name">{s.name}</div>
-          <div className="ch-sub">📋 DT de <b>{clubName(club)}</b> · {NATIONS[s.nat]?.flag ?? COUNTRIES[s.nat]?.flag}</div>
-          <div className="ch-season">Temporada {s.cal.season} ({D.dtYear(s)}) · {lg?.name}</div>
-          {s.goal && <div className="ch-season">Objetivo: <b>{s.goal.label}</b></div>}
+      <section className="pcard" style={{ "--c1": c1, "--c2": clubColors(club)[1] } as React.CSSProperties}>
+        <div className="pcard-top">
+          <div className="pcard-kit dt-kit">
+            <Crest club={club} size={84} />
+            <div className={`pcard-ovr ${myPow >= 85 ? "gold" : myPow >= 75 ? "silver" : ""}`}><span>EQUIPO</span><b>{myPow}</b></div>
+          </div>
+          <div className="pcard-id">
+            <div className="pcard-chips">
+              <span className="pchip">{NATIONS[s.nat]?.flag ?? COUNTRIES[s.nat]?.flag} DT</span>
+              <span className="pchip accent">{lg?.name}</span>
+            </div>
+            <div className="pcard-name">{s.name}</div>
+            <div className="pcard-club"><b>{clubName(club)}</b></div>
+            {s.goal && <div className="dt-goal">Objetivo: <b>{s.goal.label}</b></div>}
+          </div>
+          <div className="pcard-side">
+            <div><span>AÑO</span><b>{D.dtYear(s)}</b></div>
+            <div><span>TABLA</span><b>{table ? `${table.place}º` : "–"}</b></div>
+          </div>
         </div>
-        <div className="ovr"><b>{myPow}</b><span>EQUIPO</span></div>
+        <div className="pcard-stats">
+          <div><span>GANADOS</span><b>{s.record[0]}</b></div><div><span>EMPATES</span><b>{s.record[1]}</b></div><div><span>PERDIDOS</span><b>{s.record[2]}</b></div><div><span>TÍTULOS</span><b>{s.trophies.length}</b></div>
+        </div>
+        <div className="pcard-meters">
+          {([["DIRECTIVA", s.board], ["HINCHADA", s.fans], ["PRESTIGIO", s.prestige]] as [string, number][]).map(([k, v]) => (
+            <div key={k} className="pmeter"><span>{k}</span><i><em style={{ width: `${v}%` }} className={v < 35 ? "low" : v > 70 ? "high" : ""} /></i></div>
+          ))}
+        </div>
+        {s.trophies.length > 0 && <div className="pcard-trophies">{[...new Set(s.trophies.map((x) => x.replace(/ \d{4}.*$/, "")))].slice(-10).map((x) => <span key={x} title={x}><TrophyIcon name={x} size={36} /></span>)}</div>}
       </section>
-
-      <div className="bars">
-        <Bar label="Directiva" v={s.board} icon="👔" />
-        <Bar label="Hinchada" v={s.fans} icon="📣" />
-        <Bar label="Prestigio" v={s.prestige} icon="★" />
-      </div>
-      <div className="career-mini">
-        <span>{s.record[0]}G {s.record[1]}E {s.record[2]}P</span>
-        <span>{s.trophies.length} {s.trophies.length === 1 ? "título" : "títulos"}</span>
-        <span>Carrera: {s.totals[0]}G {s.totals[1]}E {s.totals[2]}P</span>
-        {table && <span>{table.place}º en la tabla</span>}
-      </div>
 
       <nav className="dt-tabs" aria-label="Secciones">
         {TABS.map(([id, icon, label]) => (
@@ -214,11 +222,17 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
         <section className="card dt-panel">
           <h3 className="dt-h">Tu historial</h3>
           {s.history.length ? (
-            <div className="table-scroll">
-              <table className="table mini">
-                <thead><tr><th>Año</th><th className="name">Club</th><th>Pos.</th><th>G-E-P</th><th className="name">Títulos</th></tr></thead>
-                <tbody>{s.history.map((h) => <tr key={h.year}><td>{h.year}</td><td className="name"><Crest club={h.club} size={16} /> {clubName(h.club)}</td><td>{h.place}º</td><td>{h.record.join("-")}</td><td className="name">{h.titles.map((t) => <TrophyIcon key={t} name={t} size={16} />)}</td></tr>)}</tbody>
-              </table>
+            <div className="tline">
+              <div className="tline-head dt-tl"><span>AÑO</span><span>CLUB</span><span>POS.</span><span>G</span><span>E</span><span>P</span></div>
+              {s.history.map((h, k) => (
+                <div key={h.year} className="tline-row dt-tl">
+                  <span className="tline-age" style={{ background: clubColors(h.club)[0] }}>{String(h.year).slice(2)}</span>
+                  <span className="tline-club">{k > 0 && s.history[k - 1].club !== h.club && <span className="tline-arrow">↳</span>}<Crest club={h.club} size={22} />
+                    <span className="tline-cn"><b>{clubName(h.club)}</b>{h.titles.length > 0 && <span className="tline-tr">{h.titles.map((t) => <TrophyIcon key={t} name={t} size={18} />)}</span>}</span></span>
+                  <span className={`tline-ovr ${h.place === 1 ? "o-gold" : h.place <= 3 ? "o-silver" : h.place <= 8 ? "o-bronze" : "o-low"}`}>{h.place}º</span>
+                  <span>{h.record[0]}</span><span>{h.record[1]}</span><span>{h.record[2]}</span>
+                </div>
+              ))}
             </div>
           ) : <p className="muted">Tu primera temporada todavía está en juego.</p>}
           <div className="row" style={{ marginTop: 14 }}>

@@ -1660,3 +1660,7 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .pcard-kit .pcard-ovr b { font-size: 28px; }
 .pcard-kit .pcard-ovr span { font-size: 8px; }
 @media (max-width: 480px) { .pcard-kit { width: 84px; } .pcard-kit svg { width: 80px; height: auto; } .pcard-kit .pcard-ovr { width: 44px; height: 50px; } .pcard-kit .pcard-ovr b { font-size: 24px; } }
+.dt-kit { width: 96px; }
+.dt-goal { font-size: 12px; color: var(--muted); }
+.dt-goal b { color: var(--chalk); }
+.tline-head.dt-tl, .tline-row.dt-tl { grid-template-columns: 44px 1fr 46px 34px 34px 34px; }
