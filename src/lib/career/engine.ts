@@ -9,7 +9,7 @@ import {
   CONTINENTAL, CONT_FORMAT, LEAGUES, NATIONS, clubInfo, clubsInLeague, continentalPool, isDerby, leagueOf,
   nationalRival, nationalTournament, strengthOf, CLUBS_W, type Round,
 } from "./world";
-import { pickEvent, type Effect } from "./events";
+import { idealNumber, pickEvent, type Effect } from "./events";
 import { seasonAwards, ballonDor } from "./awards";
 
 export type Role = "ARQ" | "DEF" | "MED" | "DEL";
@@ -118,7 +118,7 @@ export interface SeasonLine {
   age?: number; ovr?: number; highlights?: string[];
 }
 
-export interface Offer { club: string; tag?: "arabia" | "vuelta" | "salto" | "gigante"; salary: number }
+export interface Offer { club: string; tag?: "arabia" | "vuelta" | "salto" | "gigante" | "agente"; salary: number }
 
 interface CompState {
   cupAlive: boolean;
@@ -162,6 +162,8 @@ export interface CareerState {
   choices?: Record<string, number>;
   /** Cuántas veces se te presentó la oportunidad de cada decisión (para medir proporciones). */
   chances?: Record<string, number>;
+  /** Firmaste con un representante (evento): la oferta extra cuesta menos. */
+  agent?: boolean;
   /** Últimas ejecuciones en cada pelota parada (los arqueros te estudian). */
   shots?: Record<string, string[]>;
   lastKinds: MomentKind[];
@@ -900,7 +902,11 @@ function applyOne(s0: CareerState, idx: number, res: MatchResult, rand: () => nu
     if (fx.final && !fullWin) hlLast(s, `💔 Final perdida ${cwc ? "del" : "de la"} ${nat.name} contra ${fx.rival}`);
     if (fx.final && fullWin) {
       hlLast(s, cwc ? `🌐 ¡Campeón del ${nat.name} con ${s.club}!` : `🏆 ¡Campeón de la ${nat.name} con ${NATIONS[s.nationality].name}!`);
-      s.trophies = [...s.trophies, cwc ? `${nat.name} (${s.club})` : `${nat.name} con ${NATIONS[s.nationality].name}`];
+      const won = cwc ? `${nat.name} (${s.club})` : `${nat.name} con ${NATIONS[s.nationality].name}`;
+      s.trophies = [...s.trophies, won];
+      // Se juega después de cerrar la temporada: también va a los títulos de esa temporada.
+      const h = s.history[s.history.length - 1];
+      if (h && !h.titles.includes(won)) s.history = [...s.history.slice(0, -1), { ...h, titles: [...h.titles, won] }];
       s.finalsWon++;
       s.fame = clamp(s.fame + 15);
       s.log.unshift(`🏆 ¡CAMPEÓN de la ${nat.name}!`);
@@ -1224,6 +1230,21 @@ export function makeOffers(s: CareerState, rand: () => number): Offer[] {
   return [...out.values()].slice(0, 5);
 }
 
+/**
+ * Oferta conseguida por el representante (se paga con reputación): un club mejor que tu club
+ * y que todas las ofertas que ya tenés, pero a tu alcance. null si no hay ninguno.
+ */
+export function agentOffer(s: CareerState, rand: () => number): Offer | null {
+  const bar = Math.max(clubInfo(s.club).strength, ...(s.offers ?? []).map((o) => clubInfo(o.club).strength));
+  const taken = new Set([s.club, ...(s.offers ?? []).map((o) => o.club)]);
+  const list = CLUBS_W.filter((c) => !taken.has(c.name) && c.strength >= bar + 2 && c.strength <= Math.max(bar + 8, s.ovr + 4) && c.league !== "ARG2")
+    .sort((a, b) => b.strength - a.strength).slice(0, 4);
+  if (!list.length) return null;
+  const c = pick(list, rand);
+  const sal = Math.round(LEAGUES[c.league].salary * (0.5 + c.strength / 120) * (1 + s.fame / 150) * 1.1);
+  return { club: c.name, tag: "agente", salary: sal };
+}
+
 export function startNextSeason(s: CareerState, offer: Offer | null, rand: () => number): CareerState {
   let n: CareerState = { ...s, log: [...s.log] };
   let intl = s.nextIntl;
@@ -1291,6 +1312,15 @@ export function applyEffect(s: CareerState, e: Effect): CareerState {
   if (e.suspension) n.suspension += e.suspension;
   if (e.boost) n.boost += e.boost;
   if (e.salary) n.salary = Math.max(1, Math.round(n.salary * e.salary));
+  if (e.agent !== undefined) n.agent = e.agent;
+  if (e.agent) n.log = ["🤝 Ahora tenés representante: sus ofertas te salen más baratas en el mercado de pases.", ...n.log];
+  if (e.number === "ideal") n.number = idealNumber(n);
+  else if (e.number === "other") {
+    const taken = new Set([n.number, 1, 2, 3, 7, 8, 9, 10]);
+    const opts = [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30].filter((x) => !taken.has(x));
+    n.number = opts[Math.floor(Math.random() * opts.length)];
+  }
+  if (e.number) n.log = [`🔢 Ahora usás la ${n.number}.`, ...n.log];
   n.log = [e.text, ...n.log].slice(0, 50);
   return n;
 }
@@ -1306,4 +1336,9 @@ export function afterEvent(s: CareerState, id: string | undefined): CareerState 
   };
 }
 
+/** Títulos de una temporada, incluidos los de selección o el Mundial de Clubes de ese año (partidas viejas no los tenían). */
+export function seasonTitlesOf(s: CareerState, h: SeasonLine): string[] {
+  const extra = s.trophies.filter((t) => !h.titles.includes(t) && t.includes(` ${h.year}`) && (t.includes(" con ") || t.startsWith("Mundial de Clubes")));
+  return [...h.titles, ...extra];
+}
 export const repToBonus = (rep: number) => Math.min(5, Math.floor(rep / 60));

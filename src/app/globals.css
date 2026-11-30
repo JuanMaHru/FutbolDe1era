@@ -1100,3 +1100,14 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .crowd .papel { animation: papel-fall linear infinite; }
 @keyframes papel-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(52px) rotate(540deg); } }
 .crowd .papel { transform-box: fill-box; transform-origin: center; }
+.agent-btn { width: 100%; margin-top: 10px; display: grid; gap: 2px; border: 1px dashed var(--accent); }
+.agent-btn small { font-weight: 600; opacity: .8; }
+.agent-note { margin: 10px 0 0; text-align: center; }
+.offer.tag-agente { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
+.dorsal-btn { margin: 8px 0 0; }
+.dorsal-pick { display: grid; gap: 8px; justify-items: center; margin: 8px 0; }
+.dorsal-row { display: flex; align-items: center; gap: 14px; }
+.dorsal-row .btn { font-size: 22px; width: 46px; }
+.agent-btn { position: relative; }
+.agent-sale { position: absolute; top: 6px; right: 8px; background: #e53935; color: #fff; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 999px; transform: rotate(6deg); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.old-price { opacity: .55; }

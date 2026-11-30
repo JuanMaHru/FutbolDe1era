@@ -12,6 +12,10 @@ export interface Effect {
   suspension?: number;
   boost?: number; // ventaja en el próximo partido
   salary?: number; // multiplicador
+  /** Cambio de dorsal: el número ideal del puesto o uno cualquiera libre. */
+  number?: "ideal" | "other";
+  /** Tener (o perder) un representante: abarata la oferta extra del mercado de pases. */
+  agent?: boolean;
   text: string;
 }
 type W = number | ((s: CareerState) => number);
@@ -27,6 +31,10 @@ export interface CareerEvent {
   max?: number;
   choices: Choice[];
 }
+
+/** Número emblemático de cada puesto. */
+export const IDEAL_NUMBER: Record<string, number> = { ARQ: 1, DFC: 2, LAT: 3, MC: 8, MCO: 10, EXT: 7, DC: 9 };
+export const idealNumber = (s: CareerState) => IDEAL_NUMBER[s.position] ?? 10;
 
 // Contexto
 const ROLES: Record<string, string> = { ARQ: "ARQ", DFC: "DEF", LAT: "DEF", MC: "MED", MCO: "MED", EXT: "DEL", DC: "DEL" };
@@ -85,6 +93,26 @@ export const EVENTS: CareerEvent[] = [
       { label: "Lo dejo pasar", outcomes: [
         o(3, { confidence: 3, text: "El DT valoró tu cabeza fría." }),
         o(1, { form: -3, text: "Te quedó doliendo la pierna toda la semana." }) ] },
+    ] },
+  { id: "dorsal-ideal", max: 2, icon: "🔟", title: "Un número con historia",
+    when: (s) => s.number !== idealNumber(s) && s.age >= 19 && (s.ovr >= clubInfo(s.club).strength + 1 || s.fame >= 45) && s.form >= 45,
+    body: (s) => `Tu rendimiento no pasó desapercibido: el club te ofrece la ${idealNumber(s)}, el número que dejó libre un histórico. Hoy usás la ${s.number}.`,
+    choices: [
+      { label: "La acepto: es un honor", outcomes: [
+        o(4, { number: "ideal", fame: 3, confidence: 2, text: "Estrenás número. Las camisetas con tu nombre vuelan en la tienda del club." }),
+        o(1, { number: "ideal", fame: 3, form: -2, text: "Estrenás número, pero el peso de la historia se siente en la espalda." }) ] },
+      { label: "Me quedo con el mío", outcomes: [
+        o(1, { fame: 1, confidence: 1, text: "Tu número ya es tu marca registrada. Los hinchas lo respetan." }) ] },
+    ] },
+  { id: "dorsal-ceder", max: 2, icon: "🔄", title: "Te piden el número",
+    when: (s) => s.number === idealNumber(s) && (s.age >= 33 || s.ovr <= clubInfo(s.club).strength - 3 || s.form < 35),
+    body: (s) => `Viene un pibe que la está rompiendo y el club quiere darle la ${s.number}. Te proponen pasarte a otro número.`,
+    choices: [
+      { label: "Se la cedo, que la disfrute", outcomes: [
+        o(1, { number: "other", confidence: 3, fame: 1, text: "Gesto de grande. El pibe te agradeció delante de todo el plantel." }) ] },
+      { label: "Ese número es mío", outcomes: [
+        o(3, { confidence: -4, text: "Te lo dejaron, pero en la dirigencia quedaron molestos." }),
+        o(1, { number: "other", confidence: -6, text: "El club te lo sacó igual y te dio otro número." }) ] },
     ] },
   { id: "capitan", max: 1, icon: "🎖️", title: "La cinta de capitán", when: (s) => s.age >= 26 && s.confidence >= 55, body: () => "El DT te ofrece ser el capitán del equipo.",
     choices: [
@@ -247,9 +275,9 @@ export const EVENTS: CareerEvent[] = [
   { id: "representante", max: 2, icon: "🤝", title: "Un representante te llama", body: () => "Promete moverte a un club más grande a cambio del 20 % de tus ingresos.",
     choices: [
       { label: "Firmo con él", outcomes: [
-        o(3, { fame: 4, salary: 0.9, text: "Tu nombre empieza a sonar en otros clubes." }),
-        o(1, { money: -10, text: "Era un chanta. Desapareció con un adelanto." }),
-        o(1, { fame: 7, text: "¡Un club grande pidió informes por vos!" }) ] },
+        o(3, { fame: 4, salary: 0.9, agent: true, text: "Tu nombre empieza a sonar en otros clubes." }),
+        o(1, { money: -10, agent: false, text: "Era un chanta. Desapareció con un adelanto." }),
+        o(1, { fame: 7, agent: true, text: "¡Un club grande pidió informes por vos!" }) ] },
       { label: "Sigo solo", outcomes: [ o(1, { text: "Preferís que hable la pelota." }) ] },
     ] },
   { id: "renovacion", icon: "✍️", title: "Charla de renovación", when: (s) => s.lstats.pj >= 3, body: (s) => `El club quiere renovarte. Hoy cobrás ${s.salary} mil USD por partido.`,

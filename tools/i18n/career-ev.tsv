@@ -636,3 +636,17 @@ vos tenés que jugar	you should be playing	você tem que jogar
 Vamos a pelear hasta el final	We're going to fight to the end	Vamos lutar até o fim
 Estás cerca de los ${Math.ceil(s.totals.goals / 50) * 50} goles en tu carrera.	You're close to $1 goals in your career.	Você está perto de $1 gols na carreira.
 Estás cerca de los ${Math.ceil(s.totals.pj / 100) * 100} partidos.	You're close to $1 matches.	Você está perto de $1 jogos.
+Un número con historia	A number with history	Um número com história
+Tu rendimiento no pasó desapercibido: el club te ofrece la ${idealNumber(s)}, el número que dejó libre un histórico. Hoy usás la ${s.number}.	Your performances haven't gone unnoticed: the club offers you the No. $1, left free by a club legend. You currently wear $2.	Seu rendimento não passou despercebido: o clube te oferece a $1, o número que um ídolo deixou livre. Hoje você usa a $2.
+La acepto: es un honor	I accept: it's an honor	Aceito: é uma honra
+Estrenás número. Las camisetas con tu nombre vuelan en la tienda del club.	New number. Shirts with your name are flying off the shelves at the club shop.	Número novo. As camisas com seu nome voam na loja do clube.
+Estrenás número, pero el peso de la historia se siente en la espalda.	New number, but you can feel the weight of history on your back.	Número novo, mas o peso da história pesa nas costas.
+Me quedo con el mío	I'll keep mine	Fico com o meu
+Tu número ya es tu marca registrada. Los hinchas lo respetan.	Your number is already your trademark. The fans respect it.	Seu número já é sua marca registrada. A torcida respeita.
+Te piden el número	They ask for your number	Pedem seu número
+Viene un pibe que la está rompiendo y el club quiere darle la ${s.number}. Te proponen pasarte a otro número.	A kid is tearing it up and the club wants to give him the No. $1. They suggest you switch numbers.	Vem um garoto arrebentando e o clube quer dar a $1 para ele. Propõem que você troque de número.
+Se la cedo, que la disfrute	I'll give it to him, let him enjoy it	Cedo para ele, que aproveite
+Gesto de grande. El pibe te agradeció delante de todo el plantel.	A big gesture. The kid thanked you in front of the whole squad.	Gesto de grandeza. O garoto agradeceu na frente de todo o elenco.
+Ese número es mío	That number is mine	Esse número é meu
+Te lo dejaron, pero en la dirigencia quedaron molestos.	They let you keep it, but the board was annoyed.	Deixaram com você, mas a diretoria ficou incomodada.
+El club te lo sacó igual y te dio otro número.	The club took it anyway and gave you another number.	O clube tirou mesmo assim e te deu outro número.

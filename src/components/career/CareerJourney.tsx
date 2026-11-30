@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { CareerState, SeasonLine } from "@/lib/career/engine";
-import { role, talentOf } from "@/lib/career/engine";
+import { role, seasonTitlesOf, talentOf } from "@/lib/career/engine";
 import { ACHIEVEMENTS, achievements, TIER_LABEL } from "@/lib/career/awards";
 import { LEAGUES, NATIONS, clubInfo } from "@/lib/career/world";
 import { POSITIONS } from "@/lib/game/meta";
@@ -114,7 +114,7 @@ export function CareerJourney({ s, demo = false }: { s: CareerState; demo?: bool
                 </header>
                 <ul className="j-seasons">
                   {c.seasons.map((h) => (
-                    <li key={h.season} className={`j-season ${h.titles.length || h.awards.length ? "big" : ""}`}>
+                    <li key={h.season} className={`j-season ${seasonTitlesOf(s, h).length || h.awards.length ? "big" : ""}`}>
                       <div className="j-s-year"><b>{h.year}</b><span>{h.age ? `${h.age} años` : ""}</span></div>
                       <div className="j-s-body">
                         <div className="j-s-stats">
@@ -125,8 +125,8 @@ export function CareerJourney({ s, demo = false }: { s: CareerState; demo?: bool
                           <span>{h.place}º en liga</span>
                           {h.ovr && <span>nivel {h.ovr}</span>}
                         </div>
-                        {(h.titles.length > 0 || h.awards.length > 0) && (
-                          <div className="j-s-trophies">{[...h.titles, ...h.awards].map((x) => <span key={x} className="j-trophy"><TrophyIcon name={x} size={22} /> {x.replace(/ \(.*\)$/, "")}</span>)}</div>
+                        {(seasonTitlesOf(s, h).length > 0 || h.awards.length > 0) && (
+                          <div className="j-s-trophies">{[...seasonTitlesOf(s, h), ...h.awards].map((x) => <span key={x} className="j-trophy"><TrophyIcon name={x} size={22} /> {x.replace(/ \(.*\)$/, "")}</span>)}</div>
                         )}
                         {(h.highlights ?? []).filter((x) => !x.startsWith("🏆 Campeón:") && !x.startsWith("🏅")).slice(0, 5).map((x, k) => <p key={k} className="j-hl">{x}</p>)}
                       </div>

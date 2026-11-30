@@ -264,3 +264,10 @@ Temporada (\d+) \((\d{4})\)	Season $1 ($2)	Temporada $1 ($2)
 🎲 Otro informe cuesta ⭐ (\d+): te faltan (\d+)\. Ganalos en los retos del día\.	🎲 Another report costs ⭐ $1: you're $2 short. Earn them in the daily challenges.	🎲 Outro relatório custa ⭐ $1: faltam $2. Ganhe nos desafios do dia.
 Tu saldo: ⭐ (\d+)	Your balance: ⭐ $1	Seu saldo: ⭐ $1
 ⭐ (\d+) de reputación · saldo para gastar: ⭐ (\d+)	⭐ $1 reputation · balance to spend: ⭐ $2	⭐ $1 de reputação · saldo para gastar: ⭐ $2
+🔢 Cambiar dorsal · ⭐ (\d+)	🔢 Change number · ⭐ $1	🔢 Trocar número · ⭐ $1
+Usar la (\d+) · ⭐ (\d+)	Wear the $1 · ⭐ $2	Usar a $1 · ⭐ $2
+Te faltan (\d+) de reputación\.	You're $1 reputation short.	Faltam $1 de reputação.
+🔢 Ahora usás la (\d+)\.	🔢 You now wear the No. $1.	🔢 Agora você usa a $1.
+🔢 Cambiaste a la (\d+)\.	🔢 You switched to No. $1.	🔢 Você trocou para a $1.
+🤝 Llamar a tu representante · ⭐ (\d+)	🤝 Call your agent · ⭐ $1	🤝 Ligar para seu empresário · ⭐ $1
+🤝 Tu representante puede conseguirte un club mejor por ⭐ (\d+)\. Te faltan (\d+)\.	🤝 Your agent can get you a better club for ⭐ $1. You're $2 short.	🤝 Seu empresário pode te conseguir um clube melhor por ⭐ $1. Faltam $2.
