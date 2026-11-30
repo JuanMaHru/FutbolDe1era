@@ -650,3 +650,127 @@ Gesto de grande. El pibe te agradeció delante de todo el plantel.	A big gesture
 Ese número es mío	That number is mine	Esse número é meu
 Te lo dejaron, pero en la dirigencia quedaron molestos.	They let you keep it, but the board was annoyed.	Deixaram com você, mas a diretoria ficou incomodada.
 El club te lo sacó igual y te dio otro número.	The club took it anyway and gave you another number.	O clube tirou mesmo assim e te deu outro número.
+un compañero	a teammate	um companheiro
+otro compañero	another teammate	outro companheiro
+Se casa un compañero	A teammate is getting married	Um companheiro vai se casar
+${mate(s)} se casa y te invita a la fiesta. Es la noche antes de un partido.	$1 is getting married and invites you to the party. It's the night before a match.	$1 vai se casar e te convida para a festa. É a noite antes de um jogo.
+Voy y bailo hasta que cierren	I go and dance until closing	Vou e danço até fechar
+Bailaste con la abuela de la novia. El plantel te adora.	You danced with the bride's grandma. The squad loves you.	Você dançou com a avó da noiva. O elenco te adora.
+Te filmaron en la mesa del DJ y el video llegó a la tele.	They filmed you at the DJ booth and the video made it to TV.	Te filmaram na mesa do DJ e o vídeo chegou à TV.
+Voy un rato y me vuelvo temprano	I go for a while and head back early	Vou um pouco e volto cedo
+Saludaste, brindaste y a dormir. Equilibrio perfecto.	You said hello, raised a glass and went to bed. Perfect balance.	Cumprimentou, brindou e foi dormir. Equilíbrio perfeito.
+Le mando un regalo	I send him a gift	Mando um presente
+Te lo agradeció, pero te extrañaron en la foto grupal.	He thanked you, but you were missed in the group photo.	Ele agradeceu, mas sentiram sua falta na foto do grupo.
+La apuesta del plantel	The squad's bet	A aposta do elenco
+El plantel hizo una promesa: si ganan el próximo partido importante, todos se tiñen de rubio platinado.	The squad made a promise: if you win the next big match, everyone dyes their hair platinum blond.	O elenco fez uma promessa: se ganharem o próximo jogo importante, todos pintam o cabelo de loiro platinado.
+Me tiño, promesa es promesa	I'll dye it, a promise is a promise	Eu pinto, promessa é promessa
+Rubio platinado. Los hinchas copian el look en la tribuna.	Platinum blond. The fans copy the look in the stands.	Loiro platinado. A torcida copia o visual na arquibancada.
+La tintura te dio alergia en el cuero cabelludo. Valió la pena igual.	The dye gave you a scalp allergy. Worth it anyway.	A tinta te deu alergia no couro cabeludo. Valeu a pena mesmo assim.
+Yo paso	I'll pass	Eu passo
+Te dicen amargo en el grupo de WhatsApp.	They call you a killjoy in the WhatsApp group.	Te chamam de chato no grupo do WhatsApp.
+Tu próximo tatuaje	Your next tattoo	Sua próxima tatuagem
+Hace tiempo que querés tatuarte algo nuevo.	You've wanted a new tattoo for a while.	Faz tempo que você quer tatuar algo novo.
+El escudo del club	The club crest	O escudo do clube
+Los hinchas enloquecieron. Ahora sos uno de ellos.	The fans went crazy. Now you're one of them.	A torcida enlouqueceu. Agora você é um deles.
+Algunos dicen que es para la foto. Vas a tener que demostrarlo.	Some say it's just for the photo. You'll have to prove it.	Alguns dizem que é só para a foto. Vai ter que provar.
+La fecha de mi debut	The date of my debut	A data da minha estreia
+Un recordatorio de dónde empezó todo.	A reminder of where it all began.	Um lembrete de onde tudo começou.
+La cara de mi vieja	My mom's face	O rosto da minha mãe
+Tu vieja lloró cuando lo vio. Las redes también.	Your mom cried when she saw it. So did social media.	Sua mãe chorou quando viu. As redes também.
+Nada, mi piel es sagrada	Nothing, my skin is sacred	Nada, minha pele é sagrada
+Cero tinta. Cada uno con lo suyo.	Zero ink. To each their own.	Zero tinta. Cada um com o seu.
+Se retira un referente	A club leader is retiring	Um líder vai se aposentar
+${mate(s, 1)}, uno de los históricos del plantel, anuncia que se retira a fin de temporada.	$1, one of the squad's veterans, announces he'll retire at the end of the season.	$1, um dos históricos do elenco, anuncia que vai se aposentar no fim da temporada.
+Le organizo una despedida con el plantel	I organize a send-off with the squad	Organizo uma despedida com o elenco
+Lloró en el vestuario. Te dijo: 'cuidame este club'.	He cried in the dressing room. He told you: 'take care of this club for me'.	Ele chorou no vestiário. Te disse: 'cuida deste clube para mim'.
+Le pido que me enseñe todo lo que pueda	I ask him to teach me everything he can	Peço que me ensine tudo o que puder
+Te pasó sus secretos en las últimas prácticas. +1.	He passed on his secrets in the last training sessions. +1.	Ele te passou seus segredos nos últimos treinos. +1.
+Te quedaste con un consejo que vale oro.	You kept a piece of advice worth gold.	Você ficou com um conselho que vale ouro.
+Se lesionó un compañero	A teammate got injured	Um companheiro se machucou
+${mate(s)} se rompió los ligamentos en la práctica. Va a estar meses afuera.	$1 tore his ligaments in training. He'll be out for months.	$1 rompeu os ligamentos no treino. Vai ficar meses fora.
+Doy un paso al frente en el equipo	I step up for the team	Dou um passo à frente no time
+El DT te dio más protagonismo. Hay que estar a la altura.	The coach gave you a bigger role. You have to live up to it.	O técnico te deu mais protagonismo. Tem que estar à altura.
+Cargaste con más minutos y se siente en las piernas.	You took on more minutes and your legs feel it.	Você jogou mais minutos e as pernas sentem.
+Lo visito en la clínica	I visit him at the clinic	Visito ele na clínica
+Le llevaste la camiseta firmada por todos. Se emocionó.	You brought him a shirt signed by everyone. He was moved.	Você levou a camisa assinada por todos. Ele se emocionou.
+Cumpleaños en el vestuario	Birthday in the dressing room	Aniversário no vestiário
+Es el cumpleaños de ${mate(s)} y el plantel le prepara una sorpresa.	It's $1's birthday and the squad is preparing a surprise.	É aniversário de $1 e o elenco prepara uma surpresa.
+Me encargo de la torta	I'll take care of the cake	Fico com o bolo
+Torta con su cara impresa. Un éxito.	A cake with his face printed on it. A hit.	Bolo com o rosto dele impresso. Um sucesso.
+La clásica: huevos y harina	The classic: eggs and flour	O clássico: ovos e farinha
+Terminó blanco de pies a cabeza. Risas aseguradas.	He ended up white from head to toe. Guaranteed laughs.	Ele terminou branco da cabeça aos pés. Risadas garantidas.
+El video del bautismo se hizo viral.	The video of the prank went viral.	O vídeo do trote viralizou.
+Cambio de look	New look	Mudança de visual
+Hace meses que no pasás por la peluquería. Tu pelo pide decisiones.	You haven't been to the barber in months. Your hair demands decisions.	Faz meses que você não vai ao cabeleireiro. Seu cabelo pede decisões.
+Me lo dejo largo, estilo rockero	I'll grow it long, rocker style	Deixo comprido, estilo roqueiro
+Vincha y pelo al viento. Ya hay chicos imitándote.	Headband and hair in the wind. Kids are already copying you.	Faixa e cabelo ao vento. Já tem garoto te imitando.
+En el primer cabezazo te tapó los ojos. Detalle a mejorar.	On the first header it covered your eyes. Something to work on.	Na primeira cabeçada cobriu seus olhos. Detalhe a melhorar.
+Corte al ras	Buzz cut	Raspado
+Más liviano, más rápido (eso decís vos).	Lighter, faster (or so you say).	Mais leve, mais rápido (é o que você diz).
+Le hago un diseño con el número	A design with my number	Faço um desenho com o número
+Tu número afeitado en la nuca. Las cámaras lo encontraron.	Your number shaved on the back of your head. The cameras found it.	Seu número raspado na nuca. As câmeras acharam.
+Se va tu mejor amigo del plantel	Your best friend in the squad is leaving	Seu melhor amigo do elenco vai embora
+Transfirieron a ${mate(s, 2)}, tu mejor amigo en el vestuario.	$1, your best friend in the dressing room, has been transferred.	Transferiram $1, seu melhor amigo no vestiário.
+Le hago una despedida	I throw him a send-off	Faço uma despedida
+Asado de despedida hasta tarde. Te va a hacer falta.	A farewell barbecue until late. You'll miss him.	Churrasco de despedida até tarde. Vai fazer falta.
+Lo despido en redes	I say goodbye on social media	Me despeço nas redes
+Un posteo emotivo con fotos de los dos. Miles de likes.	An emotional post with photos of you both. Thousands of likes.	Um post emocionante com fotos dos dois. Milhares de curtidas.
+Un pibe viene pisando fuerte	A kid is coming up fast	Um garoto vem forte
+Subió un juvenil que juega en tu puesto y la rompe en las prácticas.	A youngster who plays your position was promoted and is shining in training.	Subiu um juvenil da sua posição que está arrebentando nos treinos.
+Lo apadrino	I take him under my wing	Apadrinho ele
+Le enseñás todo lo que sabés. El club lo valora.	You teach him everything you know. The club values it.	Você ensina tudo o que sabe. O clube valoriza.
+Le marco la cancha en cada práctica	I show him who's boss in every session	Mostro quem manda em cada treino
+La competencia te sacó lo mejor.	The competition brought out your best.	A competição tirou o seu melhor.
+El DT notó la tensión y no le gustó.	The coach noticed the tension and didn't like it.	O técnico notou a tensão e não gostou.
+Tu figurita	Your sticker	Sua figurinha
+Salió tu figurita en el álbum oficial. Tus amigos del barrio te mandan fotos.	Your sticker is out in the official album. Your friends from the neighborhood are sending photos.	Saiu sua figurinha no álbum oficial. Seus amigos do bairro mandam fotos.
+La busco y la pego en mi álbum	I find it and stick it in my album	Procuro e colo no meu álbum
+Te costó tres sobres. Ahora está pegada para siempre.	It took you three packs. Now it's stuck forever.	Custou três pacotes. Agora está colada para sempre.
+Firmo figuritas en un colegio	I sign stickers at a school	Autografo figurinhas numa escola
+Una tarde con chicos que no vas a olvidar.	An afternoon with kids you'll never forget.	Uma tarde com crianças que você nunca vai esquecer.
+Vacaciones	Holidays	Férias
+Llegan unos días libres. ¿Adónde vas?	A few days off are coming. Where are you going?	Chegam uns dias de folga. Para onde você vai?
+Playa con amigos	Beach with friends	Praia com amigos
+Sol, mar y descanso. Volvés renovado.	Sun, sea and rest. You come back refreshed.	Sol, mar e descanso. Você volta renovado.
+Te reconocieron en la playa y terminaste jugando un picado con hinchas.	You were recognized at the beach and ended up in a kickabout with fans.	Te reconheceram na praia e você terminou numa pelada com torcedores.
+Me quedo entrenando	I stay and train	Fico treinando
+Mientras otros descansaban, vos mejoraste. +1.	While others rested, you improved. +1.	Enquanto outros descansavam, você melhorou. +1.
+Te faltó desconectar.	You needed to switch off.	Faltou desligar.
+Visito a mi familia	I visit my family	Visito minha família
+Comida casera y abrazos. Lo que hacía falta.	Home cooking and hugs. Just what you needed.	Comida caseira e abraços. O que faltava.
+¡Nació tu hijo!	Your child is born!	Nasceu seu filho!
+Fuiste papá. No entrás en tu cuerpo de la emoción.	You became a dad. You're bursting with emotion.	Você virou pai. Não cabe em si de emoção.
+Le dedico el próximo gol	I'll dedicate the next goal to him	Dedico o próximo gol a ele
+Vas a hacer el festejo del chupete. Todos lo saben.	You'll do the pacifier celebration. Everyone knows it.	Você vai fazer a comemoração da chupeta. Todo mundo sabe.
+Pido unos días para estar con ellos	I ask for a few days to be with them	Peço uns dias para ficar com eles
+El club lo entendió. Volvés con el corazón lleno.	The club understood. You come back with a full heart.	O clube entendeu. Você volta com o coração cheio.
+Un compañero contra el DT	A teammate against the coach	Um companheiro contra o técnico
+${mate(s)} tuvo un cruce fuerte con el DT y el vestuario se dividió.	$1 had a heated clash with the coach and the dressing room is split.	$1 teve um bate-boca forte com o técnico e o vestiário se dividiu.
+Banco a mi compañero	I back my teammate	Apoio meu companheiro
+Tu compañero te lo agradece. El DT toma nota.	Your teammate is grateful. The coach takes note.	Seu companheiro agradece. O técnico anota.
+Hago de mediador	I act as mediator	Faço de mediador
+Los juntaste a hablar. El vestuario volvió a estar unido.	You got them to talk. The dressing room is united again.	Você juntou os dois para conversar. O vestiário voltou a ficar unido.
+No hubo caso: los dos quedaron enojados con vos.	No luck: both ended up angry with you.	Não teve jeito: os dois ficaram bravos com você.
+Me quedo al margen	I stay out of it	Fico de fora
+Cada uno con lo suyo.	To each their own.	Cada um com o seu.
+La despedida de un ídolo	An idol's farewell	A despedida de um ídolo
+Se retira un ídolo del fútbol que admirabas de chico y te invitan a jugar su partido despedida.	A football idol you admired as a kid is retiring and they invite you to play in his farewell match.	Um ídolo do futebol que você admirava de criança vai se aposentar e te convidam para o jogo de despedida.
+Voy y juego	I go and play	Vou e jogo
+Le hiciste un pase gol y te abrazó en el festejo. Foto para el cuadro.	You set him up for a goal and he hugged you in the celebration. One for the frame.	Você deu um passe para gol e ele te abraçou na comemoração. Foto para o quadro.
+Jugaste con el corazón y llegaste fundido al partido siguiente.	You played with your heart and arrived exhausted for the next match.	Você jogou com o coração e chegou esgotado ao jogo seguinte.
+Le mando un video	I send him a video	Mando um vídeo
+Lo pasaron en la pantalla del estadio.	They showed it on the stadium screen.	Passaram no telão do estádio.
+Promesa de campeonato	Championship promise	Promessa de título
+En el vestuario hacen promesas para si salen campeones: raparse, tatuarse la copa, caminar hasta la iglesia del barrio.	In the dressing room they're making promises in case they win the title: shaving their heads, tattooing the trophy, walking to the neighborhood church.	No vestiário fazem promessas para se forem campeões: raspar a cabeça, tatuar a taça, caminhar até a igreja do bairro.
+Me tatúo la copa si salimos campeones	I'll tattoo the trophy if we win the title	Tatuo a taça se formos campeões
+Promesa firmada en el pizarrón del vestuario.	Promise signed on the dressing-room whiteboard.	Promessa assinada no quadro do vestiário.
+Camino hasta la iglesia del barrio	I'll walk to the neighborhood church	Caminho até a igreja do bairro
+Los hinchas ya preparan la caravana.	The fans are already planning the procession.	A torcida já prepara a carreata.
+Yo no prometo nada	I won't promise anything	Eu não prometo nada
+Prefiere no tentar a la suerte.	Better not to tempt fate.	Melhor não tentar a sorte.
+Una lesión que retira a un amigo	An injury that ends a friend's career	Uma lesão que aposenta um amigo
+A ${mate(s, 3)} le dijeron que no va a poder volver a jugar por una lesión.	$1 has been told he won't be able to play again because of an injury.	Disseram a $1 que ele não vai poder voltar a jogar por causa de uma lesão.
+Le dedico el próximo partido	I'll dedicate the next match to him	Dedico o próximo jogo a ele
+Vas a salir con su número escrito en la muñeca.	You'll go out with his number written on your wrist.	Você vai entrar com o número dele escrito no pulso.
+Lo ayudo a armar su escuelita de fútbol	I help him set up his football school	Ajudo a montar a escolinha de futebol dele
+Ahora los fines de semana das clínicas con él.	Now you run clinics with him on weekends.	Agora nos fins de semana você dá clínicas com ele.

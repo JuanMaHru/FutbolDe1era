@@ -1171,3 +1171,12 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .tb-star { background: none; border: 0; cursor: pointer; font-size: 16px; color: var(--chalk); }
 .pace { display: grid; gap: 2px; margin: 8px 0 4px; text-align: center; }
 .pace-seg { margin: 0; }
+.farewell { display: grid; gap: 10px; text-align: center; }
+.fw-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+.fw-teams > div { display: grid; gap: 6px; align-content: start; }
+.fw-team { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--chalk); font-weight: 700; cursor: pointer; }
+.fw-team.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.fw-mates { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fw-min { margin: 0 0 6px; font-weight: 800; }
+.fw-gestures { display: grid; gap: 8px; }
+.fw-scene p { font-size: 15.5px; line-height: 1.45; }

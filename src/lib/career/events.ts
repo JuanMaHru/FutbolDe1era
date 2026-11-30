@@ -1,4 +1,5 @@
 import type { CareerState } from "./engine";
+import playersData from "@/data/players.json";
 import { clubInfo, leagueOf, LEAGUES } from "./world";
 
 /** Efecto de una decisión. El texto se muestra después de elegir. */
@@ -35,6 +36,14 @@ export interface CareerEvent {
 /** Número emblemático de cada puesto. */
 export const IDEAL_NUMBER: Record<string, number> = { ARQ: 1, DFC: 2, LAT: 3, MC: 8, MCO: 10, EXT: 7, DC: 9 };
 export const idealNumber = (s: CareerState) => IDEAL_NUMBER[s.position] ?? 10;
+
+/** Un compañero real de tu club (de la base), estable durante el evento; si no hay, "un compañero". */
+const MATES = playersData as { name: string; club: string }[];
+export function mate(s: CareerState, salt = 0): string {
+  const list = MATES.filter((p) => p.club === s.club && p.name !== s.name);
+  if (!list.length) return salt ? "otro compañero" : "un compañero";
+  return list[(s.season * 31 + s.idx * 7 + salt * 13) % list.length].name;
+}
 
 // Contexto
 const ROLES: Record<string, string> = { ARQ: "ARQ", DFC: "DEF", LAT: "DEF", MC: "MED", MCO: "MED", EXT: "DEL", DC: "DEL" };
@@ -113,6 +122,97 @@ export const EVENTS: CareerEvent[] = [
       { label: "Ese número es mío", outcomes: [
         o(3, { confidence: -4, text: "Te lo dejaron, pero en la dirigencia quedaron molestos." }),
         o(1, { number: "other", confidence: -6, text: "El club te lo sacó igual y te dio otro número." }) ] },
+    ] },
+  { id: "boda-companero", max: 2, icon: "💒", title: "Se casa un compañero", body: (s) => `${mate(s)} se casa y te invita a la fiesta. Es la noche antes de un partido.`,
+    choices: [
+      { label: "Voy y bailo hasta que cierren", outcomes: [
+        o(3, { confidence: 4, form: -3, text: "Bailaste con la abuela de la novia. El plantel te adora." }),
+        o(1, { fame: 3, form: -4, text: "Te filmaron en la mesa del DJ y el video llegó a la tele." }) ] },
+      { label: "Voy un rato y me vuelvo temprano", outcomes: [ o(1, { confidence: 2, text: "Saludaste, brindaste y a dormir. Equilibrio perfecto." }) ] },
+      { label: "Le mando un regalo", outcomes: [ o(1, { confidence: -1, text: "Te lo agradeció, pero te extrañaron en la foto grupal." }) ] },
+    ] },
+  { id: "tenirse", max: 1, icon: "👱", title: "La apuesta del plantel", body: () => "El plantel hizo una promesa: si ganan el próximo partido importante, todos se tiñen de rubio platinado.",
+    choices: [
+      { label: "Me tiño, promesa es promesa", outcomes: [
+        o(3, { fame: 4, confidence: 3, text: "Rubio platinado. Los hinchas copian el look en la tribuna." }),
+        o(1, { form: -2, fame: 2, text: "La tintura te dio alergia en el cuero cabelludo. Valió la pena igual." }) ] },
+      { label: "Yo paso", outcomes: [ o(1, { confidence: -3, text: "Te dicen amargo en el grupo de WhatsApp." }) ] },
+    ] },
+  { id: "tatuaje-propio", max: 2, icon: "🖋️", title: "Tu próximo tatuaje", body: () => "Hace tiempo que querés tatuarte algo nuevo.",
+    choices: [
+      { label: "El escudo del club", outcomes: [ o(2, { fame: 3, confidence: 2, text: "Los hinchas enloquecieron. Ahora sos uno de ellos." }), o(1, { fame: 2, text: "Algunos dicen que es para la foto. Vas a tener que demostrarlo." }) ] },
+      { label: "La fecha de mi debut", outcomes: [ o(1, { confidence: 3, text: "Un recordatorio de dónde empezó todo." }) ] },
+      { label: "La cara de mi vieja", outcomes: [ o(1, { fame: 2, confidence: 2, text: "Tu vieja lloró cuando lo vio. Las redes también." }) ] },
+      { label: "Nada, mi piel es sagrada", outcomes: [ o(1, { text: "Cero tinta. Cada uno con lo suyo." }) ] },
+    ] },
+  { id: "retiro-referente", max: 2, icon: "👋", title: "Se retira un referente", when: (s) => s.age <= 30, body: (s) => `${mate(s, 1)}, uno de los históricos del plantel, anuncia que se retira a fin de temporada.`,
+    choices: [
+      { label: "Le organizo una despedida con el plantel", outcomes: [ o(1, { confidence: 4, fame: 2, text: "Lloró en el vestuario. Te dijo: 'cuidame este club'." }) ] },
+      { label: "Le pido que me enseñe todo lo que pueda", outcomes: [ o(2, { ovr: 1, text: "Te pasó sus secretos en las últimas prácticas. +1." }), o(1, { confidence: 3, text: "Te quedaste con un consejo que vale oro." }) ] },
+    ] },
+  { id: "lesion-companero", max: 3, icon: "🚑", title: "Se lesionó un compañero", body: (s) => `${mate(s)} se rompió los ligamentos en la práctica. Va a estar meses afuera.`,
+    choices: [
+      { label: "Doy un paso al frente en el equipo", outcomes: [ o(2, { confidence: 4, boost: 1, text: "El DT te dio más protagonismo. Hay que estar a la altura." }), o(1, { form: -2, confidence: 3, text: "Cargaste con más minutos y se siente en las piernas." }) ] },
+      { label: "Lo visito en la clínica", outcomes: [ o(1, { confidence: 2, fame: 1, text: "Le llevaste la camiseta firmada por todos. Se emocionó." }) ] },
+    ] },
+  { id: "cumple-companero", max: 3, icon: "🎂", title: "Cumpleaños en el vestuario", body: (s) => `Es el cumpleaños de ${mate(s)} y el plantel le prepara una sorpresa.`,
+    choices: [
+      { label: "Me encargo de la torta", outcomes: [ o(1, { confidence: 2, text: "Torta con su cara impresa. Un éxito." }) ] },
+      { label: "La clásica: huevos y harina", outcomes: [ o(2, { confidence: 3, text: "Terminó blanco de pies a cabeza. Risas aseguradas." }), o(1, { fame: 2, text: "El video del bautismo se hizo viral." }) ] },
+    ] },
+  { id: "pelo", max: 2, icon: "💇", title: "Cambio de look", body: () => "Hace meses que no pasás por la peluquería. Tu pelo pide decisiones.",
+    choices: [
+      { label: "Me lo dejo largo, estilo rockero", outcomes: [ o(2, { fame: 2, text: "Vincha y pelo al viento. Ya hay chicos imitándote." }), o(1, { form: -1, text: "En el primer cabezazo te tapó los ojos. Detalle a mejorar." }) ] },
+      { label: "Corte al ras", outcomes: [ o(1, { form: 1, text: "Más liviano, más rápido (eso decís vos)." }) ] },
+      { label: "Le hago un diseño con el número", outcomes: [ o(1, { fame: 3, text: "Tu número afeitado en la nuca. Las cámaras lo encontraron." }) ] },
+    ] },
+  { id: "amigo-se-va", max: 2, icon: "✈️", title: "Se va tu mejor amigo del plantel", body: (s) => `Transfirieron a ${mate(s, 2)}, tu mejor amigo en el vestuario.`,
+    choices: [
+      { label: "Le hago una despedida", outcomes: [ o(1, { confidence: 2, form: -1, text: "Asado de despedida hasta tarde. Te va a hacer falta." }) ] },
+      { label: "Lo despido en redes", outcomes: [ o(1, { fame: 2, text: "Un posteo emotivo con fotos de los dos. Miles de likes." }) ] },
+    ] },
+  { id: "juvenil-puesto", max: 2, icon: "🌱", title: "Un pibe viene pisando fuerte", when: (s) => s.age >= 26, body: () => "Subió un juvenil que juega en tu puesto y la rompe en las prácticas.",
+    choices: [
+      { label: "Lo apadrino", outcomes: [ o(1, { confidence: 3, fame: 1, text: "Le enseñás todo lo que sabés. El club lo valora." }) ] },
+      { label: "Le marco la cancha en cada práctica", outcomes: [ o(2, { form: 3, text: "La competencia te sacó lo mejor." }), o(1, { confidence: -3, text: "El DT notó la tensión y no le gustó." }) ] },
+    ] },
+  { id: "figurita", max: 1, icon: "🃏", title: "Tu figurita", when: (s) => s.fame >= 20, body: () => "Salió tu figurita en el álbum oficial. Tus amigos del barrio te mandan fotos.",
+    choices: [
+      { label: "La busco y la pego en mi álbum", outcomes: [ o(1, { confidence: 2, text: "Te costó tres sobres. Ahora está pegada para siempre." }) ] },
+      { label: "Firmo figuritas en un colegio", outcomes: [ o(1, { fame: 3, text: "Una tarde con chicos que no vas a olvidar." }) ] },
+    ] },
+  { id: "vacaciones", max: 3, icon: "🏖️", title: "Vacaciones", body: () => "Llegan unos días libres. ¿Adónde vas?",
+    choices: [
+      { label: "Playa con amigos", outcomes: [ o(2, { form: 4, text: "Sol, mar y descanso. Volvés renovado." }), o(1, { form: 1, fame: 1, text: "Te reconocieron en la playa y terminaste jugando un picado con hinchas." }) ] },
+      { label: "Me quedo entrenando", outcomes: [ o(2, { ovr: 1, form: -1, text: "Mientras otros descansaban, vos mejoraste. +1." }), o(1, { form: -2, text: "Te faltó desconectar." }) ] },
+      { label: "Visito a mi familia", outcomes: [ o(1, { confidence: 3, form: 2, text: "Comida casera y abrazos. Lo que hacía falta." }) ] },
+    ] },
+  { id: "nace-hijo", max: 2, icon: "👶", title: "¡Nació tu hijo!", when: (s) => s.age >= 23, body: () => "Fuiste papá. No entrás en tu cuerpo de la emoción.",
+    choices: [
+      { label: "Le dedico el próximo gol", outcomes: [ o(1, { boost: 1, fame: 2, text: "Vas a hacer el festejo del chupete. Todos lo saben." }) ] },
+      { label: "Pido unos días para estar con ellos", outcomes: [ o(1, { form: 3, confidence: -1, text: "El club lo entendió. Volvés con el corazón lleno." }) ] },
+    ] },
+  { id: "companero-vs-dt", max: 2, icon: "⚡", title: "Un compañero contra el DT", body: (s) => `${mate(s)} tuvo un cruce fuerte con el DT y el vestuario se dividió.`,
+    choices: [
+      { label: "Banco a mi compañero", outcomes: [ o(1, { confidence: -3, fame: 1, text: "Tu compañero te lo agradece. El DT toma nota." }) ] },
+      { label: "Hago de mediador", outcomes: [ o(2, { confidence: 4, text: "Los juntaste a hablar. El vestuario volvió a estar unido." }), o(1, { confidence: -1, text: "No hubo caso: los dos quedaron enojados con vos." }) ] },
+      { label: "Me quedo al margen", outcomes: [ o(1, { confidence: 1, text: "Cada uno con lo suyo." }) ] },
+    ] },
+  { id: "despedida-idolo", max: 1, icon: "🌟", title: "La despedida de un ídolo", when: (s) => s.fame >= 30, body: () => "Se retira un ídolo del fútbol que admirabas de chico y te invitan a jugar su partido despedida.",
+    choices: [
+      { label: "Voy y juego", outcomes: [ o(2, { fame: 3, confidence: 2, text: "Le hiciste un pase gol y te abrazó en el festejo. Foto para el cuadro." }), o(1, { form: -2, fame: 3, text: "Jugaste con el corazón y llegaste fundido al partido siguiente." }) ] },
+      { label: "Le mando un video", outcomes: [ o(1, { fame: 1, text: "Lo pasaron en la pantalla del estadio." }) ] },
+    ] },
+  { id: "promesa-tatuaje-titulo", max: 1, icon: "🏆", title: "Promesa de campeonato", when: (s) => s.confidence >= 55, body: () => "En el vestuario hacen promesas para si salen campeones: raparse, tatuarse la copa, caminar hasta la iglesia del barrio.",
+    choices: [
+      { label: "Me tatúo la copa si salimos campeones", outcomes: [ o(1, { confidence: 3, fame: 1, text: "Promesa firmada en el pizarrón del vestuario." }) ] },
+      { label: "Camino hasta la iglesia del barrio", outcomes: [ o(1, { confidence: 2, text: "Los hinchas ya preparan la caravana." }) ] },
+      { label: "Yo no prometo nada", outcomes: [ o(1, { text: "Prefiere no tentar a la suerte." }) ] },
+    ] },
+  { id: "companero-retira-lesion", max: 1, icon: "💔", title: "Una lesión que retira a un amigo", when: (s) => s.age >= 25, body: (s) => `A ${mate(s, 3)} le dijeron que no va a poder volver a jugar por una lesión.`,
+    choices: [
+      { label: "Le dedico el próximo partido", outcomes: [ o(1, { boost: 1, confidence: 2, text: "Vas a salir con su número escrito en la muñeca." }) ] },
+      { label: "Lo ayudo a armar su escuelita de fútbol", outcomes: [ o(1, { fame: 2, confidence: 2, text: "Ahora los fines de semana das clínicas con él." }) ] },
     ] },
   { id: "capitan", max: 1, icon: "🎖️", title: "La cinta de capitán", when: (s) => s.age >= 26 && s.confidence >= 55, body: () => "El DT te ofrece ser el capitán del equipo.",
     choices: [
@@ -635,6 +735,11 @@ const TAGS: Record<string, (string | null)[]> = {
   embajador: ["solidario", null], rivalidad: ["humilde", "picante"], var: ["rebelde", "humilde"], "promesa-hincha": ["solidario", "solidario"],
   record: ["humilde", "farandula"], "ex-pareja": ["humilde", "picante"], mudanza: [null, "barrio"], "socio-vitalicio": ["fiel"], nieve: ["profesional", null],
   "nat-concentracion": ["estudioso", null], "nat-himno": ["patriota", "profesional"], "nat-prensa": ["humilde", "picante"], "nat-familia": ["familia", "profesional"],
+  "boda-companero": ["fiesta", "profesional", null], tenirse: ["grupo", null], "tatuaje-propio": ["fan", null, "familia", null],
+  "retiro-referente": ["lider", "estudioso"], "lesion-companero": ["sacrificio", "solidario"], "cumple-companero": ["grupo", "grupo"],
+  pelo: ["farandula", null, "farandula"], "amigo-se-va": ["grupo", "farandula"], "juvenil-puesto": ["solidario", "ambicioso"],
+  figurita: [null, "solidario"], vacaciones: ["fiesta", "profesional", "familia"], "nace-hijo": ["familia", "familia"],
+  "companero-vs-dt": ["rebelde", "lider", null], "despedida-idolo": ["fan", null], "companero-retira-lesion": ["sacrificio", "solidario"],
   "nat-camiseta": ["fan", "patriota"], "nat-mate": ["grupo", "profesional"], "nat-lesion": ["sacrificio", "profesional"], "nat-video": ["familia", "profesional"],
 };
 for (const e of [...EVENTS, ...NATIONAL_EVENTS]) e.choices.forEach((c, i) => { c.tag ??= TAGS[e.id]?.[i] ?? undefined; });

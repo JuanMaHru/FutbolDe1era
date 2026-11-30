@@ -17,6 +17,7 @@ import { Kit } from "../art/Kit";
 import { Confetti } from "../Confetti";
 import { CareerJourney } from "./CareerJourney";
 import { MomentRunner, PenaltySave, PenaltyShoot } from "./Moments";
+import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
 import { TrophyIcon } from "./Trophy";
 
@@ -785,6 +786,18 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
 }
 
 function Retired({ s, save }: { s: CareerState; save: (s: CareerState | null) => void }) {
+  // Antes del recorrido final: el partido despedida (se puede saltear).
+  if (s.farewell === undefined) {
+    return (
+      <Farewell s={s}
+        onSkip={() => save({ ...s, farewell: null })}
+        onDone={(r) => {
+          const h = s.history[s.history.length - 1];
+          const line = `👋 Partido despedida: ${clubStyle(r.team).short} ${r.score[0]}-${r.score[1]} ${r.rival === "Estrellas del mundo" ? r.rival : clubStyle(r.rival).short}${r.goals ? ` (${r.goals === 1 ? "1 gol tuyo" : `${r.goals} goles tuyos`})` : ""}`;
+          save({ ...s, farewell: r, history: h ? [...s.history.slice(0, -1), { ...h, highlights: [...(h.highlights ?? []), line] }] : s.history });
+        }} />
+    );
+  }
   return (
     <section className="retired">
       <div className="event-icon" style={{ textAlign: "center" }}>👟</div>

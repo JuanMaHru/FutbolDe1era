@@ -279,3 +279,16 @@ Puesto (\d+)	Spot $1	Posição $1
 (\d+) cartas	$1 cards	$1 cartas
 Tabla · (\d{4})	Table · $1	Tabela · $1
 Grupo ([A-Z])	Group $1	Grupo $1
+Tus invitados \((\d+)/10\)	Your guests ($1/10)	Seus convidados ($1/10)
+Salís a la cancha de la mano de tu familia\. El estadio canta “(.+)” y no podés contener las lágrimas\.	You walk out hand in hand with your family. The stadium chants “$1” and you can't hold back the tears.	Você entra em campo de mãos dadas com sua família. O estádio canta “$1” e você não segura as lágrimas.
+En la pantalla pasan tus mejores momentos(.*)	Your best moments play on the screen$1	No telão passam seus melhores momentos$1
+(.+) te abraza en la mitad de la cancha\.	$1 hugs you at midfield.	$1 te abraça no meio do campo.
+⏱️ 23' · (.+) te mete un pase entre líneas…	⏱️ 23' · $1 threads a pass between the lines…	⏱️ 23' · $1 te dá um passe entre as linhas…
+⏱️ 61' · ¡Penal para vos! En el arco está (.+), que se ríe y te guiña un ojo\.	⏱️ 61' · Penalty for you! $1 is in goal, laughing and winking at you.	⏱️ 61' · Pênalti para você! No gol está $1, que ri e pisca para você.
+El cuarto árbitro levanta el cartel con tu número, el (\d+)\. Los dos equipos forman un pasillo\. ¿Qué hacés\?	The fourth official raises the board with your number, $1. Both teams form a guard of honor. What do you do?	O quarto árbitro levanta a placa com seu número, o $1. Os dois times formam um corredor. O que você faz?
+Te despediste con un gol\.	You signed off with a goal.	Você se despediu com um gol.
+Te despediste con (\d+) goles\.	You signed off with $1 goals.	Você se despediu com $1 gols.
+🔢 El club anunció que la (\d+) no la va a volver a usar nadie\.	🔢 The club announced that nobody will wear the No. $1 again.	🔢 O clube anunciou que ninguém mais vai usar a $1.
+👋 Partido despedida: (.+)	👋 Farewell match: $1	👋 Jogo de despedida: $1
+(.+) \((\d+) goles tuyos\)	$1 ($2 of them yours)	$1 ($2 seus)
+(.+) \(1 gol tuyo\)	$1 (1 of them yours)	$1 (1 seu)

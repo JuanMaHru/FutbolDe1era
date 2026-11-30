@@ -162,6 +162,8 @@ export interface CareerState {
   choices?: Record<string, number>;
   /** Cuántas veces se te presentó la oportunidad de cada decisión (para medir proporciones). */
   chances?: Record<string, number>;
+  /** Partido despedida (al retirarte). null = salteado. */
+  farewell?: { team: string; rival: string; score: [number, number]; goals: number; mates: string[]; gesture: string } | null;
   /** Modo Completo: jugás todos los partidos. Sin definir = Express (solo los clave). */
   playAll?: boolean;
   /** Firmaste con un representante (evento): la oferta extra cuesta menos. */
