@@ -25,7 +25,7 @@ export function Efemerides() {
   if (empty) return null;
   return (
     <section className="card efem">
-      <h2 className="efem-title">📅 Hoy en el fútbol <span className="muted small">· {dd} de {MESES[mm - 1]}</span></h2>
+      <h2 className="efem-title">Hoy en el fútbol <span className="muted small">· {dd} de {MESES[mm - 1]}</span></h2>
       {e.events.map((h, i) => (
         <div key={i} className={`ef-item ef-${h.kind}`}>
           <span className="ef-icon">{h.icon}</span>
@@ -34,7 +34,7 @@ export function Efemerides() {
       ))}
       {births.length > 0 && (
         <div className="ef-births">
-          <p className="ef-sub">🎂 Cumpleaños</p>
+          <p className="ef-sub">Cumpleaños</p>
           <div className="ef-row">
             {births.map((b) => (
               <div key={b.id} className="ef-bday">
@@ -54,7 +54,7 @@ export function Efemerides() {
       ))}
       {e.soon.length > 0 && (
         <>
-          <p className="ef-sub">⏳ Se vienen</p>
+          <p className="ef-sub">Se vienen</p>
           {e.soon.slice(0, 3).map((h, i) => (
             <div key={i} className="ef-item soon">
               <span className="ef-icon">{h.icon}</span>

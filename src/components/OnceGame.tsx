@@ -66,7 +66,7 @@ export function OnceGame({ day }: { day?: number }) {
     const ok = fitsSlot(p, FORMATION[current].line, conds[current], date);
     // Si no sabemos su dorsal, no es justo sacarle tarjeta.
     if (!ok && p.extra && !p.number && conds[current].id.startsWith("num-") && (POSITIONS[p.position]?.line === FORMATION[current].line || p.lines?.includes(FORMATION[current].line as never))) {
-      toast.show(`🤷 No tenemos el dorsal de ${p.name}: probá con otro`);
+      toast.show(`No tenemos el dorsal de ${p.name}: probá con otro`);
       return;
     }
     const slots = [...s.slots];
@@ -171,7 +171,7 @@ export function OnceGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? "¡Once completo! 🏆" : "Expulsado 🟥"}
+          title={s.won ? "¡Once completo!" : "Expulsado"}
           subtitle={s.won ? `Con ${s.strikes} tarjeta${s.strikes === 1 ? "" : "s"}` : `Llegaste a ${filled}/11. En las casillas vacías te dejamos un ejemplo.`}
           mode={g.mode}
           pts={pts}

@@ -45,7 +45,7 @@ type Status = "new" | "playing" | "won" | "lost";
 const statusOf = (d: BaseState): Status =>
   d.done ? (d.won ? "won" : "lost") : (d.guesses?.length ?? 0) > 0 || d.summary ? "playing" : "new";
 
-const ST_LABEL: Record<Exclude<Status, "new">, string> = { won: "✓ Completado", lost: "✗ Perdido", playing: "⏳ En juego" };
+const ST_LABEL: Record<Exclude<Status, "new">, string> = { won: "Completado", lost: "Perdido", playing: "En juego" };
 
 export function HomeCards() {
   const [state, setState] = useState<Record<string, { daily: BaseState; streak: number }> | null>(null);

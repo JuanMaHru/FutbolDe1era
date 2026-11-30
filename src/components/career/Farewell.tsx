@@ -23,8 +23,8 @@ function teamsOf(s: CareerState): string[] {
 }
 
 const GESTURES: [string, string][] = [
-  ["👕 Me saco la camiseta y la tiro a la tribuna", "La camiseta voló a la tribuna. Un pibe la agarró y no la suelta más."],
-  ["😘 Beso el escudo", "Te arrodillaste y besaste el escudo. El estadio entero se puso de pie."],
+  ["Me saco la camiseta y la tiro a la tribuna", "La camiseta voló a la tribuna. Un pibe la agarró y no la suelta más."],
+  ["Beso el escudo", "Te arrodillaste y besaste el escudo. El estadio entero se puso de pie."],
   ["👨‍👩‍👧 Voy a abrazar a mi familia", "Saliste corriendo hacia la platea a abrazar a tu familia. No quedó nadie sin llorar."],
 ];
 
@@ -98,12 +98,12 @@ export function Farewell({ s, onDone, onSkip }: { s: CareerState; onDone: (r: Fa
     case 1: return scene("🚶", "La salida", <>Salís a la cancha de la mano de tu familia. El estadio canta <b>“{nick}, {nick}”</b> y no podés contener las lágrimas.</>);
     case 2: return scene("📺", "El homenaje", <>En la pantalla pasan tus mejores momentos{best.length ? <>: {best.join(" · ")}</> : ""}. {mates[0] ? <>{mates[0]} te abraza en la mitad de la cancha.</> : null}</>);
     case 3: return (
-      <section className="card farewell"><p className="fw-min">⏱️ 23&apos; · {mates.find((m) => !keepers.has(m) && m !== mates[0]) ?? "Un compañero"} te mete un pase entre líneas…</p>
+      <section className="card farewell"><p className="fw-min">23&apos; · {mates.find((m) => !keepers.has(m) && m !== mates[0]) ?? "Un compañero"} te mete un pase entre líneas…</p>
         <MomentRunner kind="placement" d={0.25} bonus={0.1} foot={s.foot} team={team} rival={rivalName} onDone={(ok) => next(ok)} />
       </section>
     );
     case 4: return (
-      <section className="card farewell"><p className="fw-min">⏱️ 61&apos; · ¡Penal para vos! En el arco está {keeperFriend}, que se ríe y te guiña un ojo.</p>
+      <section className="card farewell"><p className="fw-min">61&apos; · ¡Penal para vos! En el arco está {keeperFriend}, que se ríe y te guiña un ojo.</p>
         <MomentRunner kind="penalty" d={0.15} bonus={0.15} foot={s.foot} team={team} rival={rivalName} onDone={(ok) => next(ok)} />
       </section>
     );
@@ -125,7 +125,7 @@ export function Farewell({ s, onDone, onSkip }: { s: CareerState; onDone: (r: Fa
           <h2>{clubName(team)} {score[0]} - {score[1]} {teams.length < 2 ? rivalName : clubName(rival)}</h2>
           <p>{GESTURES[gesture ?? 0][1]}</p>
           <p>{goals ? `Te despediste con ${goals === 1 ? "un gol" : `${goals} goles`}.` : "No hubo gol, pero nadie se va a olvidar de esta tarde."} {won ? "Y ganaste tu último partido." : ""} Después del pitazo final, das la vuelta olímpica con tus compañeros mientras suena tu canción.</p>
-          {s.history.filter((h) => h.club === team).length >= 7 && <p className="notice">🔢 El club anunció que la {s.number} no la va a volver a usar nadie.</p>}
+          {s.history.filter((h) => h.club === team).length >= 7 && <p className="notice">El club anunció que la {s.number} no la va a volver a usar nadie.</p>}
           <button className="btn btn-primary big-cta" onClick={() => onDone({ team, rival: rivalName, score, goals, mates, gesture: GESTURES[gesture ?? 0][0] })}>Ver mi carrera completa →</button>
         </section>
       );

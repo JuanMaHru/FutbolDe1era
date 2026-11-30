@@ -128,8 +128,8 @@ export function PalabraGame({ day }: { day?: number }) {
       {!s.done && (
         <div className="row" style={{ justifyContent: "center", margin: "6px 0 10px" }}>
           {canHint ? (
-            s.hint ? <span className="hint-chip">💡 {target.hint}</span> : (
-              <button className="btn btn-ghost small" onClick={() => { play("click"); g.save({ ...s, hint: true }); }}>💡 Ver pista</button>
+            s.hint ? <span className="hint-chip">{target.hint}</span> : (
+              <button className="btn btn-ghost small" onClick={() => { play("click"); g.save({ ...s, hint: true }); }}>Ver pista</button>
             )
           ) : (
             <span className="muted small">La pista se habilita después del 3.er error</span>
@@ -140,7 +140,7 @@ export function PalabraGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? "¡Crack! ⚽" : "Se te escapó 😮‍💨"}
+          title={s.won ? "¡Crack!" : "Se te escapó"}
           subtitle={<><b style={{ color: "var(--chalk)", fontSize: 18, letterSpacing: "0.1em" }}>{target.word}</b> · {target.name} · {target.hint}</>}
           mode={g.mode}
           pts={pts}

@@ -21,6 +21,7 @@ import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
 import { TrophyIcon } from "./Trophy";
 import { Gala, TrophyLift } from "./Celebrate";
+import { GameIcon } from "../GameIcon";
 
 const KEY = "career";
 const WIZ = ["Identidad", "Nacionalidad", "Posición", "Club y talento"];
@@ -31,7 +32,6 @@ const PITCH_SPOTS: [string, number, number, string][] = [
 ];
 const R = Math.random;
 const plural = (n: number, a: string, b: string) => `${n} ${n === 1 ? a : b}`;
-const COMP_ICON: Record<string, string> = { league: "🏟️", playoff: "⚔️", cup: "🏆", intl: "🌎", national: "🎽", super: "⭐" };
 /** Colores de un club para festejos (el blanco se reemplaza por el segundo color). */
 export const clubColors = (club: string): [string, string] => {
   const c = clubStyle(club).colors;
@@ -121,9 +121,9 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
     <div className="career-create">
       <h1 className="hero-title" style={{ fontSize: "clamp(28px,7vw,44px)" }}><span className="hl">Modo Carrera</span></h1>
       <p className="lead">Creá tu jugador y viví toda su carrera: liga completa, copas, torneos internacionales y la selección. Los partidos importantes los jugás vos; el resto se simula pero cuenta.</p>
-      <Link className="btn btn-ghost demo-btn" href="/vitrina">🏆 Ver todos los títulos, premios y logros</Link>
-      <Link className="btn btn-ghost demo-btn" href="/modo-dt">📋 ¿Preferís dirigir? Probá el Modo DT</Link>
-      <button className="btn btn-ghost demo-btn" onClick={() => { play("click"); setDemo(demo ? null : demoCareer()); }}>{demo ? "✕ Cerrar ejemplo" : "👀 Ver un final de carrera de ejemplo"}</button>
+      <Link className="btn btn-ghost demo-btn" href="/vitrina">Ver todos los títulos, premios y logros</Link>
+      <Link className="btn btn-ghost demo-btn" href="/modo-dt">¿Preferís dirigir? Probá el Modo DT</Link>
+      <button className="btn btn-ghost demo-btn" onClick={() => { play("click"); setDemo(demo ? null : demoCareer()); }}>{demo ? "Cerrar ejemplo" : "Ver un final de carrera de ejemplo"}</button>
       {demo && (
         <div className="demo-box">
           <CareerJourney s={demo} demo />
@@ -132,7 +132,7 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
       )}
       {migrated && <p className="notice">Actualizamos el Modo Carrera (formatos reales, ida y vuelta, premios y logros). Tu carrera anterior no es compatible: empezá una nueva.</p>}
       <div className="rep-note">
-        <span className="rep-big">★ {rep}</span>
+        <span className="rep-big">{rep}</span>
         <span>Tu reputación de los retos diarios te da <b>+{bonus} de nivel inicial</b>{rep >= 80 ? " y pruebas en clubes de Primera" : ". Jugá los retos para abrir mejores pruebas"}.</span>
       </div>
 
@@ -365,7 +365,7 @@ function Hub({ s, save }: { s: CareerState; save: (s: CareerState | null) => voi
 
       {next && (
         <div className="next-fx">
-          <span>{COMP_ICON[next.fx.kind]}</span> Próximo: <b>{next.fx.comp}</b> · {next.fx.stage}
+          <span className="comp-ico"><GameIcon id={`comp-${next.fx.kind}`} size={16} /></span> Próximo: <b>{next.fx.comp}</b> · {next.fx.stage}
           {next.fx.rival && <> · vs <Crest club={next.fx.rival} size={16} /> <b>{clubName(next.fx.rival)}</b></>}
           {next.fx.rival && isDerby(team, next.fx.rival) && <span className="derby-tag">CLÁSICO</span>}
         </div>
@@ -476,7 +476,7 @@ function FxRow({ f }: { f: Fixture }) {
   const draw = r.gf === r.ga && !r.pens;
   return (
     <li className={`fx ${won ? "w" : draw ? "d" : "l"} ${r.key ? "" : "sim"}`}>
-      <span className="fx-comp">{COMP_ICON[f.kind]} {f.stage}</span>
+      <span className="fx-comp"><GameIcon id={`comp-${f.kind}`} size={14} /> {f.stage}</span>
       <span className="fx-rival"><Crest club={f.rival} size={16} /> {clubName(f.rival)}</span>
       <span className="fx-score">{r.gf}-{r.ga}{r.pens ? ` (${r.pens[0]}-${r.pens[1]})` : ""}</span>
       <span className="fx-rating">{r.played ? (r.goals ? "⚽".repeat(Math.min(r.goals, 3)) : r.rating) : "—"}</span>
@@ -494,11 +494,11 @@ function EffectChips({ e }: { e: Effect }) {
       {e.form ? <span className={`ef ${up(e.form)}`}>Forma {e.form > 0 ? "▲" : "▼"}</span> : null}
       {e.confidence ? <span className={`ef ${up(e.confidence)}`}>Confianza {e.confidence > 0 ? "▲" : "▼"}</span> : null}
       {e.fame ? <span className={`ef ${up(e.fame)}`}>Fama {e.fame > 0 ? "▲" : "▼"}</span> : null}
-      {e.money ? <span className={`ef ${up(e.money)}`}>💰 {e.money > 0 ? "+" : ""}{e.money} mil</span> : null}
+      {e.money ? <span className={`ef ${up(e.money)}`}>{e.money > 0 ? "+" : ""}{e.money} mil</span> : null}
       {e.salary ? <span className={`ef ${e.salary >= 1 ? "up" : "down"}`}>Sueldo {e.salary >= 1 ? "▲" : "▼"}</span> : null}
-      {e.number ? <span className="ef up">🔢 Nuevo dorsal</span> : null}
-      {e.boost ? <span className="ef up">⚡ Jugada extra en el próximo partido</span> : null}
-      {e.injury ? <span className="ef down">🩹 {plural(e.injury, "fecha", "fechas")} afuera</span> : null}
+      {e.number ? <span className="ef up">Nuevo dorsal</span> : null}
+      {e.boost ? <span className="ef up">Jugada extra en el próximo partido</span> : null}
+      {e.injury ? <span className="ef down">{plural(e.injury, "fecha", "fechas")} afuera</span> : null}
       {e.suspension ? <span className="ef down">🟥 {plural(e.suspension, "fecha", "fechas")} de suspensión</span> : null}
     </div>
   );
@@ -608,13 +608,13 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
 
   const header = (
     <>
-      <p className="comp-badge"><span>{COMP_ICON[fx.kind]}</span> {fx.comp} · {fx.stage}</p>
-      {derby && <p className="derby-banner">🔥 CLÁSICO 🔥</p>}
+      <p className="comp-badge"><span className="comp-ico"><GameIcon id={`comp-${fx.kind}`} size={16} /></span> {fx.comp} · {fx.stage}</p>
+      {derby && <p className="derby-banner">CLÁSICO</p>}
       <div className="scoreboard live" style={{ "--b1": colors[0], "--b2": colors[1] } as React.CSSProperties}>
         <div className="sb-team"><Crest club={team} size={50} /><span>{clubName(team)}</span></div>
         <div className="sb-center">
           {phase === "pre" ? <div className="sb-vs">VS</div> : <div className="sb-score">{us} <span>-</span> {them}</div>}
-          {phase !== "pre" && phase !== "post" && <div className="sb-min">⏱️ {minuteNow > 90 ? `90+${minuteNow - 90}` : minuteNow}&apos;</div>}
+          {phase !== "pre" && phase !== "post" && <div className="sb-min">{minuteNow > 90 ? `90+${minuteNow - 90}` : minuteNow}&apos;</div>}
           {agg && <div className="sb-agg">Ida: {agg[0]}-{agg[1]}</div>}
         </div>
         <div className="sb-team"><Crest club={rival} size={50} /><span>{clubName(rival)}</span></div>
@@ -689,7 +689,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
       <section className="match card">
         {header}
         <p className="muted small" style={{ margin: 0 }}>Fuerza {Math.round(strengthOf(team))} vs {Math.round(strengthOf(rival))}{fx.knockout ? (fx.leg === 1 ? " · Partido de ida" : " · Eliminación: si empatan, penales") : ""}</p>
-        <p className={`starter ${started ? "yes" : "no"}`}>{started ? `✅ Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? "🪑 Suplente · entrás en el 2º tiempo · 1 jugada" : "🪑 Suplente · capaz no entrás"}</p>
+        <p className={`starter ${started ? "yes" : "no"}`}>{started ? `Titular · ${plan.kinds.length} jugadas` : plan.kinds.length ? "Suplente · entrás en el 2º tiempo · 1 jugada" : "Suplente · capaz no entrás"}</p>
         {plan.kinds.length > 0 ? (
           <>
             <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setTimeout(() => setPhase("play"), 50); }}>¡Que ruede la pelota! 🟢</button>
@@ -734,12 +734,12 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
 function liveLog(s: CareerState, plan: E.LivePlan, feed: E.FeedItem[], moments: Moment[], effects: E.Effect3[], team: string, rival: string, upTo: number): E.FeedItem[] {
   const out: E.FeedItem[] = [];
   const feedGoal = (min: number, us: boolean) => feed.some((f) => f.goal && f.min === min && f.us === us);
-  plan.baseFor.forEach((m, k) => { if (m <= upTo && !feedGoal(m, true)) out.push({ min: m, us: true, kind: "corner", goal: true, text: `⚽ ¡Gol de ${clubName(team)}! ${mate(s, k + 1)} la empuja adentro.` }); });
+  plan.baseFor.forEach((m, k) => { if (m <= upTo && !feedGoal(m, true)) out.push({ min: m, us: true, kind: "corner", goal: true, text: `¡Gol de ${clubName(team)}! ${mate(s, k + 1)} la empuja adentro.` }); });
   plan.baseAgainst.forEach((m) => { if (m <= upTo && !feedGoal(m, false)) out.push({ min: m, us: false, kind: "corner", goal: true, text: `Gol de ${clubName(rival)}.` }); });
   feed.forEach((f) => { if (f.min <= upTo) out.push(f); });
   moments.forEach((mo, k) => {
     const e = effects[k], m = plan.minutes[k], L = MOMENT_LOOK[mo.kind]?.label ?? "Jugada";
-    const text = e?.goal ? "⚽ ¡GOL TUYO!" : e?.assist ? "¡Asistencia tuya para el gol!" : e?.save ? "¡Atajada tuya!" : e?.them ? `${L}: no salió y terminó en gol rival.` : mo.ok ? `${L}: bien resuelta.` : `${L}: no salió.`;
+    const text = e?.goal ? "¡GOL TUYO!" : e?.assist ? "¡Asistencia tuya para el gol!" : e?.save ? "¡Atajada tuya!" : e?.them ? `${L}: no salió y terminó en gol rival.` : mo.ok ? `${L}: bien resuelta.` : `${L}: no salió.`;
     out.push({ min: m, us: mo.ok, kind: "corner", goal: !!(e?.goal || e?.assist), text });
   });
   return out.sort((a, b) => b.min - a.min);
@@ -780,8 +780,8 @@ function PaceSwitch({ s, save }: { s: CareerState; save: (s: CareerState) => voi
   return (
     <div className="pace">
       <div className="seg pace-seg">
-        <button className={!full ? "on" : ""} onClick={() => set(false)}>⚡ Express</button>
-        <button className={full ? "on" : ""} onClick={() => set(true)}>🎛️ Completo</button>
+        <button className={!full ? "on" : ""} onClick={() => set(false)}>Express</button>
+        <button className={full ? "on" : ""} onClick={() => set(true)}>Completo</button>
       </div>
       <span className="muted small">{full ? "Jugás todos los partidos." : "Jugás los partidos importantes; el resto se simula."} Podés cambiarlo cuando quieras.</span>
     </div>
@@ -795,11 +795,11 @@ function DorsalChange({ s, save }: { s: CareerState; save: (s: CareerState) => v
   const [num, setNum] = useState(s.number);
   const [balance, setBalance] = useState(0);
   useEffect(() => setBalance(repBalance()), [open]);
-  if (!open) return <button className="btn btn-ghost small dorsal-btn" onClick={() => { play("click"); setNum(s.number); setOpen(true); }}>🔢 Cambiar dorsal · ⭐ {DORSAL_COST}</button>;
+  if (!open) return <button className="btn btn-ghost small dorsal-btn" onClick={() => { play("click"); setNum(s.number); setOpen(true); }}>Cambiar dorsal · ★ {DORSAL_COST}</button>;
   const step = (d: number) => setNum((n) => ((n - 1 + d + 99) % 99) + 1);
   return (
     <div className="card dorsal-pick">
-      <b>🔢 Elegí tu nuevo número</b>
+      <b>Elegí tu nuevo número</b>
       <div className="dorsal-row">
         <button className="btn" aria-label="Bajar dorsal" onClick={() => step(-1)}>−</button>
         <Kit club={s.club} label={num} size={64} />
@@ -809,7 +809,7 @@ function DorsalChange({ s, save }: { s: CareerState; save: (s: CareerState) => v
       <div className="row">
         <button className="btn btn-primary" disabled={num === s.number || balance < DORSAL_COST}
           onClick={() => { if (!spendRep(DORSAL_COST)) return; play("win"); setOpen(false); save({ ...s, number: num, log: [`🔢 Cambiaste a la ${num}.`, ...s.log].slice(0, 50) }); }}>
-          Usar la {num} · ⭐ {DORSAL_COST}
+          Usar la {num} · ★ {DORSAL_COST}
         </button>
         <button className="btn btn-ghost" onClick={() => setOpen(false)}>Cancelar</button>
       </div>
@@ -825,12 +825,12 @@ function AgentButton({ s, save }: { s: CareerState; save: (s: CareerState) => vo
   // Si firmaste con un representante en un evento, te hace precio.
   const cost = s.agent ? AGENT_COST_SIGNED : AGENT_COST;
   if ((s.offers ?? []).some((o) => o.tag === "agente")) return null;
-  if (!cand) return <p className="muted small agent-note">🤝 Tu representante no encontró clubes mejores interesados esta temporada.</p>;
-  if (balance < cost) return <p className="muted small agent-note">🤝 Tu representante puede conseguirte un club mejor por ⭐ {cost}. Te faltan {cost - balance}.</p>;
+  if (!cand) return <p className="muted small agent-note">Tu representante no encontró clubes mejores interesados esta temporada.</p>;
+  if (balance < cost) return <p className="muted small agent-note">Tu representante puede conseguirte un club mejor por ★ {cost}. Te faltan {cost - balance}.</p>;
   return (
     <button className="btn agent-btn" onClick={() => { if (!spendRep(cost)) return; play("win"); save({ ...s, offers: [cand, ...(s.offers ?? [])] }); }}>
-      {s.agent && <span className="agent-sale">🏷️ −{AGENT_COST - cost}</span>}
-      <span>🤝 Llamar a tu representante · {s.agent && <s className="old-price">⭐ {AGENT_COST}</s>} ⭐ {cost}</span>
+      {s.agent && <span className="agent-sale">−{AGENT_COST - cost}</span>}
+      <span>Llamar a tu representante · {s.agent && <s className="old-price">{AGENT_COST}</s>} ★ {cost}</span>
       <small>{s.agent ? "Ya firmaste con él: te hace precio. " : ""}Te consigue una oferta de un club mejor que estos</small>
     </button>
   );
@@ -873,9 +873,9 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
           <div className="season-trophies">{[...titles, ...(h?.awards ?? [])].map((t) => <div key={t} className="st-item"><TrophyIcon name={t} size={48} /><span>{t}</span></div>)}</div>
         )}
         <div className="season-sum">
-          <div><span>🏟️ {h?.league} (tabla anual)</span><b>{place}º de {size}</b></div>
-          <div><span>🏆 Copa</span><b>{h?.cup}</b></div>
-          {h?.intl && <div><span>🌎 Internacional</span><b>{h.intl.split(": ")[1]}</b></div>}
+          <div><span>{h?.league} (tabla anual)</span><b>{place}º de {size}</b></div>
+          <div><span>Copa</span><b>{h?.cup}</b></div>
+          {h?.intl && <div><span>Internacional</span><b>{h.intl.split(": ")[1]}</b></div>}
         </div>
         <div className="reward">
           <div><b>{h?.pj}</b><small>partidos</small></div>
@@ -884,7 +884,7 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
         </div>
         {natNews && <p className="notice">{natNews}</p>}
         {bo && <p className="notice">{bo}</p>}
-        {s.nextIntl && <p className="notice">🌎 ¡Clasificaron a la {s.nextIntl}!</p>}
+        {s.nextIntl && <p className="notice">¡Clasificaron a la {s.nextIntl}!</p>}
         <p>Cumpliste {s.age} años. Tu nivel ahora es <b>{s.ovr}</b>.</p>
         <h3 className="offers-title">Ofertas para la próxima temporada</h3>
         <div className="offers">
@@ -918,7 +918,7 @@ function Retired({ s, save }: { s: CareerState; save: (s: CareerState | null) =>
         onSkip={() => save({ ...s, farewell: null })}
         onDone={(r) => {
           const h = s.history[s.history.length - 1];
-          const line = `👋 Partido despedida: ${clubName(r.team)} ${r.score[0]}-${r.score[1]} ${r.rival === "Estrellas del mundo" ? r.rival : clubName(r.rival)}${r.goals ? ` (${r.goals === 1 ? "1 gol tuyo" : `${r.goals} goles tuyos`})` : ""}`;
+          const line = `Partido despedida: ${clubName(r.team)} ${r.score[0]}-${r.score[1]} ${r.rival === "Estrellas del mundo" ? r.rival : clubName(r.rival)}${r.goals ? ` (${r.goals === 1 ? "1 gol tuyo" : `${r.goals} goles tuyos`})` : ""}`;
           save({ ...s, farewell: r, history: h ? [...s.history.slice(0, -1), { ...h, highlights: [...(h.highlights ?? []), line] }] : s.history });
         }} />
     );

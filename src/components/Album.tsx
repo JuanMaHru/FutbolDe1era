@@ -112,7 +112,7 @@ export function Album() {
           </div>
         </section>
       )}
-      {repCount > 0 && <p className="muted small">🔁 Tenés {repCount} {repCount === 1 ? "repetida" : "repetidas"}: más adelante se van a poder cambiar.</p>}
+      {repCount > 0 && <p className="muted small">Tenés {repCount} {repCount === 1 ? "repetida" : "repetidas"}: más adelante se van a poder cambiar.</p>}
 
       <div className="album-filters">
         <button className={`chip-btn ${filter === "all" ? "on" : ""}`} onClick={() => setFilter("all")}>Todo el álbum</button>

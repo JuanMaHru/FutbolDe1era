@@ -1649,3 +1649,4 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .j-club-stats b { font-family: var(--display); font-size: 20px; line-height: 1; }
 .j-club-tr { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
 .j-club-flag { font-size: 46px; line-height: 1; }
+.comp-ico { display: inline-grid; vertical-align: -3px; line-height: 0; }

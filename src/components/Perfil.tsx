@@ -74,7 +74,7 @@ export function Perfil() {
     { icon: "👑", title: "Nivel Crack", desc: "Jugá 10 retos en nivel Crack", ok: levels.leyenda >= 10 },
     { icon: "📒", title: "Coleccionista", desc: "Pegá 50 figuritas", ok: album.have >= 50 },
     { icon: "🏆", title: "Álbum lleno", desc: "Completá el álbum", ok: album.have >= album.total },
-    { icon: "⭐", title: "Reputado", desc: "Juntá 500 de reputación", ok: rep >= 500 },
+    { icon: "★", title: "Reputado", desc: "Juntá 500 de reputación", ok: rep >= 500 },
     { icon: "🎽", title: "Profesional", desc: "Empezá una carrera", ok: !!career },
     { icon: "🥇", title: "Leyenda del club", desc: "Ganá 10 títulos en el Modo Carrera", ok: (career?.titles ?? 0) >= 10 },
   ];
@@ -104,7 +104,7 @@ export function Perfil() {
               {clubs.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
-          <span className="muted small">⭐ {rep} de reputación · saldo para gastar: ⭐ {balance}</span>
+          <span className="muted small">{rep} de reputación · saldo para gastar: ★ {balance}</span>
         </div>
       </section>
 
@@ -139,7 +139,7 @@ export function Perfil() {
       </div>
 
       <section className="card pf-account">
-        <b>☁️ Tu cuenta</b>
+        <b>Tu cuenta</b>
         <span className="muted small">Muy pronto vas a poder crear tu cuenta para no perder nada al cambiar de celu, jugar ligas online y cambiar figuritas con amigos. Por ahora tu perfil se guarda en este dispositivo.</span>
         <InstallApp variant="button" />
       </section>
@@ -184,7 +184,7 @@ function Backup() {
   };
   return (
     <section className="card pf-account">
-      <b>💾 Copia de seguridad</b>
+      <b>Copia de seguridad</b>
       <span className="muted small">Descargá un archivo con tu carrera, perfil, álbum y rachas. Si cambiás de celu o borrás el navegador, lo restaurás desde acá.</span>
       <div className="row">
         <button className="btn btn-primary" onClick={download}>Descargar copia</button>

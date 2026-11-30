@@ -62,7 +62,7 @@ export function Tablas() {
 
   const MatchRow = ({ m }: { m: Data["matches"][number] }) => (
     <li className={`tb-match ${isFav(m.home) || isFav(m.away) ? "fav" : ""} ${LIVE.has(m.status) ? "live" : ""}`}>
-      <span className="tb-when">{LIVE.has(m.status) ? "🔴 En vivo" : m.status === "FINISHED" ? fmtDay(m.date) : `${fmtDay(m.date)} ${fmtTime(m.date)}`}</span>
+      <span className="tb-when">{LIVE.has(m.status) ? "En vivo" : m.status === "FINISHED" ? fmtDay(m.date) : `${fmtDay(m.date)} ${fmtTime(m.date)}`}</span>
       <span className="tb-side home"><span className="tb-tname">{m.home.name}</span><Logo t={m.home} /></span>
       <span className="tb-score">{m.hs !== null ? `${m.hs} - ${m.as}` : "vs"}</span>
       <span className="tb-side"><Logo t={m.away} /><span className="tb-tname">{m.away.name}</span></span>
@@ -84,11 +84,11 @@ export function Tablas() {
         <>
           {favMatches.length > 0 && (
             <section className="card tb-block">
-              <h3>⭐ {fav!.name}</h3>
+              <h3>{fav!.name}</h3>
               <ul className="tb-list">{favMatches.map((m, i) => <MatchRow key={i} m={m} />)}</ul>
             </section>
           )}
-          {live.length > 0 && <section className="card tb-block"><h3>🔴 En vivo</h3><ul className="tb-list">{live.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
+          {live.length > 0 && <section className="card tb-block"><h3>En vivo</h3><ul className="tb-list">{live.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {results.length > 0 && <section className="card tb-block"><h3>Resultados</h3><ul className="tb-list">{results.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {upcoming.length > 0 && <section className="card tb-block"><h3>Próximos partidos</h3><ul className="tb-list">{upcoming.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {data.tables.map((t) => (

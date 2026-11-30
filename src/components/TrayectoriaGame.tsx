@@ -92,7 +92,7 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
         <span className="tries-text"><b>{s.guesses.length}</b>/{MAX}</span>
       </div>
 
-      {reverse && <p className="notice reverse-note">🔄 <b>Hoy va al revés:</b> arranca por el último club. ¿Lo sacás antes de llegar a sus inicios?</p>}
+      {reverse && <p className="notice reverse-note"><b>Hoy va al revés:</b> arranca por el último club. ¿Lo sacás antes de llegar a sus inicios?</p>}
 
       <ol className={`timeline ${shake ? "shake" : ""}`} aria-label="Trayectoria">
         {steps.map((st, i) => {
@@ -133,7 +133,7 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? (s.guesses.length === 1 ? "¡De primera! 🎯" : "¡Golazo! ⚽") : "Esta vez no 😮‍💨"}
+          title={s.won ? (s.guesses.length === 1 ? "¡De primera!" : "¡Golazo!") : "Esta vez no"}
           subtitle={<><b style={{ color: "var(--chalk)", fontSize: 18 }}>{target.name}</b> · {steps.length} {kind === "jugador" ? "clubes" : "equipos"}</>}
           mode={g.mode}
           pts={pts}
@@ -173,7 +173,7 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
           <div className="tl-item on mini"><Crest club="Racing Club" size={30} /><div className="tl-text"><span className="tl-club">Racing Club</span><span className="tl-years">2015–2018</span></div></div>
           <div className="howto-arrow">✗ “Agüero” → aparece:</div>
           <div className="tl-item on mini"><Crest club="Inter" size={30} /><div className="tl-text"><span className="tl-club">Inter</span><span className="tl-years">2018–hoy</span></div></div>
-          <div className="howto-arrow">✓ “Lautaro Martínez” 🎯</div>
+          <div className="howto-arrow">✓ “Lautaro Martínez”</div>
         </div>
       </HelpDialog>
     </>

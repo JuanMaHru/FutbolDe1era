@@ -91,7 +91,7 @@ export function AniosGame({ day }: { day?: number }) {
           </ol>
           <ResultCard
             won={s.won}
-            title={total >= 20 ? "¡Memoria de hierro! 📚" : s.won ? "¡Bien ahí! 📅" : "A repasar la historia 😅"}
+            title={total >= 20 ? "¡Memoria de hierro!" : s.won ? "¡Bien ahí!" : "A repasar la historia"}
             subtitle={<><b style={{ color: "var(--chalk)" }}>{total}</b> de {MAXPTS} puntos</>}
             mode={g.mode}
             pts={Math.round((total / 2.5) * lv.diff.mult)}

@@ -64,7 +64,7 @@ export function ConexionGame({ day }: { day?: number }) {
     g.save({ ...s, chain: next, guesses: [...s.guesses, p.id] });
   };
   const miss = (msg: string) => {
-    play("near"); toast.show(`❌ ${msg}`);
+    play("near"); toast.show(`${msg}`);
     const errors = s.errors + 1;
     if (errors >= LIVES) return finish(s.chain, errors, false);
     g.save({ ...s, errors, guesses: [...s.guesses, "x"] });
@@ -113,7 +113,7 @@ export function ConexionGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? (links <= optimal ? "¡Conexión perfecta! 🔗" : "¡Conectados! ⚽") : "Se cortó la cadena 😮‍💨"}
+          title={s.won ? (links <= optimal ? "¡Conexión perfecta!" : "¡Conectados!") : "Se cortó la cadena"}
           subtitle={<>Una solución: {pair.best.map((id) => personOf(id)!.name).join(" → ")}</>}
           mode={g.mode}
           pts={pts}

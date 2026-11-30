@@ -16,6 +16,19 @@ for i, line in enumerate(open(os.path.join(H, "patterns.tsv")), 1):
     p = line.rstrip("\n").split("\t")
     if len(p) != 3: raise SystemExit(f"patterns.tsv:{i}: 3 columnas")
     re.compile(p[0]); pats.append(p)
+# La interfaz ya no lleva emojis decorativos al principio: cada frase "🔥 Texto" también vale como "Texto".
+LEAD = re.compile(r"^(?:[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u23F1-\u23FA\u25B6\u2705\u274C]\uFE0F?\s*)+")
+TRAIL = re.compile(r"\s+(?:[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2764]\uFE0F?(?:\u200d[\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?)*)+$")
+for k in list(d):
+    t = TRAIL.search(k)
+    if t and t.start() > 0:
+        en, pt = d[k]
+        d.setdefault(k[:t.start()], [TRAIL.sub("", en), TRAIL.sub("", pt)])
+for k in list(d):
+    m = LEAD.match(k)
+    if m and len(k) > m.end():
+        en, pt = d[k]
+        d.setdefault(k[m.end():], [LEAD.sub("", en), LEAD.sub("", pt)])
 # Frases con variables (${...}) del código: se vuelven patrones; la traducción usa $1, $2…
 tpl = []
 for k in [k for k in d if "${" in k]:

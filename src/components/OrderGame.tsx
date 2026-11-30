@@ -125,7 +125,7 @@ export function OrderGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? (errors === 0 ? "¡Perfecto! 🎯" : "¡Ordenada! 📋") : "Se te mezcló 😮‍💨"}
+          title={s.won ? (errors === 0 ? "¡Perfecto!" : "¡Ordenada!") : "Se te mezcló"}
           subtitle={<><b style={{ color: "var(--chalk)" }}>{target.name}</b> · {steps.length} equipos · {errors} {errors === 1 ? "error" : "errores"}</>}
           mode={g.mode}
           pts={s.won ? Math.round(points(true, errors + 1) * lv.diff.mult) : 0}

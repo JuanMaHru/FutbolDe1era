@@ -80,7 +80,7 @@ export function IntrusoGame({ day }: { day?: number }) {
               );
             })}
           </div>
-          {reveal && <p className="notice">🔎 Los otros tres: <b>{R.rule.label}</b></p>}
+          {reveal && <p className="notice">Los otros tres: <b>{R.rule.label}</b></p>}
         </>
       )}
       {s.done && (
@@ -94,7 +94,7 @@ export function IntrusoGame({ day }: { day?: number }) {
           </ol>
           <ResultCard
             won={s.won}
-            title={hits === rounds.length ? "¡Detective! 🕵️" : hits >= 3 ? "¡Bien visto! 🔎" : "Se te escaparon 😮‍💨"}
+            title={hits === rounds.length ? "¡Detective!" : hits >= 3 ? "¡Bien visto!" : "Se te escaparon"}
             subtitle={<><b style={{ color: "var(--chalk)" }}>{hits}</b> de {rounds.length} intrusos</>}
             mode={g.mode}
             pts={Math.round(hits * 2 * lv.diff.mult)}

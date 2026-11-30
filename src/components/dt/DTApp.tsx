@@ -19,7 +19,6 @@ import { GameIcon } from "../GameIcon";
 
 const KEY = "dt:career";
 const R = Math.random;
-const COMP_ICON: Record<string, string> = { league: "🏟️", playoff: "⚔️", cup: "🏆", intl: "🌎", national: "🌐", super: "⭐" };
 const POS_LABEL: Record<Pos, string> = { ARQ: "ARQ", DFC: "DFC", LAT: "LAT", MC: "MC", MCO: "MCO", EXT: "EXT", DC: "DC" };
 const LINE_ORDER: Record<string, number> = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
 /** Ligas para elegir club, en el orden en que se muestran. */
@@ -60,8 +59,8 @@ function Create({ onCreate }: { onCreate: (s: DTState) => void }) {
         </label>
         <div className="field"><span>¿Cómo querés dirigir?</span>
           <div className="seg pace-seg">
-            <button className={!full ? "on" : ""} onClick={() => setFull(false)}>⚡ Express</button>
-            <button className={full ? "on" : ""} onClick={() => setFull(true)}>🎛️ Completo</button>
+            <button className={!full ? "on" : ""} onClick={() => setFull(false)}>Express</button>
+            <button className={full ? "on" : ""} onClick={() => setFull(true)}>Completo</button>
           </div>
           <span className="muted small">{full ? "Dirigís todos los partidos: once, formación, cambios y estilo." : "Dirigís los partidos importantes con 2 o 3 decisiones; el resto se simula."} Lo podés cambiar cuando quieras.</span>
         </div>
@@ -129,7 +128,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
           <div className="ch-name">{s.name}</div>
           <div className="ch-sub">📋 DT de <b>{clubName(club)}</b> · {NATIONS[s.nat]?.flag ?? COUNTRIES[s.nat]?.flag}</div>
           <div className="ch-season">Temporada {s.cal.season} ({D.dtYear(s)}) · {lg?.name}</div>
-          {s.goal && <div className="ch-season">🎯 Objetivo: <b>{s.goal.label}</b></div>}
+          {s.goal && <div className="ch-season">Objetivo: <b>{s.goal.label}</b></div>}
         </div>
         <div className="ovr"><b>{myPow}</b><span>EQUIPO</span></div>
       </section>
@@ -137,13 +136,13 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
       <div className="bars">
         <Bar label="Directiva" v={s.board} icon="👔" />
         <Bar label="Hinchada" v={s.fans} icon="📣" />
-        <Bar label="Prestigio" v={s.prestige} icon="⭐" />
+        <Bar label="Prestigio" v={s.prestige} icon="★" />
       </div>
       <div className="career-mini">
-        <span>📅 {s.record[0]}G {s.record[1]}E {s.record[2]}P</span>
-        <span>🏆 {s.trophies.length}</span>
-        <span>🧮 Carrera: {s.totals[0]}G {s.totals[1]}E {s.totals[2]}P</span>
-        {table && <span>📊 {table.place}º</span>}
+        <span>{s.record[0]}G {s.record[1]}E {s.record[2]}P</span>
+        <span>{s.trophies.length} {s.trophies.length === 1 ? "título" : "títulos"}</span>
+        <span>Carrera: {s.totals[0]}G {s.totals[1]}E {s.totals[2]}P</span>
+        {table && <span>{table.place}º en la tabla</span>}
       </div>
 
       <nav className="dt-tabs" aria-label="Secciones">
@@ -154,7 +153,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
           </button>
         ))}
       </nav>
-      {live && tab !== "match" && <p className="dt-paused">⏸️ Partido en pausa. <button className="link-btn" onClick={() => go("match")}>Volver al partido</button></p>}
+      {live && tab !== "match" && <p className="dt-paused">Partido en pausa. <button className="link-btn" onClick={() => go("match")}>Volver al partido</button></p>}
 
       {/* El partido queda montado al cambiar de pestaña: se pausa y sigue al volver. */}
       <div hidden={tab !== "match"}>
@@ -167,14 +166,14 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
             <AutoLog lines={s.autoLog} />
             {s.phase === "hub" && next && (
               <section className="card dt-next">
-                <p className="comp-badge"><span>{COMP_ICON[next.kind]}</span> {next.comp} · {next.stage}</p>
-                {isDerby(club, next.rival) && <p className="derby-banner">🔥 CLÁSICO 🔥</p>}
+                <p className="comp-badge"><span className="comp-ico"><GameIcon id={`comp-${next.kind}`} size={16} /></span> {next.comp} · {next.stage}</p>
+                {isDerby(club, next.rival) && <p className="derby-banner">CLÁSICO</p>}
                 <div className="dt-vs">
                   <div><Crest club={club} size={44} /><b>{clubName(club)}</b><span className="muted small">Nivel {myPow}</span></div>
                   <span className="sb-vs">{next.home ? "LOCAL" : "VISITA"}</span>
                   <div><Crest club={next.rival} size={44} /><b>{clubName(next.rival)}</b><span className="muted small">Nivel {Math.round(D.rivalPower(s, next.rival))}</span></div>
                 </div>
-                <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setLive(true); }}>📋 Preparar el partido</button>
+                <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); setLive(true); }}>Preparar el partido</button>
               </section>
             )}
             {s.phase === "fired" && (
@@ -229,7 +228,7 @@ function Hub({ s, save }: { s: DTState; save: (s: DTState | null) => void }) {
                 <button className="btn btn-primary" onClick={() => save(null)}>Sí, borrar</button>
                 <button className="btn btn-ghost" onClick={() => setConfirm(false)}>Cancelar</button>
               </>
-            ) : <button className="btn btn-ghost" onClick={() => setConfirm(true)}>🗑️ Nueva carrera de DT</button>}
+            ) : <button className="btn btn-ghost" onClick={() => setConfirm(true)}>Nueva carrera de DT</button>}
           </div>
         </section>
       )}
@@ -243,8 +242,8 @@ function PaceSwitch({ s, save }: { s: DTState; save: (s: DTState) => void }) {
   return (
     <div className="pace">
       <div className="seg pace-seg">
-        <button className={!full ? "on" : ""} onClick={() => set(false)}>⚡ Express</button>
-        <button className={full ? "on" : ""} onClick={() => set(true)}>🎛️ Completo</button>
+        <button className={!full ? "on" : ""} onClick={() => set(false)}>Express</button>
+        <button className={full ? "on" : ""} onClick={() => set(true)}>Completo</button>
       </div>
       <span className="muted small">{full ? "Dirigís todos los partidos, con once, formación y cambios." : "Dirigís los partidos importantes; el resto se simula."} Podés cambiarlo cuando quieras.</span>
     </div>
@@ -287,7 +286,7 @@ function Fixtures({ s }: { s: DTState }) {
   const row = (f: Fixture) => {
     const r = f.result;
     const res = r ? (r.gf > r.ga || (r.pens && r.pens[0] > r.pens[1]) ? "G" : r.gf === r.ga && !r.pens ? "E" : "P") : "";
-    return <li key={f.id} className={r ? `al-${res}` : ""}><span>{COMP_ICON[f.kind]} {f.stage}</span><span><Crest club={f.rival} size={14} /> {clubName(f.rival)}</span><b>{r ? `${r.gf}-${r.ga}` : f.home ? "L" : "V"}</b><span /></li>;
+    return <li key={f.id} className={r ? `al-${res}` : ""}><span><GameIcon id={`comp-${f.kind}`} size={14} /> {f.stage}</span><span><Crest club={f.rival} size={14} /> {clubName(f.rival)}</span><b>{r ? `${r.gf}-${r.ga}` : f.home ? "L" : "V"}</b><span /></li>;
   };
   return (
     <section className="card dt-panel">
@@ -424,13 +423,13 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
     const rp = Math.round(D.rivalPower(s, next.rival));
     return (
       <section className="card match dt-pre">
-        <p className="comp-badge"><span>{COMP_ICON[next.kind]}</span> {next.comp} · {next.stage}</p>
+        <p className="comp-badge"><span className="comp-ico"><GameIcon id={`comp-${next.kind}`} size={16} /></span> {next.comp} · {next.stage}</p>
         <div className="dt-vs">
           <div><Crest club={club} size={50} /><b>{clubName(club)}</b><span className="muted small">Nivel {pow}</span></div>
           <span className="sb-vs">VS</span>
           <div><Crest club={next.rival} size={50} /><b>{clubName(next.rival)}</b><span className="muted small">Nivel {rp}</span></div>
         </div>
-        <p className="dt-scout">🔎 {rp > pow + 3 ? "El rival es mejor: cerrarse y salir de contra puede ser negocio." : rp < pow - 3 ? "Sos favorito: el rival se va a meter atrás." : "Partido parejo: los detalles van a definir."}</p>
+        <p className="dt-scout">{rp > pow + 3 ? "El rival es mejor: cerrarse y salir de contra puede ser negocio." : rp < pow - 3 ? "Sos favorito: el rival se va a meter atrás." : "Partido parejo: los detalles van a definir."}</p>
         <h3 className="dt-h">¿Cómo salimos a jugar?</h3>
         <div className="dt-styles">
           {(Object.keys(D.STYLE_LABEL) as Style[]).map((st) => (
@@ -448,7 +447,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
           </label>
         )}
         <XIList s={sx} ids={D.currentLineup({ ...sx, lineup: formation === s.formation ? s.lineup : undefined })} formation={formation} />
-        <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); const lv = D.startLive({ ...sx, lineup: formation === s.formation ? s.lineup : undefined }, R)!; setM(lv); setRunning(true); }}>⚽ ¡Que empiece el partido!</button>
+        <button className="btn btn-primary big-cta" onClick={() => { play("whistle"); const lv = D.startLive({ ...sx, lineup: formation === s.formation ? s.lineup : undefined }, R)!; setM(lv); setRunning(true); }}>¡Que empiece el partido!</button>
         <button className="btn btn-ghost" onClick={onExit}>Volver</button>
       </section>
     );
@@ -462,12 +461,12 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
   return (
     <section className="card match dt-live">
       <Confetti fire={after && won ? 1 : 0} colors={colors} />
-      <p className="comp-badge"><span>{COMP_ICON[m.fx.kind]}</span> {m.fx.comp} · {m.fx.stage}</p>
+      <p className="comp-badge"><span className="comp-ico"><GameIcon id={`comp-${m.fx.kind}`} size={16} /></span> {m.fx.comp} · {m.fx.stage}</p>
       <div className="scoreboard live" style={{ "--b1": colors[0], "--b2": colors[1] } as React.CSSProperties}>
         <div className="sb-team"><Crest club={club} size={46} /><span>{clubName(club)}</span></div>
         <div className="sb-center">
           <div className={`sb-score ${lastGoal && lastGoal.min === m.min ? "pop" : ""}`}>{m.gf} <span>-</span> {m.ga}</div>
-          <div className="sb-min">⏱️ {m.done ? "Final" : `${m.min}'`}</div>
+          <div className="sb-min">{m.done ? "Final" : `${m.min}'`}</div>
           {m.pens && <div className="sb-agg">Penales {m.pens[0]}-{m.pens[1]}</div>}
         </div>
         <div className="sb-team"><Crest club={m.rival} size={46} /><span>{clubName(m.rival)}</span></div>
@@ -494,14 +493,14 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
 
       {!m.done && s.playAll && !m.ask && (
         <div className="dt-controls">
-          <button className="btn" onClick={() => setRunning((r) => !r)}>{running ? "⏸️ Pausa" : "▶️ Seguir"}</button>
+          <button className="btn" onClick={() => setRunning((r) => !r)}>{running ? "Pausa" : "Seguir"}</button>
           <div className="seg">{[1, 2, 4].map((x) => <button key={x} className={speed === x ? "on" : ""} onClick={() => setSpeed(x)}>x{x}</button>)}</div>
           <div className="seg dt-style-seg">{(Object.keys(D.STYLE_LABEL) as Style[]).map((st) => <button key={st} className={m.style === st ? "on" : ""} onClick={() => setM({ ...m, style: st })}>{D.STYLE_LABEL[st].split(" ")[0]} {st === "ataque" ? "Ataque" : st === "defensa" ? "Cerrado" : "Parejo"}</button>)}</div>
         </div>
       )}
       {!m.done && s.playAll && !running && !m.ask && (
         <div className="dt-subs">
-          <b>🔁 Cambios ({m.subsLeft} disponibles)</b>
+          <b>Cambios ({m.subsLeft} disponibles)</b>
           {m.subsLeft > 0 && (
             <>
               <p className="muted small">{subOut ? "¿Quién entra?" : "Tocá al que sale:"}</p>
@@ -530,7 +529,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
         <div className="dt-post">
           <p className="match-note">{won ? "¡Victoria!" : m.gf === m.ga && !m.pens ? "Empate" : "Derrota"}</p>
           <p>{after.last?.text}</p>
-          {after.last && <p className={`dt-board ${after.last.board >= 0 ? "up" : "down"}`}>👔 Directiva {after.last.board >= 0 ? "+" : ""}{after.last.board}</p>}
+          {after.last && <p className={`dt-board ${after.last.board >= 0 ? "up" : "down"}`}>Directiva {after.last.board >= 0 ? "+" : ""}{after.last.board}</p>}
           <button className="btn btn-primary big-cta" onClick={() => { play("click"); save(D.advance(after, R)); }}>Seguir →</button>
         </div>
       )}
@@ -563,7 +562,7 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
   useEffect(() => { if (h?.titles.length) play("win"); }, [h?.titles.length]);
   if (h && league && s.liftSeen !== h.year) return <TrophyLift club={h.club} trophy={league} sub={`${clubName(h.club)} · DT ${s.name}`} onDone={() => save({ ...s, liftSeen: h.year })} />;
   const fired = s.firedFrom !== undefined;
-  const verdict = !h ? "" : fired ? "Te fuiste antes de tiempo. Hay que levantarse." : s.goal && h.place <= s.goal.place ? "✅ Cumpliste el objetivo. La directiva está feliz." : s.goal && h.place <= s.goal.place + 3 ? "🤏 Estuviste cerca del objetivo." : "❌ No se cumplió el objetivo. Te bancan, pero la paciencia tiene límite.";
+  const verdict = !h ? "" : fired ? "Te fuiste antes de tiempo. Hay que levantarse." : s.goal && h.place <= s.goal.place ? "Cumpliste el objetivo. La directiva está feliz." : s.goal && h.place <= s.goal.place + 3 ? "Estuviste cerca del objetivo." : "No se cumplió el objetivo. Te bancan, pero la paciencia tiene límite.";
   return (
     <section className="event card">
       <Confetti fire={h?.titles.length ? 1 : 0} colors={clubColors(s.cal.club)} />
@@ -572,11 +571,11 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
       {h && h.titles.length > 0 && <div className="season-trophies">{h.titles.map((t) => <div key={t} className="st-item"><TrophyIcon name={t} size={48} /><span>{t}</span></div>)}</div>}
       {h && (
         <div className="season-sum">
-          <div><span>🏟️ {h.league}</span><b>{h.place}º de {h.size}</b></div>
-          {h.cup && <div><span>🏆 Copa</span><b>{h.cup === "Final" ? "Finalista" : h.cup}</b></div>}
-          {h.intl && <div><span>🌎 Internacional</span><b>{h.intl.split(": ")[1] === "Final" ? "Finalista" : h.intl.split(": ")[1]}</b></div>}
-          <div><span>📅 Récord</span><b>{h.record[0]}G {h.record[1]}E {h.record[2]}P</b></div>
-          {h.top && <div><span>⚽ Goleador</span><b>{h.top[0]} ({h.top[1]})</b></div>}
+          <div><span>{h.league}</span><b>{h.place}º de {h.size}</b></div>
+          {h.cup && <div><span>Copa</span><b>{h.cup === "Final" ? "Finalista" : h.cup}</b></div>}
+          {h.intl && <div><span>Internacional</span><b>{h.intl.split(": ")[1] === "Final" ? "Finalista" : h.intl.split(": ")[1]}</b></div>}
+          <div><span>Récord</span><b>{h.record[0]}G {h.record[1]}E {h.record[2]}P</b></div>
+          {h.top && <div><span>Goleador</span><b>{h.top[0]} ({h.top[1]})</b></div>}
         </div>
       )}
       <p>{verdict}</p>
@@ -592,7 +591,7 @@ function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
             <Crest club={c} size={46} />
             <span className="offer-name">{clubName(c)}</span>
             <span className="muted small">{LEAGUES[clubInfo(c).league].name}</span>
-            <span className="muted small">🎯 {D.expectation({ club: c, leagueOverride: {} } as never).label}</span>
+            <span className="muted small">{D.expectation({ club: c, leagueOverride: {} } as never).label}</span>
           </button>
         ))}
       </div>

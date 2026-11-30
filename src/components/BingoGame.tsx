@@ -67,7 +67,7 @@ export function BingoGame({ day }: { day?: number }) {
       const before = LINES.filter((l) => l.every((k) => s.placed[k])).length;
       const after = LINES.filter((l) => l.every((k) => placed[k])).length;
       play(after > before ? "win" : "hit");
-      if (after > before) toast.show("¡Línea! 🎉");
+      if (after > before) toast.show("¡Línea!");
       advance(placed, s.strikes);
     } else {
       const strikes = s.strikes + 1;
@@ -132,7 +132,7 @@ export function BingoGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? "¡BINGO! 🎉" : filled >= 12 ? "¡Casi! 😮‍💨" : "Se terminó la bolilla"}
+          title={s.won ? "¡BINGO!" : filled >= 12 ? "¡Casi!" : "Se terminó la bolilla"}
           subtitle={`${filled}/${BINGO_SIZE} casillas · ${linesDone} línea${linesDone === 1 ? "" : "s"} · ${s.strikes} error${s.strikes === 1 ? "" : "es"}`}
           mode={g.mode}
           pts={pts}

@@ -76,7 +76,7 @@ export function Archive() {
               <span className="day-n">#{n}</span>
               <span className="day-date">{i === 0 ? t("archive.today") : `${DOW[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`}</span>
               <span className="day-status">
-                {status === "won" ? `✓ ${s.summary ?? `${s.guesses?.length}/${meta.max}`}` : status === "lost" ? `✗ ${s.summary ?? ""}` : status === "playing" ? "…" : "▶"}
+                {status === "won" ? `${s.summary ?? `${s.guesses?.length}/${meta.max}`}` : status === "lost" ? `${s.summary ?? ""}` : status === "playing" ? "…" : "▶"}
               </span>
             </Link>
           );

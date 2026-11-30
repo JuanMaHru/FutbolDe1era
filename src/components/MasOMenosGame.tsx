@@ -67,7 +67,7 @@ function Board({ rounds, answers, onAnswer, done, seconds }: { rounds: Round[]; 
   return (
     <div className="mm-board">
       <p className="mm-theme"><b>{themeOf(shownRound.theme).label}</b>{themeOf(shownRound.theme).approx && <span className="muted small"> · valores aproximados</span>}</p>
-      <Card item={shownRound.a} value={themeOf(shownRound.theme).fmt(shownRound.a.value)} tag="📌 Referencia" />
+      <Card item={shownRound.a} value={themeOf(shownRound.theme).fmt(shownRound.a.value)} tag="Referencia" />
       <div className="mm-vs">VS</div>
       <Card item={shownRound.b} value={themeOf(shownRound.theme).fmt(shownRound.b.value)} hidden={!reveal && !done} result={done && lastWrong ? "bad" : reveal} tag={`¿Más o menos que ${short(shownRound.a.name)}?`} />
       {!done && (
@@ -132,7 +132,7 @@ export function MasOMenosGame({ day }: { day?: number }) {
   return (
     <>
       <Confetti fire={confetti} />
-      <GameTop title="Más o Menos" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">🔥 {streak}</span>{lv.badge}</>} />
+      <GameTop title="Más o Menos" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">{streak}</span>{lv.badge}</>} />
 
       {!free && (
         <>
@@ -140,7 +140,7 @@ export function MasOMenosGame({ day }: { day?: number }) {
           {s.done && (
             <ResultCard
               won={s.won}
-              title={streak >= MAX_ROUNDS ? "¡Perfecto! 🏆" : streak >= 10 ? "¡Enciclopedia! 📚" : streak >= 5 ? "¡Bien ahí! ⚖️" : "Te la jugaste 😮‍💨"}
+              title={streak >= MAX_ROUNDS ? "¡Perfecto!" : streak >= 10 ? "¡Enciclopedia!" : streak >= 5 ? "¡Bien ahí!" : "Te la jugaste"}
               subtitle={<><b style={{ color: "var(--chalk)" }}>{streak}</b> seguidas de {rounds.length}</>}
               mode={g.mode}
               pts={Math.round(ptsOf(streak) * lv.diff.mult)}

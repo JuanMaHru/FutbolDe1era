@@ -40,6 +40,13 @@ const PATHS: Record<string, React.ReactNode> = {
   fixture: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /><circle cx="8" cy="14.5" r="1" fill="currentColor" /><circle cx="12" cy="14.5" r="1" fill="currentColor" /><circle cx="16" cy="14.5" r="1" fill="currentColor" /><circle cx="8" cy="18" r="1" fill="currentColor" /></>,
   noticias: <><path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" /><path d="M17 9h3v10a2 2 0 0 1-4 0" /><path d="M7 8.5h7M7 12h7M7 15.5h4" /></>,
   historial: <><path d="M4 4v6h6" /><path d="M4.6 10A8 8 0 1 1 4 13" /><path d="M12 8v4.5l3 2" /></>,
+  // Competencias (partidos y fixture).
+  "comp-league": <><path d="M3 10c3-2 6-3 9-3s6 1 9 3" /><path d="M3 10v7c3 1.5 6 2 9 2s6-.5 9-2v-7" /><path d="M7 8.3V12M12 7v5.5M17 8.3V12" /></>,
+  "comp-playoff": <><path d="M4 5h5v5H4zM4 14h5v5H4z" /><path d="M9 7.5h3v9H9M12 12h3" /><path d="M15 9.5h5v5h-5z" /></>,
+  "comp-cup": <><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4" /><path d="M12 13v4M9 21h6M10 17h4v4h-4z" /></>,
+  "comp-intl": <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+  "comp-national": <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
+  "comp-super": <><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" /></>,
   tienda: <><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" /><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" /><path d="M9 13.5h6" /></>,
   sobre: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 7.5h16" /><path d="m4 3 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2" /><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" /></>,
 };

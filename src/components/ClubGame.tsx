@@ -72,7 +72,7 @@ export function ClubGame({ day }: { day?: number }) {
       {s.done && (
         <ResultCard
           won={s.won}
-          title={s.won ? (s.guesses.length === 1 ? "¡De primera! 🎯" : "¡Ese es! 🏟️") : "Era otro 😮‍💨"}
+          title={s.won ? (s.guesses.length === 1 ? "¡De primera!" : "¡Ese es!") : "Era otro"}
           subtitle={<span className="cl-answer"><Crest club={t.name} size={28} /> <b style={{ color: "var(--chalk)" }}>{t.name}</b>{t.capacidad ? ` · ${t.capacidad.toLocaleString("es-AR")} lugares` : ""}</span>}
           mode={g.mode}
           pts={Math.round(points(s.won, s.guesses.length) * lv.diff.mult)}

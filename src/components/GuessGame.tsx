@@ -247,8 +247,8 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
 
       {done && (
         <section className={`card result ${won ? "" : "lost"}`} aria-live="polite">
-          <p className="result-title">{won ? (guessIds.length === 1 ? `${t("result.first")} 🎯` : `${t("result.win")} ⚽`) : `${t("result.lose")} 😮‍💨`}</p>
-          {timeUp && <p className="notice">⏱ Se terminó el tiempo.</p>}
+          <p className="result-title">{won ? (guessIds.length === 1 ? `${t("result.first")}` : `${t("result.win")}`) : `${t("result.lose")}`}</p>
+          {timeUp && <p className="notice">Se terminó el tiempo.</p>}
           <BioCard id={target.id} name={target.name} subtitle={game.subtitle(target)} />
 
           {mode !== "practice" ? (
