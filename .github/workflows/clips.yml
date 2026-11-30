@@ -15,6 +15,11 @@ on:
         type: choice
         options: [es-AR-TomasNeural, es-AR-ElenaNeural, none]
         default: es-AR-TomasNeural
+      efectos:
+        description: "Efectos de sonido (ninguno = solo voz, para sumar música desde TikTok/Instagram)"
+        type: choice
+        options: [suaves, ninguno]
+        default: suaves
 
 jobs:
   clips:
@@ -33,7 +38,7 @@ jobs:
       - name: Generar
         run: |
           (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
-          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --out clips
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --out clips
       - uses: actions/upload-artifact@v4
         with:
           name: clips

@@ -18,6 +18,8 @@ const BASE = arg("base", "http://localhost:3000");
 const N = Number(arg("n", "1"));
 const OUT = arg("out", "clips");
 const VOICE = arg("voice", "es-AR-TomasNeural");
+/** Efectos: "suaves" (whoosh, tic y festejo bajitos), "ninguno" (solo voz: para sumar música en TikTok/Instagram). */
+const SFX = arg("efectos", "suaves");
 const T = { hook: 2.6, perClub: 1.5, think: 3.2, reveal: 3.4, cta: 3.6 }; // igual que CLIP_TIMES en src/components/Clip.tsx
 mkdirSync(OUT, { recursive: true });
 const tmp = join(OUT, ".tmp"); rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
@@ -56,23 +58,24 @@ for (let k = 0; k < N; k++) {
   ];
   const audio = lines.map(([at, text], i) => ({ at, text, file: join(tmp, `v${i}.mp3`) })).filter((l) => tts(l.text, l.file));
 
-  // Efectos de sonido sintetizados (sin derechos de terceros): pulso de fondo, whoosh por club, tic de cuenta,
-  // acorde en la revelación y una "hinchada" de fondo.
+  // Efectos de sonido sintetizados (sin derechos de terceros): whoosh por club, tic de cuenta,
+  // acorde en la revelación y una hinchada corta al final. Sin pulso de fondo: cansaba y tapa la música
+  // que se suma en la app (los sonidos en tendencia de TikTok/Reels ayudan al alcance).
   const sfx = (file, expr) => { const f = join(tmp, file); execFileSync("ffmpeg", ["-y", "-f", "lavfi", "-i", expr, "-ar", "44100", "-ac", "2", f], { stdio: "ignore" }); return f; };
   const total = info.total + 0.2;
-  const beat = sfx("beat.wav", `aevalsrc='0.35*sin(2*PI*(48+70*exp(-28*mod(t,0.5)))*t)*exp(-8*mod(t,0.5))':d=${total.toFixed(2)}:s=44100`);
   const whoosh = sfx("whoosh.wav", "anoisesrc=d=0.45:c=pink:a=0.5,highpass=f=700,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27");
   const tick = sfx("tick.wav", "sine=f=1250:d=0.09,afade=t=out:st=0.02:d=0.07");
   const ding = sfx("ding.wav", "aevalsrc='0.22*(sin(2*PI*784*t)+sin(2*PI*988*t)+sin(2*PI*1175*t)+sin(2*PI*1568*t))*exp(-2.6*t)':d=1.8:s=44100");
   const crowd = sfx("crowd.wav", "anoisesrc=d=3.2:c=brown:a=0.45,bandpass=f=900:w=800,afade=t=in:d=0.3,afade=t=out:st=2:d=1.2");
-  const cues = [
-    { file: beat, at: 0, vol: 0.55 },
-    ...info.clubs.map((_, i) => ({ file: whoosh, at: tClubs + i * T.perClub, vol: 0.9 })),
-    ...[0, 1, 2].map((k) => ({ file: tick, at: tThink + (k * T.think) / 3, vol: 0.8 })),
-    { file: ding, at: tReveal, vol: 0.9 },
-    { file: crowd, at: tReveal + 0.05, vol: 0.7 },
-    ...audio.map((a) => ({ file: a.file, at: a.at, vol: 1.6 })),
+  const fx = SFX === "ninguno" ? [] : [
+    ...info.clubs.map((_, i) => ({ file: whoosh, at: tClubs + i * T.perClub, vol: 0.45 })),
+    ...[0, 1, 2].map((k) => ({ file: tick, at: tThink + (k * T.think) / 3, vol: 0.35 })),
+    { file: ding, at: tReveal, vol: 0.6 },
+    { file: crowd, at: tReveal + 0.05, vol: 0.45 },
   ];
+  const cues = [...fx, ...audio.map((a) => ({ file: a.file, at: a.at, vol: 1.6 }))];
+  // Sin voz ni efectos: un silencio, para que el video igual tenga pista de audio.
+  if (!cues.length) cues.push({ file: sfx("mute.wav", `anullsrc=r=44100:cl=stereo:d=${total.toFixed(2)}`), at: 0, vol: 1 });
 
   const mp4 = join(OUT, `${name}.mp4`);
   const args = ["-y", "-ss", offset.toFixed(2), "-i", webm];
@@ -97,7 +100,7 @@ for (let k = 0; k < N; k++) {
   ].join("\n");
   writeFileSync(join(OUT, `${name}.txt`), caption + "\n");
   rmSync(webm);
-  [...audio.map((a) => a.file), beat, whoosh, tick, ding, crowd].forEach((f) => rmSync(f, { force: true }));
+  [...audio.map((a) => a.file), whoosh, tick, ding, crowd, join(tmp, "mute.wav")].forEach((f) => rmSync(f, { force: true }));
   console.log(`✓ ${mp4} (${info.name}, ${info.clubs.length} clubes, ${audio.length ? "con voz" : "sin voz"})`);
 }
 await browser.close();
