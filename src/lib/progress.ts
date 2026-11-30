@@ -1,6 +1,6 @@
 import { grantPack } from "./album";
 import type { GameId } from "./game/types";
-import { read, write } from "./storage";
+import { notifyProfileChange, read, write } from "./storage";
 
 /**
  * Progreso del usuario. Hoy vive en localStorage; la forma de los datos está
@@ -24,8 +24,10 @@ export interface GameStats {
 
 export interface Profile {
   name: string;
-  /** Moneda puente con el Modo Carrera (Fase 2). */
+  /** Reputación acumulada (prestigio): nunca baja. */
   reputation: number;
+  /** Reputación gastada (informes del ojeador, tienda…). El saldo es reputation - spent. */
+  spent?: number;
   /** Puntos por día y juego: results["2026-11-25"].jugador = 8 */
   results: Record<string, Partial<Record<GameId, number>>>;
 }
@@ -51,6 +53,17 @@ export const loadStats = (game: GameId, max: number) => read<GameStats>(`stats:$
 
 export const loadProfile = () => read<Profile>("profile", { name: "", reputation: 0, results: {} });
 export const saveProfile = (p: Profile) => write("profile", p);
+
+/** Saldo de reputación para gastar (el total acumulado no baja). */
+export const repBalance = (p: Profile = loadProfile()) => Math.max(0, p.reputation - (p.spent ?? 0));
+/** Gasta reputación si alcanza. Devuelve true si se pudo. */
+export function spendRep(amount: number): boolean {
+  const p = loadProfile();
+  if (repBalance(p) < amount) return false;
+  saveProfile({ ...p, spent: (p.spent ?? 0) + amount });
+  notifyProfileChange();
+  return true;
+}
 
 function previousKey(key: string): string {
   const d = new Date(`${key}T00:00:00Z`);

@@ -8,7 +8,7 @@ import { eventById, resolveChoice, type Effect } from "@/lib/career/events";
 import { matchComments, situation } from "@/lib/career/comments";
 import { POSITIONS, COUNTRIES } from "@/lib/game/meta";
 import { dateKey } from "@/lib/game/daily";
-import { loadProfile } from "@/lib/progress";
+import { repBalance, spendRep, loadProfile } from "@/lib/progress";
 import { read, write } from "@/lib/storage";
 import { clubStyle } from "@/lib/clubs";
 import { play } from "@/lib/sound";
@@ -32,6 +32,9 @@ export const clubColors = (club: string): [string, string] => {
   const b = c[1].toUpperCase() === a.toUpperCase() ? (c[2] ?? "#ffffff") : c[1];
   return [a, b];
 };
+
+/** Costo en reputación de cada informe extra del ojeador (el primero es gratis). */
+const REPORT_COST: Record<number, number> = { 1: 25, 2: 50 };
 
 export function CareerApp() {
   const [s, setS] = useState<CareerState | null | undefined>(undefined);
@@ -80,10 +83,23 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
   const [demo, setDemo] = useState<CareerState | null>(null);
 
   // Dos tiradas extra: si no te gusta el informe, pedís otra opinión.
-  const [rerolls, setRerolls] = useState(2);
+  // El primer informe es gratis; el 2º y el 3º se pagan con reputación. Después no hay más.
+  const [reports, setReports] = useState(1);
+  // El informe queda guardado hasta crear el jugador: recargar la página no regala tiradas.
+  useEffect(() => {
+    const sc = read<{ talent: E.TalentId; reports: number } | null>("career:scout", null);
+    if (sc) { setTalent(sc.talent); setReports(sc.reports); }
+  }, []);
+  useEffect(() => { if (talent) write("career:scout", { talent, reports }); }, [talent, reports]);
+  const [balance, setBalance] = useState(0);
+  useEffect(() => setBalance(repBalance()), [talent]);
+  const nextCost = REPORT_COST[reports] ?? null;
   const roll = (again = false) => {
     if (rolling || (talent && !again)) return;
-    if (again) { if (rerolls <= 0) return; setRerolls((n) => n - 1); setTalent(null); }
+    if (again) {
+      if (nextCost === null || !spendRep(nextCost)) return;
+      setReports((n) => n + 1); setBalance(repBalance()); setTalent(null);
+    }
     setRolling(true);
     play("click");
     let i = 0;
@@ -166,15 +182,18 @@ function Create({ onCreate, migrated }: { onCreate: (s: CareerState) => void; mi
               <Stars n={t.stars} />
               <b className="talent-name">{t.name}</b>
               <span className="muted small">{t.desc}</span>
-              {t.id !== "fenomeno" && rerolls > 0 && (
-                <button className="btn btn-ghost" onClick={() => roll(true)}>🎲 Pedir otro informe ({rerolls})</button>
+              {t.id !== "fenomeno" && nextCost !== null && (
+                balance >= nextCost
+                  ? <button className="btn btn-ghost" onClick={() => roll(true)}>🎲 Pedir otro informe · ⭐ {nextCost}</button>
+                  : <span className="muted small">🎲 Otro informe cuesta ⭐ {nextCost}: te faltan {nextCost - balance}. Ganalos en los retos del día.</span>
               )}
+              {nextCost !== null && <span className="muted small">Tu saldo: ⭐ {balance}</span>}
               <span className="muted small">Si rendís muy bien de joven, el potencial puede explotar y subir de categoría.</span>
             </>
           )}
         </div>
       </section>
-      <button className="btn btn-primary big-cta" disabled={!ready} onClick={() => { play("win"); onCreate(E.newCareer({ name, nick, nationality: nat, position: pos, archetype: arche, foot, number: num, age, club: club!, repBonus: bonus, talent: talent! }, R)); }}>
+      <button className="btn btn-primary big-cta" disabled={!ready} onClick={() => { play("win"); write("career:scout", null); onCreate(E.newCareer({ name, nick, nationality: nat, position: pos, archetype: arche, foot, number: num, age, club: club!, repBonus: bonus, talent: talent! }, R)); }}>
         Firmar mi primer contrato ✍️
       </button>
     </div>

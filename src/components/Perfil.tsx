@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CLUBS } from "@/lib/clubs";
 import { DAILY } from "@/lib/game/daily-games";
-import { loadProfile, loadStats, saveProfile, type GameStats } from "@/lib/progress";
+import { loadProfile, loadStats, repBalance, saveProfile, type GameStats } from "@/lib/progress";
 import { loadAlbum, STICKERS } from "@/lib/album";
 import { currentTheme, setTheme, DEFAULT_THEME } from "@/lib/theme";
 import { notifyProfileChange, read, write } from "@/lib/storage";
@@ -29,6 +29,7 @@ function resize(file: File): Promise<string> {
 }
 
 export function Perfil() {
+  const [balance, setBalance] = useState(0);
   const [name, setName] = useState("");
   const [extra, setExtra] = useState<Extra>({});
   const [rep, setRep] = useState(0);
@@ -40,7 +41,7 @@ export function Perfil() {
   const file = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const p = loadProfile(); setName(p.name ?? ""); setRep(p.reputation);
+    const p = loadProfile(); setName(p.name ?? ""); setRep(p.reputation); setBalance(repBalance(p));
     const ex = read<Extra>("perfil:extra", {}); setExtra({ club: currentTheme() !== DEFAULT_THEME ? currentTheme() : ex.club, ...ex });
     setStats(Object.fromEntries(DAILY.map((g) => [g.id, loadStats(g.id, g.max)])));
     setAlbum({ have: loadAlbum().pasted.length, total: STICKERS.length });
@@ -100,7 +101,7 @@ export function Perfil() {
               {clubs.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
-          <span className="muted small">⭐ {rep} de reputación</span>
+          <span className="muted small">⭐ {rep} de reputación · saldo para gastar: ⭐ {balance}</span>
         </div>
       </section>
 

@@ -260,3 +260,7 @@ Temporada (\d+) \((\d{4})\)	Season $1 ($2)	Temporada $1 ($2)
 · (\d+) goles? tuyos?	· $1 of them yours	· $1 seu(s)
 (\d+) fechas?	$1 match(es)	$1 rodada(s)
 ¿Quién dirigió en (.+) y en (.+)\?	Who coached both $1 and $2?	Quem treinou o $1 e o $2?
+🎲 Pedir otro informe · ⭐ (\d+)	🎲 Ask for another report · ⭐ $1	🎲 Pedir outro relatório · ⭐ $1
+🎲 Otro informe cuesta ⭐ (\d+): te faltan (\d+)\. Ganalos en los retos del día\.	🎲 Another report costs ⭐ $1: you're $2 short. Earn them in the daily challenges.	🎲 Outro relatório custa ⭐ $1: faltam $2. Ganhe nos desafios do dia.
+Tu saldo: ⭐ (\d+)	Your balance: ⭐ $1	Seu saldo: ⭐ $1
+⭐ (\d+) de reputación · saldo para gastar: ⭐ (\d+)	⭐ $1 reputation · balance to spend: ⭐ $2	⭐ $1 de reputação · saldo para gastar: ⭐ $2

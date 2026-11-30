@@ -14,6 +14,7 @@ import { BrandLogo, BrandSymbol } from "./Brand";
 import { PackBadge } from "./Album";
 import { DEFAULT_THEME, currentTheme, setTheme } from "@/lib/theme";
 import { useProfile } from "./useProfile";
+import { repBalance } from "@/lib/progress";
 
 const ICONS = { instagram: IconInstagram, x: IconX, tiktok: IconTikTok };
 
@@ -115,8 +116,8 @@ export function Header() {
               {l.label}{l.href === "/album" && <PackBadge />}
             </Link>
           ))}
-          <Link href="/perfil" className="rep-pill" title="Tu perfil · reputación">
-            ⭐ {profile?.reputation ?? 0}
+          <Link href="/perfil" className="rep-pill" title="Tu perfil · reputación para gastar">
+            ⭐ {profile ? repBalance(profile) : 0}
           </Link>
         </nav>
       </div>
