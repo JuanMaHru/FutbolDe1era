@@ -92,8 +92,8 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
   // Cada nivel tiene su propio objetivo del día (los fáciles/medios, entre los más conocidos).
   useEffect(() => {
     if (mode === "practice" || !key || !diff.ready) return;
-    setTarget(pickDaily(poolFor(game.targets as Item[], diff.level), levelSeed(game.seed, diff.level), key));
-  }, [key, diff.level, diff.ready, mode, game]);
+    setTarget(pickDaily(poolFor(game.targets as Item[], diff.content), levelSeed(game.seed, diff.content), key));
+  }, [key, diff.content, diff.ready, mode, game]);
 
   const today = key ? keyToDate(key) : new Date();
   const rows = useMemo(

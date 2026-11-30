@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { chooseLevel, cfgOf, describe, lastLevel, LEVEL_ICON, LEVEL_LABEL, LEVELS, loadDiff, MULT, type DiffState, type Level } from "@/lib/difficulty";
+import { chooseLevel, cfgOf, describe, lastLevel, LEVEL_ICON, LEVEL_LABEL, LEVELS, loadDiff, MULT, type DiffState, type Level, contentLevel } from "@/lib/difficulty";
 import type { GameId } from "@/lib/game/types";
 import { play } from "@/lib/sound";
 import { dailyMeta } from "@/lib/game/daily-games";
@@ -19,17 +19,17 @@ export function useDifficulty(game: GameId, key: string, started: boolean) {
   }, [game, key]); // eslint-disable-line react-hooks/exhaustive-deps
   const choose = (l: Level) => setSt(chooseLevel(game, key, l));
   const level: Level = st?.level ?? "medio";
-  return { ready: st !== undefined, chosen: !!st, level, start: st?.start ?? null, cfg: cfgOf(game, level), mult: MULT[level], choose };
+  return { ready: st !== undefined, chosen: !!st, level, content: contentLevel(key, level), start: st?.start ?? null, cfg: cfgOf(game, level), mult: MULT[level], choose };
 }
 
 /** Selector de nivel, antes de arrancar. */
 export function DifficultyPicker({ game, onChoose }: { game: GameId; onChoose: (l: Level) => void }) {
   const [pref, setPref] = useState<Level>("medio");
-  useEffect(() => setPref(lastLevel(game)), [game]);
+  useEffect(() => { const l = lastLevel(game); setPref(LEVELS.includes(l) ? l : "medio"); }, [game]);
   return (
     <section className="card diff-pick">
       <h2 style={{ margin: 0 }}>Elegí el nivel</h2>
-      <p className="muted small" style={{ margin: "2px 0 10px" }}>Cada nivel tiene su propio reto del día. Más difícil, más puntos para la liga.</p>
+      <p className="muted small" style={{ margin: "2px 0 10px" }}>Los dos niveles tienen el mismo reto del día: en Crack hay menos intentos y reloj, y suma más puntos para la liga.</p>
       <div className="diff-options">
         {LEVELS.map((l) => (
           <button key={l} className={`diff-opt diff-${l} ${pref === l ? "pref" : ""}`} onClick={() => { play("click"); onChoose(l); }}>

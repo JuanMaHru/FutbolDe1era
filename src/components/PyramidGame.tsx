@@ -39,7 +39,7 @@ export function PyramidGame({ day }: { day?: number }) {
   const [flash, setFlash] = useState<number | null>(null);
   const date = g.key ? keyToDate(g.key) : new Date();
   const lv = useLevel("piramide", g.key, g.state, () => {});
-  const pyr = useMemo(() => (g.key && lv.diff.chosen ? buildPyramid(levelSeed(dayNumber(g.key) * 131 + 17, lv.diff.level), date, lv.diff.level) : null), [g.key, lv.diff.level, lv.diff.chosen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pyr = useMemo(() => (g.key && lv.diff.chosen ? buildPyramid(levelSeed(dayNumber(g.key) * 131 + 17, lv.diff.content), date, lv.diff.content) : null), [g.key, lv.diff.content, lv.diff.chosen]); // eslint-disable-line react-hooks/exhaustive-deps
   const timeoutRef = useRef<() => void>(() => {});
   const s = g.state;
   const left = useRoundClock(lv.diff.cfg.perRound, `${s?.idx ?? 0}`, !!s && !s.done && !!pyr, () => timeoutRef.current());

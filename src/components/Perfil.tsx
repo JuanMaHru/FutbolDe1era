@@ -45,7 +45,7 @@ export function Perfil() {
     const ex = read<Extra>("perfil:extra", {}); setExtra({ club: currentTheme() !== DEFAULT_THEME ? currentTheme() : ex.club, ...ex });
     setStats(Object.fromEntries(DAILY.map((g) => [g.id, loadStats(g.id, g.max)])));
     setAlbum({ have: loadAlbum().pasted.length, total: STICKERS.length });
-    let ley = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) ?? ""; if (k.includes(":diff:") && !k.includes(":last:") && localStorage.getItem(k)?.includes("dificil")) ley++; }
+    let ley = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) ?? ""; if (k.includes(":diff:") && !k.includes(":last:") && /"level":"(medio|dificil)"/.test(localStorage.getItem(k) ?? "")) ley++; }
     setLevels({ leyenda: ley });
     const c = read<{ phase?: string; titles?: string[]; history?: { titles: string[] }[] } | null>("career", null);
     if (c) setCareer({ retired: c.phase === "retired", titles: (c.history ?? []).reduce((a, h) => a + (h.titles?.length ?? 0), 0) });
@@ -69,7 +69,7 @@ export function Perfil() {
     { icon: "🧭", title: "Todoterreno", desc: "Jugá todos los retos al menos una vez", ok: allGames },
     { icon: "📚", title: "Enciclopedia", desc: "Ganá 50 retos", ok: won >= 50 },
     { icon: "🧠", title: "Sabelotodo", desc: "Ganá 200 retos", ok: won >= 200 },
-    { icon: "👑", title: "Nivel Leyenda", desc: "Animate al nivel Leyenda", ok: levels.leyenda > 0 },
+    { icon: "👑", title: "Nivel Crack", desc: "Jugá 10 retos en nivel Crack", ok: levels.leyenda >= 10 },
     { icon: "📒", title: "Coleccionista", desc: "Pegá 50 figuritas", ok: album.have >= 50 },
     { icon: "🏆", title: "Álbum lleno", desc: "Completá el álbum", ok: album.have >= album.total },
     { icon: "⭐", title: "Reputado", desc: "Juntá 500 de reputación", ok: rep >= 500 },

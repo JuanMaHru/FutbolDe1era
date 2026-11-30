@@ -38,7 +38,7 @@ export function OrderGame({ day }: { day?: number }) {
   if (lv.gate) return lv.gate;
 
   const LIVES = lv.diff.cfg.tries || 3;
-  const target = pickDaily(poolFor(pool, lv.diff.level), levelSeed(9173, lv.diff.level), g.key);
+  const target = pickDaily(poolFor(pool, lv.diff.content), levelSeed(9173, lv.diff.content), g.key);
   const steps = sortedCareer(target);
   const s = g.state;
   // Fichas mezcladas (estables por día). Cada ficha es un índice en `steps`.

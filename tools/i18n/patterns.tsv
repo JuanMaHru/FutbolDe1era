@@ -274,3 +274,6 @@ Te faltan (\d+) de reputación\.	You're $1 reputation short.	Faltam $1 de reputa
 Jugador (\d+) de (\d+)	Player $1 of $2	Jogador $1 de $2
 🆘 Ayuda usada: tenías (\d+) bien	🆘 Help used: you had $1 right	🆘 Ajuda usada: você tinha $1 certos
 Puesto (\d+)	Spot $1	Posição $1
+([^·]+) · ([^·]+) · ([^·]+)	$1 · $2 · $3	$1 · $2 · $3
+([^·]+) · ([^·]+)	$1 · $2	$1 · $2
+(\d+) cartas	$1 cards	$1 cartas

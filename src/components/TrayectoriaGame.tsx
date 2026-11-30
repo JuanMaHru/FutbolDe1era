@@ -36,7 +36,7 @@ export function TrayectoriaGame({ kind, day }: { kind: "jugador" | "dt"; day?: n
   if (lv.gate) return lv.gate;
 
   const MAX = lv.diff.cfg.tries || 6;
-  const target = pickDaily(poolFor(pool, lv.diff.level), levelSeed(kind === "jugador" ? 7331 : 9173, lv.diff.level), g.key);
+  const target = pickDaily(poolFor(pool, lv.diff.content), levelSeed(kind === "jugador" ? 7331 : 9173, lv.diff.content), g.key);
   // Un día de cada tres, "al revés": arranca por el último club y hay que llegar antes de ver los inicios.
   const reverse = kind === "jugador" && dayNumber(g.key) % 3 === 0;
   const steps = reverse ? sortedCareer(target).reverse() : sortedCareer(target);

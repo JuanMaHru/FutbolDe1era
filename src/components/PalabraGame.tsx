@@ -31,7 +31,7 @@ export function PalabraGame({ day }: { day?: number }) {
   const toast = useToast();
   const cat: WordCat = g.key ? CAT_CYCLE[dayNumber(g.key) % CAT_CYCLE.length] : "jugador";
   const MAX = lv.diff.cfg.tries || 6;
-  const target = g.key ? pickDaily(POOL.filter((w) => w.cat === cat), levelSeed(424242, lv.diff.level), g.key) : null;
+  const target = g.key ? pickDaily(POOL.filter((w) => w.cat === cat), levelSeed(424242, lv.diff.content), g.key) : null;
   const N = target?.word.length ?? 5;
 
   const keyState = useMemo(() => {

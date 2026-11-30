@@ -29,7 +29,7 @@ export function IntrusoGame({ day }: { day?: number }) {
   const [confetti, setConfetti] = useState(0);
   const [reveal, setReveal] = useState<{ k: number; id: string } | null>(null);
   const lv = useLevel("intruso", g.key, g.state, () => {});
-  const rounds = useMemo(() => (g.key && lv.diff.chosen ? buildIntruso(levelSeed(dayNumber(g.key) * 53 + 5, lv.diff.level), lv.diff.level) : []), [g.key, lv.diff.level, lv.diff.chosen]);
+  const rounds = useMemo(() => (g.key && lv.diff.chosen ? buildIntruso(levelSeed(dayNumber(g.key) * 53 + 5, lv.diff.content), lv.diff.content) : []), [g.key, lv.diff.content, lv.diff.chosen]);
   const timeoutRef = useRef<() => void>(() => {});
   const left = useRoundClock(lv.diff.cfg.perRound, `${g.state?.guesses.length}`, !!g.state && !g.state.done && !reveal && lv.diff.chosen, () => timeoutRef.current());
   if (lv.gate) return lv.gate;

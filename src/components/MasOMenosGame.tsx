@@ -94,7 +94,7 @@ export function MasOMenosGame({ day }: { day?: number }) {
 
   const date = g.key ? keyToDate(g.key) : new Date();
   const lv = useLevel("masomenos", g.key, g.state, () => {});
-  const rounds = useMemo(() => (g.key && lv.diff.chosen ? buildRounds(levelSeed(dayNumber(g.key) * 97 + 13, lv.diff.level), date, undefined, lv.diff.level) : []), [g.key, lv.diff.level, lv.diff.chosen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rounds = useMemo(() => (g.key && lv.diff.chosen ? buildRounds(levelSeed(dayNumber(g.key) * 97 + 13, lv.diff.content), date, undefined, lv.diff.content) : []), [g.key, lv.diff.content, lv.diff.chosen]); // eslint-disable-line react-hooks/exhaustive-deps
   const freeRounds = useMemo(() => (free ? buildRounds(free.seed, new Date(), free.theme) : []), [free?.seed, free?.theme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (lv.gate) return lv.gate;

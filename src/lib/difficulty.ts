@@ -8,7 +8,12 @@ import type { GameId } from "./game/types";
 import { read, write } from "./storage";
 
 export type Level = "facil" | "medio" | "dificil";
-export const LEVELS: Level[] = ["facil", "medio", "dificil"];
+/** Niveles que se ofrecen: Hincha y Crack (el viejo "Leyenda" quedó solo para retos ya empezados). */
+export const LEVELS: Level[] = ["facil", "medio"];
+/** Desde este día, Hincha y Crack tienen los mismos jugadores: Crack solo suma menos intentos y reloj. */
+export const SAME_PLAYERS_FROM = "2026-12-01";
+/** Nivel que define QUÉ jugadores salen (el reto del día). Desde el cambio, es el mismo para los dos niveles. */
+export const contentLevel = (key: string, level: Level): Level => (key >= SAME_PLAYERS_FROM ? "medio" : level);
 export const LEVEL_LABEL: Record<Level, string> = { facil: "Hincha", medio: "Crack", dificil: "Leyenda" };
 export const LEVEL_ICON: Record<Level, string> = { facil: "📣", medio: "⭐", dificil: "👑" };
 export const MULT: Record<Level, number> = { facil: 0.6, medio: 1, dificil: 1.4 };
@@ -38,8 +43,8 @@ export const cfgOf = (game: GameId, level: Level): LevelCfg => DIFF[game]?.[leve
 export function describe(game: GameId, level: Level): string {
   const d = DIFF[game]; if (!d) return "";
   const x = d[level]; const parts: string[] = [];
-  if (game === "club") parts.push(level === "dificil" ? "Todos los clubes" : level === "facil" ? "Clubes grandes" : "Clubes conocidos");
-  else if (game !== "palabra" && game !== "anios") parts.push(level === "dificil" ? "A veces menos conocidos" : level === "facil" ? "Los más conocidos" : "Jugadores conocidos");
+  if (game === "club") parts.push(level === "dificil" ? "Todos los clubes" : "Clubes conocidos");
+  else if (game !== "palabra" && game !== "anios") parts.push(level === "dificil" ? "A veces menos conocidos" : "Jugadores conocidos");
   if (x.tries) parts.push(`${x.tries} ${d.unit}`);
   if (x.perRound) parts.push(`${x.perRound} s por jugada`);
   else parts.push(x.time ? `${Math.floor(x.time / 60)}:${String(x.time % 60).padStart(2, "0")} min` : "sin reloj");

@@ -20,7 +20,7 @@ export function AniosGame({ day }: { day?: number }) {
   const [shown, setShown] = useState<number | null>(null); // índice cuya respuesta se está mostrando
   const [confetti, setConfetti] = useState(0);
   const lv = useLevel("anios", g.key, g.state, () => {});
-  const moments = useMemo(() => (g.key && lv.diff.chosen ? dailyMoments(levelSeed(dayNumber(g.key) * 41 + 9, lv.diff.level)) : []), [g.key, lv.diff.level, lv.diff.chosen]);
+  const moments = useMemo(() => (g.key && lv.diff.chosen ? dailyMoments(levelSeed(dayNumber(g.key) * 41 + 9, lv.diff.content)) : []), [g.key, lv.diff.content, lv.diff.chosen]);
   const timeoutRef = useRef<() => void>(() => {});
   const left = useRoundClock(lv.diff.cfg.perRound, `${g.state?.guesses.length}`, !!g.state && !g.state.done && shown === null && lv.diff.chosen, () => timeoutRef.current());
   if (lv.gate) return lv.gate;

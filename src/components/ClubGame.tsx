@@ -33,8 +33,8 @@ export function ClubGame({ day }: { day?: number }) {
   const s = g.state;
   const MAX = lv.diff.cfg.tries || 6;
   // Fácil y medio: clubes grandes; difícil: todos.
-  const clubPool = lv.diff.level === "dificil" ? CLUB_TARGETS : CLUB_TARGETS.filter((c) => clubInfo(c.name).strength >= (lv.diff.level === "facil" ? 78 : 70));
-  const t = pickDaily(clubPool.length >= 15 ? clubPool : CLUB_TARGETS, levelSeed(6061, lv.diff.level), g.key);
+  const clubPool = lv.diff.content === "dificil" ? CLUB_TARGETS : CLUB_TARGETS.filter((c) => clubInfo(c.name).strength >= (lv.diff.content === "facil" ? 78 : 70));
+  const t = pickDaily(clubPool.length >= 15 ? clubPool : CLUB_TARGETS, levelSeed(6061, lv.diff.content), g.key);
   const wrong = s.guesses.filter((x) => x !== t.id).length;
   const clues: { label: string; value: React.ReactNode }[] = [
     { label: "Colores", value: <span className="cl-kit"><Kit club={t.name} label="" size={56} crest={false} /> <span className="muted small">{clubStyle(t.name).pattern === "plain" ? "lisa" : "con diseño"}</span></span> },
