@@ -120,7 +120,6 @@ export function Header() {
           ))}
           <Link href="/tienda" className="rep-pill" title="Tu reputación: gastala en la tienda">
             <span className="rep-star" aria-hidden>★</span> {profile ? repBalance(profile) : 0}
-            <span className="rep-shop">Tienda</span>
           </Link>
         </nav>
       </div>

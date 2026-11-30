@@ -1,38 +1,23 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { currentEdition, EDITIONS, editionById, loadAlbum, openPack, paste, RARITY_LABEL, sectionsOf, stickersOf, stickerOf, type AlbumState, type Sticker } from "@/lib/album";
+import { currentEdition, EDITIONS, editionById, loadAlbum, openPackFull, paste, PACK_INFO, sectionsOf, stickersOf, stickerOf, type AlbumState, type PackTier, type Sticker } from "@/lib/album";
+import { Sticker as StickerCard } from "./Sticker";
+import { PackArt, PackOpener } from "./PackOpener";
 import { photoOf } from "@/lib/game/bios";
 import { COUNTRIES } from "@/lib/game/meta";
 import { play } from "@/lib/sound";
 import { Crest } from "./art/Crest";
 import { Confetti } from "./Confetti";
 
-/** La figurita en sí (común, estrella o leyenda). */
-function Face({ s, className = "", style, onClick }: { s: Sticker; className?: string; style?: React.CSSProperties; onClick?: () => void }) {
-  const ph = photoOf(s.id);
-  const [bad, setBad] = useState(false);
-  return (
-    <figure className={`stk stk-${s.rarity} ${className}`} style={style} onClick={onClick} title={ph ? `Foto: ${ph.author} · ${ph.license}` : s.name}>
-      <span className="stk-n">{s.n}</span>
-      {s.rarity !== "comun" && <span className="stk-tag">{RARITY_LABEL[s.rarity]}</span>}
-      {ph && !bad ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={ph.url} alt={s.name} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} />
-      ) : <span className="stk-crest"><Crest club={s.club} size={48} /></span>}
-      <figcaption>
-        <b>{s.name}</b>
-        <span>{COUNTRIES[s.nationality]?.flag} {s.note ?? s.club}</span>
-        {ph && <a className="stk-credit" href={ph.page} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>📷 {ph.author} · {ph.license}</a>}
-      </figcaption>
-    </figure>
-  );
+/** La figurita (diseño estilo álbum clásico, ver Sticker.tsx). */
+function Face(props: { s: Sticker; className?: string; style?: React.CSSProperties; onClick?: () => void }) {
+  return <StickerCard {...props} />;
 }
 
 export function Album() {
   const [a, setA] = useState<AlbumState | null>(null);
-  const [opened, setOpened] = useState<Sticker[]>([]);
-  const [flip, setFlip] = useState(0);
+  const [opening, setOpening] = useState<{ got: Sticker[]; fresh: boolean[]; tier: PackTier; k: number } | null>(null);
   const [filter, setFilter] = useState<"all" | "missing">("all");
   const [confetti, setConfetti] = useState(0);
   const [fly, setFly] = useState<{ s: Sticker; from: DOMRect; to?: DOMRect } | null>(null);
@@ -44,7 +29,7 @@ export function Album() {
   const STICKERS = stickersOf(ed);
   const SECTION_ORDER = sectionsOf(ed);
   const isCurrent = ed.id === currentEdition().id;
-  useEffect(() => { setA(loadAlbum(edId)); setOpened([]); }, [edId]);
+  useEffect(() => { setA(loadAlbum(edId)); setOpening(null); }, [edId]);
   if (!a) return null;
 
   const pasted = new Set(a.pasted);
@@ -52,13 +37,16 @@ export function Album() {
   const repCount = a.tray.length - toPaste.length;
   const count = (r: Sticker["rarity"]) => [STICKERS.filter((s) => s.rarity === r && pasted.has(s.id)).length, STICKERS.filter((s) => s.rarity === r).length];
 
-  const openOne = () => {
-    const got = openPack(ed.id);
-    if (!got.length) return;
-    play("win");
-    if (got.some((s) => s.rarity !== "comun")) setConfetti((n) => n + 1);
-    setOpened(got); setFlip(0); setA(loadAlbum(ed.id));
-    got.forEach((_, i) => setTimeout(() => { setFlip(i + 1); play(got[i].rarity === "comun" ? "flip" : "hit"); }, 450 + i * 550));
+  const openOne = (index = 0) => {
+    const r = openPackFull(ed.id, index);
+    if (!r.got.length) return;
+    play("click");
+    setOpening({ ...r, k: Date.now() }); setA(loadAlbum(ed.id));
+  };
+  const pasteNew = () => {
+    if (!opening) return;
+    opening.got.forEach((g, i) => { if (opening.fresh[i]) paste(g.id, ed.id); });
+    setA(loadAlbum(ed.id)); setOpening(null); setConfetti((n) => n + 1);
   };
 
   /** Pegado con animación: la figurita vuela desde la pila hasta su lugar. */
@@ -94,21 +82,21 @@ export function Album() {
           <div className="album-rar"><span>Comunes {comun}/{comunT}</span><span className="r-esp">Estrellas {esp}/{espT}</span><span className="r-ley">Leyendas {ley}/{leyT}</span></div>
         </div>
         {a.packs.length > 0 ? (
-          <button className="btn btn-primary big-cta pack-btn" onClick={openOne}>Abrir sobre ({a.packs.length} {a.packs.length === 1 ? "pendiente" : "pendientes"})</button>
+          <>
+            <div className="pack-row" aria-label="Tus sobres para abrir">
+              {a.packs.slice(0, 10).map((p, k) => (
+                <button key={k} className="pack-row-item" onClick={() => openOne(k)} title={`Abrir ${PACK_INFO[p.tier ?? "clasico"].name}`}>
+                  <PackArt tier={p.tier ?? "clasico"} size={0.55} edition={ed.id} count={p.size} />
+                </button>
+              ))}
+              {a.packs.length > 10 && <span className="pack-row-more">+{a.packs.length - 10}</span>}
+            </div>
+            <button className="btn btn-primary big-cta pack-btn" onClick={() => openOne(0)}>Abrir sobre ({a.packs.length} {a.packs.length === 1 ? "pendiente" : "pendientes"})</button>
+          </>
         ) : (
           <p className="muted small" style={{ margin: 0 }}>{isCurrent ? "Terminá los retos del día para ganar sobres: 3 figuritas si ganás, 1 si no." : "Los sobres nuevos son para el álbum actual."}</p>
         )}
         {isCurrent && <Link href="/tienda" className="btn btn-ghost shop-link">Tienda: sobres de 5 figuritas con tu reputación →</Link>}
-        {opened.length > 0 && (
-          <div className="pack-open">
-            {opened.map((s, i) => (
-              <div key={s.id + i} className={`pack-card ${i < flip ? "shown" : ""}`}>
-                <div className="pack-back">FdP</div>
-                <Face s={s} className="pack-front" />
-              </div>
-            ))}
-          </div>
-        )}
       </section>
 
       {toPaste.length > 0 && (
@@ -162,6 +150,11 @@ export function Album() {
       })}
       <p className="muted small">Fotos libres de Wikimedia Commons; el autor y la licencia figuran en cada figurita.</p>
 
+      {opening && (
+        <PackOpener key={opening.k} got={opening.got} fresh={opening.fresh} tier={opening.tier} edition={ed.id}
+          more={a.packs.length} onMore={() => { setOpening(null); setTimeout(() => openOne(0), 50); }}
+          onPasteNew={pasteNew} onClose={() => { setOpening(null); setA(loadAlbum(ed.id)); }} />
+      )}
       {fly && (
         <div className="fly" style={{
           left: fly.from.left, top: fly.from.top, width: fly.from.width,

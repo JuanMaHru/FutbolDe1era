@@ -85,7 +85,15 @@ export const stickerOf = (id: string, ed: Edition = currentEdition()) => byId(ed
 export const buildStickers = build;
 
 /** pasted: pegadas en el álbum. tray: figuritas sueltas (nuevas para pegar o repetidas). */
-export interface AlbumState { pasted: string[]; tray: string[]; packs: { from: string; size: number }[]; claimed: string[] }
+/** Tipos de sobre: el Clásico es al azar; el Dorado asegura una estrella; el de Leyenda, una leyenda. */
+export type PackTier = "clasico" | "dorado" | "leyenda";
+export const PACK_INFO: Record<PackTier, { name: string; promise: string }> = {
+  clasico: { name: "Sobre Clásico", promise: "Figuritas al azar" },
+  dorado: { name: "Sobre Dorado", promise: "Trae al menos una Estrella" },
+  leyenda: { name: "Sobre Leyenda", promise: "Trae al menos una Leyenda" },
+};
+export interface Pack { from: string; size: number; tier?: PackTier }
+export interface AlbumState { pasted: string[]; tray: string[]; packs: Pack[]; claimed: string[] }
 const EMPTY: AlbumState = { pasted: [], tray: [], packs: [], claimed: [] };
 
 /** El álbum 2026 usa la clave original ("album"): así nadie pierde lo que ya pegó. */
@@ -117,24 +125,35 @@ export function grantPack(game: string, key: string, won: boolean) {
 
 /** Abre el próximo sobre: 6% leyenda, 16% estrella, el resto comunes. Suele traer figuritas que te faltan. */
 export function openPack(edId?: string): Sticker[] {
+  return openPackFull(edId).got;
+}
+/** Abre el próximo sobre y devuelve también de qué tipo era y cuáles son nuevas (para la animación). */
+export function openPackFull(edId?: string, index = 0): { got: Sticker[]; tier: PackTier; fresh: boolean[] } {
   const ed = editionById(edId);
   const STICKERS = stickersOf(ed);
-  const a = loadAlbum(ed.id); const pack = a.packs[0];
-  if (!pack) return [];
+  const a = loadAlbum(ed.id); const pack = a.packs[index] ?? a.packs[0];
+  if (!pack) return { got: [], tier: "clasico", fresh: [] };
   let seed = 0; for (const ch of pack.from) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const r = rng(seed); const got: Sticker[] = [];
   const owned = new Set([...a.pasted, ...a.tray]);
+  const before = new Set(owned);
+  const tier = pack.tier ?? "clasico";
   for (let i = 0; i < pack.size; i++) {
     const x = r();
-    const rarity: Rarity = x < 0.06 ? "leyenda" : x < 0.22 ? "especial" : "comun";
-    const tier = STICKERS.filter((s) => s.rarity === rarity);
-    const missing = tier.filter((s) => !owned.has(s.id) && !got.includes(s));
-    const pool = missing.length && r() < 0.7 ? missing : tier;
+    let rarity: Rarity = x < 0.06 ? "leyenda" : x < 0.22 ? "especial" : "comun";
+    // Lo que promete el sobre va en la última figurita (la más emocionante de dar vuelta).
+    const last = i === pack.size - 1;
+    if (last && tier === "leyenda" && !got.some((g) => g.rarity === "leyenda")) rarity = "leyenda";
+    if (last && tier === "dorado" && !got.some((g) => g.rarity !== "comun") && rarity === "comun") rarity = "especial";
+    const ofRarity = STICKERS.filter((s) => s.rarity === rarity);
+    const missing = ofRarity.filter((s) => !owned.has(s.id) && !got.includes(s));
+    const pool = missing.length && r() < 0.7 ? missing : ofRarity;
     const s = pool[Math.floor(r() * pool.length)];
     got.push(s); owned.add(s.id);
   }
-  save({ ...a, tray: [...a.tray, ...got.map((s) => s.id)], packs: a.packs.slice(1) }, ed);
-  return got;
+  save({ ...a, tray: [...a.tray, ...got.map((s) => s.id)], packs: a.packs.filter((p) => p !== pack) }, ed);
+  const seen = new Set<string>();
+  return { got, tier, fresh: got.map((g) => { const f = !before.has(g.id) && !seen.has(g.id); seen.add(g.id); return f; }) };
 }
 
 /** Pega una figurita de la pila en su lugar. Devuelve false si no la tenés o ya estaba pegada. */
@@ -150,8 +169,8 @@ export function paste(id: string, edId?: string): boolean {
 
 /** Tienda: sobres de 5 figuritas a cambio de reputación (lo cobra quien llama, con spendRep). */
 export const SHOP_PACK_SIZE = 5;
-export function addShopPacks(n: number) {
+export function addShopPacks(n: number, tier: PackTier = "clasico") {
   const a = loadAlbum();
   const t = Date.now().toString(36);
-  save({ ...a, packs: [...a.packs, ...Array.from({ length: n }, (_, i) => ({ from: `shop:${t}:${i}`, size: SHOP_PACK_SIZE }))] });
+  save({ ...a, packs: [...a.packs, ...Array.from({ length: n }, (_, i) => ({ from: `shop:${tier}:${t}:${i}`, size: SHOP_PACK_SIZE, tier }))] });
 }

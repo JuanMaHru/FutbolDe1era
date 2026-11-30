@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { addShopPacks, SHOP_PACK_SIZE } from "@/lib/album";
+import { addShopPacks, PACK_INFO, SHOP_PACK_SIZE, type PackTier } from "@/lib/album";
+import { PackArt } from "./PackOpener";
 import { loadProfile, repBalance, spendRep } from "@/lib/progress";
 import { play } from "@/lib/sound";
 import { adsEnabled, countReward, rewardsLeft, showRewarded } from "@/lib/ads";
@@ -9,10 +10,12 @@ import { PROFILE_EVENT } from "@/lib/storage";
 import { GameIcon } from "./GameIcon";
 
 /** Ofertas de sobres: cuanto más grande el pack, mejor el precio. */
-const PACKS: { n: number; cost: number; tag?: string }[] = [
-  { n: 1, cost: 10 },
-  { n: 3, cost: 25, tag: "Ahorrás 5" },
-  { n: 7, cost: 50, tag: "Mejor precio" },
+const PACKS: { n: number; cost: number; tier: PackTier; tag?: string }[] = [
+  { n: 1, cost: 10, tier: "clasico" },
+  { n: 3, cost: 25, tier: "clasico", tag: "Ahorrás 5" },
+  { n: 7, cost: 50, tier: "clasico", tag: "Mejor precio" },
+  { n: 1, cost: 30, tier: "dorado", tag: "1 Estrella segura" },
+  { n: 1, cost: 80, tier: "leyenda", tag: "1 Leyenda segura" },
 ];
 
 /** Sobres gratis por día mirando un anuncio. */
@@ -46,9 +49,9 @@ export function Shop() {
     setAdLeft(rewardsLeft("pack", AD_PACKS_PER_DAY));
     setDone("¡Gracias! Te ganaste 1 sobre. Abrilo en el álbum.");
   };
-  const buy = (n: number, cost: number) => {
+  const buy = (n: number, cost: number, tier: PackTier) => {
     if (!spendRep(cost)) { play("lose"); return; }
-    addShopPacks(n);
+    addShopPacks(n, tier);
     play("win");
     setBalance(repBalance(loadProfile()));
     setDone(`¡Listo! ${n === 1 ? "Te llevaste 1 sobre" : `Te llevaste ${n} sobres`}. Abrilos en el álbum.`);
@@ -69,12 +72,12 @@ export function Shop() {
       <p className="muted small">Cada sobre trae {SHOP_PACK_SIZE} figuritas del álbum vigente, con chances de estrellas y leyendas.</p>
       <div className="shop-grid">
         {PACKS.map((p) => (
-          <div key={p.n} className={`shop-item ${p.tag ? "promo" : ""}`}>
+          <div key={`${p.tier}${p.n}`} className={`shop-item t-${p.tier} ${p.tag ? "promo" : ""}`}>
             {p.tag && <span className="shop-tag">{p.tag}</span>}
-            <div className="shop-packs" aria-hidden>{Array.from({ length: Math.min(p.n, 4) }, (_, i) => <span key={i} className="shop-pack" style={{ transform: `rotate(${(i - (Math.min(p.n, 4) - 1) / 2) * 9}deg) translateY(${Math.abs(i - (Math.min(p.n, 4) - 1) / 2) * 4}px)` }}><GameIcon id="sobre" size={30} /></span>)}</div>
-            <b className="shop-name">{p.n === 1 ? "1 sobre" : `${p.n} sobres`}</b>
-            <span className="muted small">{p.n * SHOP_PACK_SIZE} figuritas</span>
-            <button className="btn btn-primary" disabled={balance === null || balance < p.cost} onClick={() => buy(p.n, p.cost)}>{p.cost} de reputación</button>
+            <div className="shop-packs" aria-hidden>{Array.from({ length: Math.min(p.n, 3) }, (_, i) => <span key={i} className="shop-pack3" style={{ transform: `rotate(${(i - (Math.min(p.n, 3) - 1) / 2) * 10}deg)` }}><PackArt tier={p.tier} size={0.5} /></span>)}</div>
+            <b className="shop-name">{p.n === 1 ? PACK_INFO[p.tier].name : `${p.n} sobres ${p.tier === "clasico" ? "clásicos" : ""}`}</b>
+            <span className="muted small">{p.tier === "clasico" ? `${p.n * SHOP_PACK_SIZE} figuritas` : PACK_INFO[p.tier].promise}</span>
+            <button className="btn btn-primary" disabled={balance === null || balance < p.cost} onClick={() => buy(p.n, p.cost, p.tier)}>{p.cost} de reputación</button>
           </div>
         ))}
         <div className={`shop-item ${adsEnabled ? "" : "soon"}`}>
