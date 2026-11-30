@@ -8,8 +8,9 @@
  */
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Acepta la dirección del proyecto aunque la hayan copiado de "Data API" (con /rest/v1 al final).
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/(rest|auth)\/v1\/?$/, "").replace(/\/+$/, "");
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 export const cloudEnabled = !!(URL && KEY);
 const PREFIX = "primera:v1:";
 /** Claves que no se sincronizan (preferencias del dispositivo). */

@@ -34,7 +34,7 @@ const payload = JSON.stringify({
 
 webpush.setVapidDetails("https://futbol-de1era.vercel.app", VAPID_PUBLIC, VAPID_PRIVATE_KEY);
 const headers = { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` };
-const base = SUPABASE_URL.replace(/\/$/, "");
+const base = SUPABASE_URL.trim().replace(/\/(rest|auth)\/v1\/?$/, "").replace(/\/+$/, "");
 
 let subs = [], from = 0;
 for (;;) {

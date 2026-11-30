@@ -10,6 +10,11 @@ on:
         description: "Cuántos clips"
         type: number
         default: 3
+      formato:
+        description: "Formato (mezcla = uno de cada, rotando)"
+        type: choice
+        options: [mezcla, tray, quien, ordenar, vale]
+        default: mezcla
       voz:
         description: "Voz"
         type: choice
@@ -38,7 +43,7 @@ jobs:
       - name: Generar
         run: |
           (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
-          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --out clips
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} --out clips
       - uses: actions/upload-artifact@v4
         with:
           name: clips
