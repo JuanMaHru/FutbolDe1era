@@ -14,10 +14,14 @@ export function read<T>(key: string, fallback: T): T {
 export function write<T>(key: string, value: T): void {
   try {
     window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    // Aviso para el guardado en la nube (si hay cuenta); ver src/components/Account.tsx.
+    window.dispatchEvent(new Event(WRITE_EVENT));
   } catch {
     /* sin almacenamiento: el juego sigue funcionando en memoria */
   }
 }
+
+export const WRITE_EVENT = "primera:write";
 
 /** Evento para que el header y otras vistas se enteren de cambios de perfil. */
 export const PROFILE_EVENT = "primera:profile";

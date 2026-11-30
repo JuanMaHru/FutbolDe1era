@@ -1,5 +1,6 @@
 "use client";
 import { GameIcon } from "./GameIcon";
+import { AccountCard } from "./Account";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CLUBS } from "@/lib/clubs";
@@ -82,6 +83,7 @@ export function Perfil() {
 
   return (
     <>
+      <AccountCard />
       <section className="card pf-head">
         <button className="pf-avatar" onClick={() => file.current?.click()} aria-label="Cambiar foto">
           {extra.photo ? <img src={extra.photo} alt="" /> : <span>{initials}</span>}
