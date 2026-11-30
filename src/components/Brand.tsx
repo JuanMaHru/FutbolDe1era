@@ -3,7 +3,20 @@
  * Va en línea (no <img>) para que el texto use Barlow Condensed cargada en la página.
  * No se tiñe con el tema del club: siempre azul noche, verde cancha y blanco humo.
  */
-import { useId } from "react";
+"use client";
+import { useId, useState } from "react";
+import { SITE_URL } from "@/lib/site";
+
+/** Archivos recortados de la lámina de marca (public/brand/*.png, sin fondo, para fondo oscuro). */
+const PNG = (f: string) => `${process.env.NEXT_PUBLIC_STANDALONE === "1" ? SITE_URL : ""}/brand/${f}.png`;
+const RATIO = { imagotipo: 641 / 164, isotipo: 314 / 239, logotipo: 485 / 213, isologo: 343 / 338 };
+function BrandImg({ file, height, fallback }: { file: keyof typeof RATIO; height: number; fallback: React.ReactNode }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <>{fallback}</>;
+  return <img src={PNG(file)} alt="Fútbol de Primera" height={height} width={Math.round(height * RATIO[file])} className={`brand-img brand-${file}`} draggable={false} onError={() => setBad(true)} />;
+}
+/** Isologo (escudo). */
+export const BrandBadge = ({ size = 120 }: { size?: number }) => <BrandImg file="isologo" height={size} fallback={null} />;
 
 const NAVY = "#0B1D3A", GREEN = "#22D169", WHITE = "#F4F7FA";
 const FONT = "'Barlow Condensed', Impact, 'Arial Narrow', sans-serif";
@@ -38,6 +51,10 @@ function Symbol({ ink, bg, ball = true }: { ink: string; bg: string; ball?: bool
 
 /** Isotipo. `dark` = sobre fondo oscuro. */
 export function BrandSymbol({ size = 36, dark = true }: { size?: number; dark?: boolean }) {
+  if (dark) return <BrandImg file="isotipo" height={Math.round(size * 240 / 266)} fallback={<SymbolSvg size={size} dark />} />;
+  return <SymbolSvg size={size} dark={dark} />;
+}
+function SymbolSvg({ size = 36, dark = true }: { size?: number; dark?: boolean }) {
   return (
     <svg width={size} height={size * 240 / 266} viewBox="62 10 266 240" role="img" aria-label="Fútbol de Primera" className="brand-symbol">
       <Symbol ink={dark ? WHITE : NAVY} bg={dark ? NAVY : WHITE} />
@@ -47,6 +64,10 @@ export function BrandSymbol({ size = 36, dark = true }: { size?: number; dark?: 
 
 /** Imagotipo: símbolo + barra + nombre. `dark` = sobre fondo oscuro (versión clara). */
 export function BrandLogo({ height = 40, dark = true }: { height?: number; dark?: boolean }) {
+  if (dark) return <BrandImg file="imagotipo" height={height} fallback={<LogoSvg height={height} dark />} />;
+  return <LogoSvg height={height} dark={dark} />;
+}
+function LogoSvg({ height = 40, dark = true }: { height?: number; dark?: boolean }) {
   const ink = dark ? WHITE : NAVY, bg = dark ? NAVY : WHITE;
   return (
     <svg height={height} viewBox="10 10 710 245" role="img" aria-label="Fútbol de Primera" className="brand-logo">
