@@ -19,6 +19,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tools/trophies/out
+          git add -f tools/trophies/out
           git commit -m "Fotos de trofeos procesadas" || echo "sin cambios"
           git push origin HEAD:trofeos-fotos
