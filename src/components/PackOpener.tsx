@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { PACK_INFO, SHOP_PACK_SIZE, type PackTier, type Sticker as S } from "@/lib/album";
 import { play } from "@/lib/sound";
 import { BrandSymbol } from "./Brand";
@@ -59,7 +60,8 @@ export function PackOpener({ got, fresh, tier, edition, onPasteNew, onClose, mor
   };
   const newCount = fresh.filter(Boolean).length;
 
-  return (
+  // Se dibuja directo en <body>: así ningún contenedor de la página lo puede recortar ni correr.
+  return createPortal(
     <div className={`opener t-${tier}`} role="dialog" aria-label="Abriendo un sobre">
       <Confetti fire={confetti} colors={cur?.rarity === "leyenda" ? ["#b388ff", "#ffd54f", "#80deea"] : ["#f5c542", "#fff4c2", "#c9971c"]} />
       <button className="opener-x" onClick={onClose} aria-label="Cerrar">✕</button>
@@ -103,6 +105,7 @@ export function PackOpener({ got, fresh, tier, edition, onPasteNew, onClose, mor
           </div>
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
