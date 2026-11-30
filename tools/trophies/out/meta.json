@@ -1,0 +1,485 @@
+{
+ "liga-profesional-0": {
+  "key": "Liga Profesional",
+  "title": "LigaProfesionalArg.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:LigaProfesionalArg.png"
+ },
+ "liga-profesional-1": {
+  "key": "Liga Profesional",
+  "title": "CopaLPF.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:CopaLPF.png"
+ },
+ "liga-profesional-2": {
+  "key": "Liga Profesional",
+  "title": "LPFLiga26.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:LPFLiga26.png"
+ },
+ "supercopa-argentina-0": {
+  "key": "Supercopa Argentina",
+  "title": "Supercopa Argentina 2012-16.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:Supercopa_Argentina_2012-16.png"
+ },
+ "supercopa-argentina-1": {
+  "key": "Supercopa Argentina",
+  "title": "SupercopaArgentina24-.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:SupercopaArgentina24-.png"
+ },
+ "primera-nacional-0": {
+  "key": "Primera Nacional",
+  "title": "CampeonatoNacional.png",
+  "license": "CC0",
+  "artist": "LCont5",
+  "source": "https://commons.wikimedia.org/wiki/File:CampeonatoNacional.png"
+ },
+ "premier-league-0": {
+  "key": "Premier League",
+  "title": "Premier League Trophy at Manchester's National Football Museum (Ank Kumar) 02.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ank Kumar",
+  "source": "https://commons.wikimedia.org/wiki/File:Premier_League_Trophy_at_Manchester%27s_National_Football_Museum_(Ank_Kumar)_02.jpg"
+ },
+ "premier-league-1": {
+  "key": "Premier League",
+  "title": "Trophée Premier League 13-14.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Espandero",
+  "source": "https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_Premier_League_13-14.jpg"
+ },
+ "fa-cup-0": {
+  "key": "FA Cup",
+  "title": "The FA Cup Trophy.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Carlos yo",
+  "source": "https://commons.wikimedia.org/wiki/File:The_FA_Cup_Trophy.jpg"
+ },
+ "fa-cup-1": {
+  "key": "FA Cup",
+  "title": "FA Cup.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "",
+  "source": "https://commons.wikimedia.org/wiki/File:FA_Cup.jpg"
+ },
+ "fa-cup-2": {
+  "key": "FA Cup",
+  "title": "Trophy of FA Cup 01515.JPG",
+  "license": "Public domain",
+  "artist": "Carlos yo",
+  "source": "https://commons.wikimedia.org/wiki/File:Trophy_of_FA_Cup_01515.JPG"
+ },
+ "community-shield-0": {
+  "key": "Community Shield",
+  "title": "FA Community Shield.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Seth Whales",
+  "source": "https://commons.wikimedia.org/wiki/File:FA_Community_Shield.JPG"
+ },
+ "community-shield-1": {
+  "key": "Community Shield",
+  "title": "CommunityShield10.png",
+  "license": "CC BY-SA 2.5",
+  "artist": "Riccardo de Conciliis",
+  "source": "https://commons.wikimedia.org/wiki/File:CommunityShield10.png"
+ },
+ "laliga-0": {
+  "key": "LaLiga",
+  "title": "Trofeo de La Liga 9900.jpg",
+  "license": "CC0",
+  "artist": "Lisímaco de Egipto",
+  "source": "https://commons.wikimedia.org/wiki/File:Trofeo_de_La_Liga_9900.jpg"
+ },
+ "copa-del-rey-0": {
+  "key": "Copa del Rey",
+  "title": "Copa del Rey (adjusted).png",
+  "license": "CC BY-SA 2.5",
+  "artist": "Coppadelre.png: Original uploader was Riccardo de conciliis at it.wikipedia\nderivative work: Ottobdn (talk)",
+  "source": "https://commons.wikimedia.org/wiki/File:Copa_del_Rey_(adjusted).png"
+ },
+ "supercopa-de-espana-0": {
+  "key": "Supercopa de España",
+  "title": "RFEF - Supercopa de España 10.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Teoamez",
+  "source": "https://commons.wikimedia.org/wiki/File:RFEF_-_Supercopa_de_Espa%C3%B1a_10.png"
+ },
+ "supercopa-de-espana-1": {
+  "key": "Supercopa de España",
+  "title": "SupercopaEspaña.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "LIBRE CONOCIMIENTO",
+  "source": "https://commons.wikimedia.org/wiki/File:SupercopaEspa%C3%B1a.png"
+ },
+ "supercopa-de-espana-2": {
+  "key": "Supercopa de España",
+  "title": "SupercopaEspañola.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "LIBRE CONOCIMIENTO",
+  "source": "https://commons.wikimedia.org/wiki/File:SupercopaEspa%C3%B1ola.png"
+ },
+ "serie-a-0": {
+  "key": "Serie A",
+  "title": "Coppa Campioni d’Italia.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "RichiWarrior05",
+  "source": "https://commons.wikimedia.org/wiki/File:Coppa_Campioni_d%E2%80%99Italia.jpg"
+ },
+ "serie-a-1": {
+  "key": "Serie A",
+  "title": "Coppa Campioni d'Italia (Serie A).png",
+  "license": "CC BY-SA 4.0",
+  "artist": "ForzaJuve2019",
+  "source": "https://commons.wikimedia.org/wiki/File:Coppa_Campioni_d%27Italia_(Serie_A).png"
+ },
+ "coppa-italia-0": {
+  "key": "Coppa Italia",
+  "title": "Coppa Italia trophy icon.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "RichiWarrior05",
+  "source": "https://commons.wikimedia.org/wiki/File:Coppa_Italia_trophy_icon.jpg"
+ },
+ "bundesliga-0": {
+  "key": "Bundesliga",
+  "title": "Frankfurter Buchmesse 2015 - Meisterschale (cropped).JPG",
+  "license": "CC BY 3.0",
+  "artist": "JCS",
+  "source": "https://commons.wikimedia.org/wiki/File:Frankfurter_Buchmesse_2015_-_Meisterschale_(cropped).JPG"
+ },
+ "bundesliga-1": {
+  "key": "Bundesliga",
+  "title": "Trophy of Fußball-Bundesliga in Singapore, 2023.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Pangalau",
+  "source": "https://commons.wikimedia.org/wiki/File:Trophy_of_Fu%C3%9Fball-Bundesliga_in_Singapore,_2023.jpg"
+ },
+ "dfb-pokal-0": {
+  "key": "DFB-Pokal",
+  "title": "DFB Pokal Trophy.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "MacMoreno",
+  "source": "https://commons.wikimedia.org/wiki/File:DFB_Pokal_Trophy.png"
+ },
+ "dfb-pokal-1": {
+  "key": "DFB-Pokal",
+  "title": "Frankfurt, Grüneburgweg 81, DFB-Pokal.jpg",
+  "license": "CC0",
+  "artist": "Karsten Ratzke",
+  "source": "https://commons.wikimedia.org/wiki/File:Frankfurt,_Gr%C3%BCneburgweg_81,_DFB-Pokal.jpg"
+ },
+ "supercopa-de-alemania-0": {
+  "key": "Supercopa de Alemania",
+  "title": "Replik des DFL Supercup, FC Bayern Erlebniswelt.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Ranofuchs",
+  "source": "https://commons.wikimedia.org/wiki/File:Replik_des_DFL_Supercup,_FC_Bayern_Erlebniswelt.jpg"
+ },
+ "supercopa-de-alemania-1": {
+  "key": "Supercopa de Alemania",
+  "title": "DFLSupercupTrofeo.png",
+  "license": "Public domain",
+  "artist": "DFL-Supercup",
+  "source": "https://commons.wikimedia.org/wiki/File:DFLSupercupTrofeo.png"
+ },
+ "coupe-de-france-0": {
+  "key": "Coupe de France",
+  "title": "Coupe des Mousquetaires (cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Chabe01\nderivative work: Kacir",
+  "source": "https://commons.wikimedia.org/wiki/File:Coupe_des_Mousquetaires_(cropped).jpg"
+ },
+ "trophee-des-champions-0": {
+  "key": "Trophée des Champions",
+  "title": "Trophée des champions.jpeg",
+  "license": "CC BY 2.0",
+  "artist": "Olympique_de_Marseille_2011.jpeg: mustapha_ennaimi\nderivative work: Traleni (talk)",
+  "source": "https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_des_champions.jpeg"
+ },
+ "primeira-liga-0": {
+  "key": "Primeira Liga",
+  "title": "TrofeuPrimeiraLiga2016.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Guigoma",
+  "source": "https://commons.wikimedia.org/wiki/File:TrofeuPrimeiraLiga2016.png"
+ },
+ "primeira-liga-1": {
+  "key": "Primeira Liga",
+  "title": "TrofeuPrimeiraLiga2017.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Guigoma",
+  "source": "https://commons.wikimedia.org/wiki/File:TrofeuPrimeiraLiga2017.png"
+ },
+ "supertaca-0": {
+  "key": "Supertaça",
+  "title": "Troféu da Supertaça Cândido de Oliveira 2007-08 no Museu Sporting.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Threeohsix",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_da_Superta%C3%A7a_C%C3%A2ndido_de_Oliveira_2007-08_no_Museu_Sporting.jpg"
+ },
+ "eredivisie-0": {
+  "key": "Eredivisie",
+  "title": "Landskampioen Schaal.png",
+  "license": "CC BY-SA 3.0",
+  "artist": "Forzaruvo94",
+  "source": "https://commons.wikimedia.org/wiki/File:Landskampioen_Schaal.png"
+ },
+ "brasileirao-0": {
+  "key": "Brasileirão",
+  "title": "Troféu Campeonato Brasileiro 2024.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Phill ad",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_Campeonato_Brasileiro_2024.jpg"
+ },
+ "brasileirao-1": {
+  "key": "Brasileirão",
+  "title": "Troféu do Campeonato Brasileiro de 2019.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Humates1996",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_do_Campeonato_Brasileiro_de_2019.jpg"
+ },
+ "copa-do-brasil-0": {
+  "key": "Copa do Brasil",
+  "title": "Troféu Copa do Brasil 2013 CR Flamengo.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Humates1996",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_Copa_do_Brasil_2013_CR_Flamengo.jpg"
+ },
+ "copa-do-brasil-1": {
+  "key": "Copa do Brasil",
+  "title": "Copa do Brasil 2010 Troféu.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Lucs1994",
+  "source": "https://commons.wikimedia.org/wiki/File:Copa_do_Brasil_2010_Trof%C3%A9u.jpg"
+ },
+ "supercopa-do-brasil-0": {
+  "key": "Supercopa do Brasil",
+  "title": "SupercopaRei2025-.png",
+  "license": "CC BY 4.0",
+  "artist": "Gmttos",
+  "source": "https://commons.wikimedia.org/wiki/File:SupercopaRei2025-.png"
+ },
+ "supercopa-do-brasil-1": {
+  "key": "Supercopa do Brasil",
+  "title": "SupercopadoBrasil2020-.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Guigoma",
+  "source": "https://commons.wikimedia.org/wiki/File:SupercopadoBrasil2020-.png"
+ },
+ "liga-uruguaya-0": {
+  "key": "Liga Uruguaya",
+  "title": "Silueta trofeo Campeonato Uruguayo.png",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Silueta_trofeo_Campeonato_Uruguayo.png"
+ },
+ "copa-auf-uruguay-0": {
+  "key": "Copa AUF Uruguay",
+  "title": "Silueta trofeo Copa AUF Uruguay.png",
+  "license": "CC0",
+  "artist": "Juanchocarbonero",
+  "source": "https://commons.wikimedia.org/wiki/File:Silueta_trofeo_Copa_AUF_Uruguay.png"
+ },
+ "liga-mx-0": {
+  "key": "Liga MX",
+  "title": "Liga MX trophy.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Cementeɾo",
+  "source": "https://commons.wikimedia.org/wiki/File:Liga_MX_trophy.png"
+ },
+ "liga-mx-1": {
+  "key": "Liga MX",
+  "title": "TrofeoLigaMX.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Kikimafer",
+  "source": "https://commons.wikimedia.org/wiki/File:TrofeoLigaMX.jpg"
+ },
+ "leagues-cup-0": {
+  "key": "Leagues Cup",
+  "title": "Leagues Cup Trophy.png",
+  "license": "Public domain",
+  "artist": "Gemini",
+  "source": "https://commons.wikimedia.org/wiki/File:Leagues_Cup_Trophy.png"
+ },
+ "supporters-0": {
+  "key": "Supporters",
+  "title": "Milanovic supporters shield (cropped).jpg",
+  "license": "CC BY 4.0",
+  "artist": "Robin Glover",
+  "source": "https://commons.wikimedia.org/wiki/File:Milanovic_supporters_shield_(cropped).jpg"
+ },
+ "king-s-cup-0": {
+  "key": "King's Cup",
+  "title": "King's Cup (Saudi Arabia), 2023.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Saudi Press Agency (SPA)",
+  "source": "https://commons.wikimedia.org/wiki/File:King%27s_Cup_(Saudi_Arabia),_2023.jpg"
+ },
+ "champions-league-0": {
+  "key": "Champions League",
+  "title": "2005 European Champion Clubs' Cup (cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Jprw",
+  "source": "https://commons.wikimedia.org/wiki/File:2005_European_Champion_Clubs%27_Cup_(cropped).jpg"
+ },
+ "champions-league-1": {
+  "key": "Champions League",
+  "title": "2005 Champions League trophy in Anfield museum.jpg",
+  "license": "CC0",
+  "artist": "Jprw",
+  "source": "https://commons.wikimedia.org/wiki/File:2005_Champions_League_trophy_in_Anfield_museum.jpg"
+ },
+ "champions-league-2": {
+  "key": "Champions League",
+  "title": "Champions league trophy.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Melon5541",
+  "source": "https://commons.wikimedia.org/wiki/File:Champions_league_trophy.jpg"
+ },
+ "conference-league-0": {
+  "key": "Conference League",
+  "title": "UEFA Europa Conference League Trophy.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Totti",
+  "source": "https://commons.wikimedia.org/wiki/File:UEFA_Europa_Conference_League_Trophy.jpg"
+ },
+ "supercopa-de-europa-0": {
+  "key": "Supercopa de Europa",
+  "title": "UEFA - Super Cup.png",
+  "license": "CC BY-SA 3.0",
+  "artist": "Brgesto",
+  "source": "https://commons.wikimedia.org/wiki/File:UEFA_-_Super_Cup.png"
+ },
+ "supercopa-de-europa-1": {
+  "key": "Supercopa de Europa",
+  "title": "2015 UEFA Super Cup 54 (cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Bandideux",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_UEFA_Super_Cup_54_(cropped).jpg"
+ },
+ "copa-libertadores-0": {
+  "key": "Copa Libertadores",
+  "title": "Troféu da Copa Libertadores da América de 2023.jpg",
+  "license": "CC0",
+  "artist": "Alexandre M. B. Berwanger",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_da_Copa_Libertadores_da_Am%C3%A9rica_de_2023.jpg"
+ },
+ "copa-libertadores-1": {
+  "key": "Copa Libertadores",
+  "title": "Troféu Copa Libertadores 2019.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Humates1996",
+  "source": "https://commons.wikimedia.org/wiki/File:Trof%C3%A9u_Copa_Libertadores_2019.jpg"
+ },
+ "copa-sudamericana-0": {
+  "key": "Copa Sudamericana",
+  "title": "Camiseta y trofeo de la Copa Sudamericana 2013, expuestos en el Museo Granate, del Club Atlético Lanús.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ulises Icardi",
+  "source": "https://commons.wikimedia.org/wiki/File:Camiseta_y_trofeo_de_la_Copa_Sudamericana_2013,_expuestos_en_el_Museo_Granate,_del_Club_Atl%C3%A9tico_Lan%C3%BAs.jpg"
+ },
+ "afc-champions-league-0": {
+  "key": "AFC Champions League",
+  "title": "AFC Champions League trophy.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Mehdi Bolourian",
+  "source": "https://commons.wikimedia.org/wiki/File:AFC_Champions_League_trophy.jpg"
+ },
+ "mundial-de-clubes-0": {
+  "key": "Mundial de Clubes",
+  "title": "2000 FIFA Club World Championship Trophy.png",
+  "license": "Public domain",
+  "artist": "Gaty3000",
+  "source": "https://commons.wikimedia.org/wiki/File:2000_FIFA_Club_World_Championship_Trophy.png"
+ },
+ "mundial-de-clubes-1": {
+  "key": "Mundial de Clubes",
+  "title": "Thiago Silva with Club World Cup Trophy 2022.jpg",
+  "license": "CC BY 4.0",
+  "artist": "محمد امین انصاری",
+  "source": "https://commons.wikimedia.org/wiki/File:Thiago_Silva_with_Club_World_Cup_Trophy_2022.jpg"
+ },
+ "copa-intercontinental-0": {
+  "key": "Copa Intercontinental",
+  "title": "IC Trophy 2024.png",
+  "license": "Public domain",
+  "artist": "RS1974",
+  "source": "https://commons.wikimedia.org/wiki/File:IC_Trophy_2024.png"
+ },
+ "mundial-0": {
+  "key": "Mundial",
+  "title": "FIFA World Cup Trophy (Ank Kumar, Infosys Limited) 03.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ank Kumar",
+  "source": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_(Ank_Kumar,_Infosys_Limited)_03.jpg"
+ },
+ "mundial-1": {
+  "key": "Mundial",
+  "title": "FIFA World Cup Trophy (Ank Kumar, Infosys Limited) 02.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ank Kumar",
+  "source": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_(Ank_Kumar,_Infosys_Limited)_02.jpg"
+ },
+ "copa-america-0": {
+  "key": "Copa América",
+  "title": "Copa América de Fútbol.png",
+  "license": "Public domain",
+  "artist": "Casa Escasany de Buenos Aires (trophy)  Hazaña17 (photo)",
+  "source": "https://commons.wikimedia.org/wiki/File:Copa_Am%C3%A9rica_de_F%C3%BAtbol.png"
+ },
+ "copa-america-1": {
+  "key": "Copa América",
+  "title": "Copa america centenario clean.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Original photo (2016-05-16): Delta Airlines  Derivative work: Fernando Martello",
+  "source": "https://commons.wikimedia.org/wiki/File:Copa_america_centenario_clean.jpg"
+ },
+ "eurocopa-0": {
+  "key": "Eurocopa",
+  "title": "Coupe Henri Delaunay 2017.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Кирилл Венедиктов",
+  "source": "https://commons.wikimedia.org/wiki/File:Coupe_Henri_Delaunay_2017.jpg"
+ },
+ "eurocopa-1": {
+  "key": "Eurocopa",
+  "title": "UEFA Euro 2020 Trophy (cropped).jpg",
+  "license": "Attribution",
+  "artist": "Presidenza della Repubblica",
+  "source": "https://commons.wikimedia.org/wiki/File:UEFA_Euro_2020_Trophy_(cropped).jpg"
+ },
+ "balon-de-oro-0": {
+  "key": "Balón de Oro",
+  "title": "Cristiano Ronaldo's 2008 Ballon d'Or trophy, Real Madrid Museum, Santiago Bernabéu, Madrid, Spain (Ank Kumar, Infosys Limited) 02.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ank Kumar",
+  "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo%27s_2008_Ballon_d%27Or_trophy,_Real_Madrid_Museum,_Santiago_Bernab%C3%A9u,_Madrid,_Spain_(Ank_Kumar,_Infosys_Limited)_02.jpg"
+ },
+ "balon-de-oro-1": {
+  "key": "Balón de Oro",
+  "title": "Zinedine Zidane's 1998 Ballon d'Or trophy, Real Madrid Museum, Santiago Bernabéu, Madrid, Spain (Ank Kumar, Infosys Limited) 04.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Ank Kumar",
+  "source": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane%27s_1998_Ballon_d%27Or_trophy,_Real_Madrid_Museum,_Santiago_Bernab%C3%A9u,_Madrid,_Spain_(Ank_Kumar,_Infosys_Limited)_04.jpg"
+ },
+ "bota-de-oro-0": {
+  "key": "Bota de Oro",
+  "title": "Bota de Oro.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Juan Díaz Peinado 2",
+  "source": "https://commons.wikimedia.org/wiki/File:Bota_de_Oro.jpg"
+ },
+ "bota-de-oro-1": {
+  "key": "Bota de Oro",
+  "title": "2011 ESM European Golden Shoe Award CR7 Museum.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Tkotw12",
+  "source": "https://commons.wikimedia.org/wiki/File:2011_ESM_European_Golden_Shoe_Award_CR7_Museum.jpg"
+ }
+}
