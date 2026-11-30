@@ -42,6 +42,8 @@ type Status = "new" | "playing" | "won" | "lost";
 const statusOf = (d: BaseState): Status =>
   d.done ? (d.won ? "won" : "lost") : (d.guesses?.length ?? 0) > 0 || d.summary ? "playing" : "new";
 
+const ST_LABEL: Record<Exclude<Status, "new">, string> = { won: "✓ Completado", lost: "✗ Perdido", playing: "⏳ En juego" };
+
 export function HomeCards() {
   const [state, setState] = useState<Record<string, { daily: BaseState; streak: number }> | null>(null);
   const [key, setKey] = useState("");
@@ -84,19 +86,25 @@ export function HomeCards() {
       <h2 className="section-title">{t("home.pick")}</h2>
       <div className="modes">
         {MODES.map((m, i) => {
+          // Estado del día (mismo que la lista de arriba) para las tarjetas de juegos diarios.
+          const g = DAILY.find((d) => d.path === m.href);
+          const ds = g ? state?.[g.id] : undefined;
+          const st = ds ? statusOf(ds.daily) : null;
+          const done = st === "won" || st === "lost";
           const inner = (
             <>
-              {m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
+              {st && st !== "new" ? <span className={`mode-badge mode-st chip-${st}`}>{ST_LABEL[st]}</span>
+                : m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
               <div className="mode-art"><ModeArt mode={m.id} /></div>
               <div className="mode-foot">
-                <span className="mode-cta">{m.href ? "Jugar" : t("badge.soon")}</span>
+                <span className="mode-cta">{!m.href ? t("badge.soon") : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
                 <span className="mode-name">{t(`mode.${m.id}` as TKey)}</span>
                 <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
               </div>
             </>
           );
           return m.href ? (
-            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" ? "mode-featured" : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
+            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
               {inner}
             </Link>
           ) : (

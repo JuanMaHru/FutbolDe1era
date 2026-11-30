@@ -1180,3 +1180,14 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .fw-min { margin: 0 0 6px; font-weight: 800; }
 .fw-gestures { display: grid; gap: 8px; }
 .fw-scene p { font-size: 15.5px; line-height: 1.45; }
+
+/* Estado del día en las tarjetas de modos */
+.mode-badge.mode-st { text-transform: none; letter-spacing: 0; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.mode-badge.chip-lost { background: #5a2a24; color: #ffd2ca; }
+.mode-won { border-color: color-mix(in srgb, var(--hit) 70%, transparent); }
+.mode-won .mode-art, .mode-lost .mode-art { filter: saturate(.35) brightness(.8); }
+.mode-lost { border-color: rgba(224,108,90,.55); }
+.mode-lost .mode-cta { color: #f2a598; }
+.mode-won .mode-cta { color: var(--hit); }
+.mode-playing { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.mode-playing .mode-cta { color: var(--accent); }
