@@ -10,6 +10,7 @@ import {
   nationalRival, nationalTournament, strengthOf, CLUBS_W, type Round,
 } from "./world";
 import { idealNumber, pickEvent, type Effect } from "./events";
+import { checkRecords, compKey, recordById, recordValue, type RecordNews } from "./records";
 import { seasonAwards, ballonDor } from "./awards";
 
 export type Role = "ARQ" | "DEF" | "MED" | "DEL";
@@ -168,6 +169,17 @@ export interface CareerState {
   playAll?: boolean;
   /** Firmaste con un representante (evento): la oferta extra cuesta menos. */
   agent?: boolean;
+  /** Goles de la temporada por competencia (para los récords históricos). */
+  compGoals?: Record<string, number>;
+  /** Récords rotos ("ucl:2027") y avisos de "estás cerca" ya mostrados. */
+  records?: string[];
+  recordWarn?: string[];
+  /** Récord para contar en el próximo evento. */
+  recordEvt?: RecordNews;
+  /** Tu mejor marca en cada récord que rompiste (pasa a ser el récord a superar). */
+  recordBest?: Record<string, { goals: number; year: number }>;
+  /** Gala de premios del año (Balón de Oro y Golden Boy): puesto 1-3. */
+  gala?: { year: number; ballon?: { rank: number }; golden?: { rank: number }; seen?: boolean };
   /** Últimas ejecuciones en cada pelota parada (los arqueros te estudian). */
   shots?: Record<string, string[]>;
   lastKinds: MomentKind[];
@@ -355,7 +367,7 @@ const nextId = (s: CareerState) => Math.max(FX_ID, ...s.fixtures.map((f) => f.id
 
 /** Arma la temporada: tablas, fechas de liga y huecos para copas. */
 function buildSeason(s0: CareerState, intl: string | undefined, rand: () => number, qual: string[] = []): CareerState {
-  const s: CareerState = { ...s0, tables: [], fixtures: [], idx: 0, stats: emptyStats(), lstats: emptyStats(), autoLog: [], seasonHighlights: [] };
+  const s: CareerState = { ...s0, tables: [], fixtures: [], idx: 0, stats: emptyStats(), lstats: emptyStats(), autoLog: [], seasonHighlights: [], compGoals: {} };
   s.comp = { cupAlive: true, cupRound: 0, cupFaced: [], intl, intlAlive: !!intl, intlStage: 0, intlFaced: [], intlPts: 0, poAlive: false, poFaced: [], tourn: 0, champions: [] };
   const lg = leagueOfState(s);
   const clubs = clubsInLeague(lg.id, s.leagueOverride).map((c) => c.name);
@@ -837,11 +849,15 @@ export function applyResult(s0: CareerState, idx: number, res: MatchResult, rand
   s.autoLog = auto;
   // En Completo, entre partidos comunes no siempre hay un evento (si no, sería uno por partido).
   const nxt = nextFixture(s);
-  if (s.playAll && nxt && !nxt.fx.key && rand() > 0.35) { s.phase = "match"; s.pendingEvent = undefined; return s; }
+  const recEvt = recordEventId(s);
+  if (s.playAll && nxt && !nxt.fx.key && !recEvt && rand() > 0.35) { s.phase = "match"; s.pendingEvent = undefined; return s; }
   s.phase = "event";
-  s.pendingEvent = pickEvent(s, rand);
+  s.pendingEvent = recEvt ?? pickEvent(s, rand);
   return s;
 }
+
+/** Si hay un récord para contar (cerca o roto), ese es el próximo evento. */
+const recordEventId = (s: CareerState) => (s.recordEvt ? (s.recordEvt.kind === "broken" ? "record-roto" : "record-cerca") : undefined);
 
 export function fxLine(fx: Fixture, r: { gf: number; ga: number; pens?: [number, number]; goals: number; played: boolean }) {
   const res = won(r) ? "G" : r.gf === r.ga && !r.pens ? "E" : "P";
@@ -884,6 +900,36 @@ export function applyOne(s0: CareerState, idx: number, res: MatchResult, rand: (
     s.fame = clamp(s.fame + (Math.max(0, res.rating - 7) * weight + res.goals * 0.25 * weight * (strengthOf(fx.rival) / 75)) * (fx.key ? 0.6 : 0.25));
     if (national && !isClubWC(s)) s.natGoals += res.goals;
   } else s.confidence = clamp(s.confidence - 1);
+  // Goles por competencia y récords históricos.
+  if (res.played && res.goals) {
+    const key = fx.kind === "league" || fx.kind === "playoff" ? leagueOfState(s).name : compKey(fx.comp);
+    s.compGoals = { ...(s.compGoals ?? {}), [key]: (s.compGoals?.[key] ?? 0) + res.goals };
+    const rec = checkRecords(s0, s);
+    // Si ya rompiste el récord este año, cada gol nuevo agranda tu marca.
+    for (const t of s.records ?? []) {
+      const [id, y] = t.split(":");
+      const r0 = recordById(id);
+      if (r0 && Number(y) === currentYear(s)) {
+        const v = recordValue(s, r0);
+        if (v > (s.recordBest?.[id]?.goals ?? 0) || (s.recordBest?.[id]?.year === currentYear(s) && v > s.recordBest[id].goals)) s.recordBest = { ...(s.recordBest ?? {}), [id]: { goals: v, year: currentYear(s) } };
+      }
+    }
+    const r = rec && recordById(rec.id);
+    if (rec && r) {
+      const tag = `${r.id}:${currentYear(s)}`;
+      if (rec.kind === "broken") {
+        s.records = [...(s.records ?? []), tag];
+        s.recordBest = { ...(s.recordBest ?? {}), [r.id]: { goals: rec.goals, year: currentYear(s) } };
+        s.fame = clamp(s.fame + 8);
+        hl(s, `📜 Récord histórico: ${rec.goals} goles en ${r.where} (superaste a ${rec.prevHolder})`);
+        s.log.unshift(`📜 ¡RÉCORD HISTÓRICO! ${rec.goals} goles en ${r.where}.`);
+        s.recordEvt = rec;
+      } else {
+        s.recordWarn = [...(s.recordWarn ?? []), tag];
+        if (s.recordEvt?.kind !== "broken") s.recordEvt = rec;
+      }
+    }
+  }
   if (!national) s.money += s.salary;
   if (fx.key) s.boost = 0;
   if (!res.played) { if (s.injury > 0) s.injury--; else if (s.suspension > 0) s.suspension--; }
@@ -930,7 +976,7 @@ export function applyOne(s0: CareerState, idx: number, res: MatchResult, rand: (
     const used = nat.fixtures.map((f) => f.rival).filter(Boolean);
     if (!nx.rival) nat.fixtures[nat.idx] = { ...nx, rival: cwc ? clubWorldRival(s, used, rand, nx.final ? 5 : nx.stage.startsWith("Semi") ? 8 : 16) : nationalRival(s.nationality, nat.name, used, rand) };
     s.phase = "event";
-    s.pendingEvent = pickEvent(s, rand);
+    s.pendingEvent = recordEventId(s) ?? pickEvent(s, rand);
     return s;
   }
 
@@ -1102,6 +1148,9 @@ export function endSeason(s0: CareerState, rand: () => number, auto: string[] = 
   aw.forEach((a) => { s.log.unshift(`🏅 ${a}`); hl(s, `🏅 ${a}`); });
 
   const avg = s.stats.pj ? Math.round((s.stats.ratingSum / s.stats.pj) * 10) / 10 : 0;
+  // Gala: el Golden Boy (sub 21) también tiene podio aunque no lo ganes.
+  const gbRank = aw.some((a) => a.startsWith("Golden Boy")) ? 1 : s.age <= 21 && s.ovr >= 68 && avg >= 6.4 && s.stats.pj >= 10 ? (rand() < 0.45 ? 2 : 3) : 0;
+  s.gala = { year, golden: gbRank ? { rank: gbRank } : undefined };
   const seasonTitles = [...new Set([...s0.trophies.filter((t) => t.includes(` ${year} (${s.club})`)), ...titles])];
   s.history = [...s.history, { season: s.season, year, club: s.club, league: lg.name, pj: s.stats.pj, goals: s.stats.goals, assists: s.stats.assists, cleanSheets: s.stats.cleanSheets, avg, place, cup: cupResult(s), intl: intlResult(s), titles: seasonTitles, awards: aw, age: s.age, ovr: s.ovr, highlights: s.seasonHighlights ?? [] }];
 
@@ -1185,6 +1234,9 @@ export function endSeason(s0: CareerState, rand: () => number, auto: string[] = 
 function finishYear(s0: CareerState, rand: () => number): CareerState {
   const s: CareerState = { ...s0, national: undefined, log: [...s0.log] };
   const bo = ballonDor(s, rand);
+  const gy = currentYear(s);
+  const bRank = bo.award ? 1 : bo.rank && bo.rank <= 3 ? bo.rank : 0;
+  s.gala = { ...(s.gala?.year === gy ? s.gala : { year: gy }), ballon: bRank ? { rank: bRank } : undefined };
   if (bo.award) {
     s.awards = [...s.awards, bo.award];
     s.fame = clamp(s.fame + 10);
@@ -1340,6 +1392,7 @@ export function afterEvent(s: CareerState, id: string | undefined): CareerState 
     recentEvents: id ? [id, ...s.recentEvents.filter((x) => x !== id)].slice(0, 25) : s.recentEvents,
     eventCounts: id ? { ...s.eventCounts, [id]: (s.eventCounts[id] ?? 0) + 1 } : s.eventCounts,
     pendingEvent: undefined,
+    recordEvt: id === "record-roto" || id === "record-cerca" ? undefined : s.recordEvt,
     phase: s.national ? "national" : "match",
     autoLog: [],
   };

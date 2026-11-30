@@ -65,6 +65,8 @@ export interface DTState {
   /** Partidos simulados desde el último dirigido (líneas "G|comp|rival|2-1"). */
   autoLog: string[];
   firedFrom?: string;
+  /** Año del último festejo de liga ya mostrado. */
+  liftSeen?: number;
   /** Objetivo de la directiva para esta temporada (se fija al empezarla). */
   goal?: { place: number; label: string; size: number };
 }

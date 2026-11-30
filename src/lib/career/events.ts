@@ -1,4 +1,5 @@
 import type { CareerState } from "./engine";
+import { recordById } from "./records";
 import playersData from "@/data/players.json";
 import { clubInfo, leagueOf, LEAGUES } from "./world";
 
@@ -641,6 +642,21 @@ export const EVENTS: CareerEvent[] = [
     choices: [
       { label: "Le prometo el gol", outcomes: [ o(3, { boost: 1, fame: 2, text: "Vas a jugar con el corazón." }) ] },
       { label: "Lo voy a visitar con la camiseta", outcomes: [ o(2, { fame: 4, form: 2, text: "Una tarde que no te vas a olvidar." }) ] },
+    ] },
+  // Récords históricos: no salen al azar, los dispara el motor cuando te acercás o lo rompés.
+  { id: "record-cerca", icon: "📈", title: "¡Cerca de un récord histórico!", when: () => false,
+    body: (s) => { const r = recordById(s.recordEvt?.id ?? ""); const e = s.recordEvt!; return r ? (e.prevHolder.startsWith("vos mismo") ? `Llevás ${e.goals} goles en ${r.where}. Tu propio récord es de ${e.prev}: ¿vas por más?` : `Llevás ${e.goals} goles en ${r.where}. El récord es de ${e.prevHolder}: ${e.prev}. Toda la prensa habla de lo mismo.`) : "Estás cerca de un récord."; },
+    choices: [
+      { label: "Encargo una camiseta especial", outcomes: [ o(2, { fame: 3, text: "Ya está lista, con la cifra estampada. Ahora hay que hacerlos." }), o(1, { form: -2, text: "La ansiedad te jugó en contra: todos te preguntan por la camiseta." }) ] },
+      { label: "No pienso en eso", outcomes: [ o(2, { form: 2, confidence: 1, text: "Partido a partido. La cabeza tranquila." }) ] },
+      { label: "En conferencia: 'lo voy a romper'", outcomes: [ o(1, { boost: 1, fame: 3, text: "Prometiste romperlo. El estadio te lo canta." }), o(1, { confidence: -3, fame: 2, text: "Te llovieron críticas por agrandado." }) ] },
+    ] },
+  { id: "record-roto", icon: "📜", title: "¡RÉCORD HISTÓRICO!", when: () => false,
+    body: (s) => { const r = recordById(s.recordEvt?.id ?? ""); const e = s.recordEvt!; return r ? (e.prevHolder.startsWith("vos mismo") ? `¡${e.goals} goles en ${r.where}! Superaste tu propio récord (${e.prev}). Ya no competís con nadie más que con vos.` : `¡Ya son ${e.goals} goles en ${r.where}! Superaste a ${e.prevHolder} (${e.prev}). Tu nombre queda en la historia del fútbol.`) : "¡Rompiste un récord!"; },
+    choices: [
+      { label: "Saco la camiseta especial", outcomes: [ o(1, { fame: 5, confidence: 3, text: "Te sacaste la camiseta y abajo estaba la del récord. La foto da la vuelta al mundo." }) ] },
+      { label: "Se lo dedico a mi familia", outcomes: [ o(1, { fame: 3, form: 3, confidence: 2, text: "Corriste a la tribuna a abrazarlos. Nadie aguantó las lágrimas." }) ] },
+      { label: "Le mando un saludo al dueño del récord", outcomes: [ o(2, { fame: 4, text: "Te contestó en las redes: 'Felicitaciones, te lo merecés'." }), o(1, { fame: 2, text: "No te contestó, pero el gesto fue aplaudido." }) ] },
     ] },
   { id: "record", max: 2, icon: "📈", title: "Cerca de un récord", when: (s) => s.totals.goals >= 90 || s.totals.pj >= 250, body: (s) => (s.totals.goals >= 90 ? `Estás cerca de los ${Math.ceil(s.totals.goals / 50) * 50} goles en tu carrera.` : `Estás cerca de los ${Math.ceil(s.totals.pj / 100) * 100} partidos.`),
     choices: [

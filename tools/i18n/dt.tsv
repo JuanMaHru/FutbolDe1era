@@ -130,3 +130,36 @@ Sin novedades por ahora.	No news yet.	Sem novidades por enquanto.
 📚 Tu historial	📚 Your history	📚 Seu histórico
 Tu primera temporada todavía está en juego.	Your first season is still under way.	Sua primeira temporada ainda está em andamento.
 Sin partidos por ahora.	No matches yet.	Sem partidas por enquanto.
+¡CAMPEONES!	CHAMPIONS!	CAMPEÕES!
+Seguir festejando →	Keep celebrating →	Continuar comemorando →
+🌟 Gala en París	🌟 Gala in Paris	🌟 Gala em Paris
+🌱 Gala del mejor sub 21	🌱 Best under-21 gala	🌱 Gala do melhor sub-21
+🎤 Anunciar el 3º puesto	🎤 Announce 3rd place	🎤 Anunciar o 3º lugar
+🎤 Anunciar el 2º puesto	🎤 Announce 2nd place	🎤 Anunciar o 2º lugar
+✉️ Abrir el sobre del ganador	✉️ Open the winner's envelope	✉️ Abrir o envelope do vencedor
+¡Sos el mejor jugador del mundo! Subís al escenario y no te salen las palabras.	You're the best player in the world! You walk on stage and can't find the words.	Você é o melhor jogador do mundo! Sobe ao palco e as palavras não saem.
+¡El mejor joven del planeta! Todos los grandes de Europa anotan tu nombre.	The best youngster on the planet! Every European giant writes down your name.	O melhor jovem do planeta! Todos os gigantes da Europa anotam seu nome.
+Segundo en el mundo. Aplaudís de pie, pero por dentro ya pensás en el año que viene.	Second in the world. You applaud standing, but inside you're already thinking about next year.	Segundo do mundo. Você aplaude de pé, mas por dentro já pensa no ano que vem.
+Tercero en la gala: estás entre los mejores del planeta.	Third at the gala: you're among the best on the planet.	Terceiro na gala: você está entre os melhores do planeta.
+Seguir →	Continue →	Continuar →
+¡Cerca de un récord histórico!	Close to an all-time record!	Perto de um recorde histórico!
+¡RÉCORD HISTÓRICO!	ALL-TIME RECORD!	RECORDE HISTÓRICO!
+Encargo una camiseta especial	I order a special shirt	Encomendo uma camisa especial
+No pienso en eso	I don't think about it	Não penso nisso
+En conferencia: 'lo voy a romper'	At the press conference: 'I'm going to break it'	Na coletiva: 'vou quebrar'
+Saco la camiseta especial	I reveal the special shirt	Mostro a camisa especial
+Se lo dedico a mi familia	I dedicate it to my family	Dedico à minha família
+Le mando un saludo al dueño del récord	I send a message to the record holder	Mando um recado para o dono do recorde
+Ya está lista, con la cifra estampada. Ahora hay que hacerlos.	It's ready, with the number printed on it. Now you have to score them.	Já está pronta, com o número estampado. Agora é preciso fazer os gols.
+La ansiedad te jugó en contra: todos te preguntan por la camiseta.	Anxiety got the better of you: everyone asks about the shirt.	A ansiedade jogou contra: todos perguntam pela camisa.
+Partido a partido. La cabeza tranquila.	One game at a time. Calm mind.	Jogo a jogo. Cabeça tranquila.
+Prometiste romperlo. El estadio te lo canta.	You promised to break it. The stadium chants it.	Você prometeu quebrar. O estádio canta para você.
+Te llovieron críticas por agrandado.	You got slammed for arrogance.	Choveram críticas por arrogância.
+Te sacaste la camiseta y abajo estaba la del récord. La foto da la vuelta al mundo.	You took off your shirt and the record one was underneath. The photo goes around the world.	Você tirou a camisa e por baixo estava a do recorde. A foto roda o mundo.
+Corriste a la tribuna a abrazarlos. Nadie aguantó las lágrimas.	You ran to the stands to hug them. Nobody held back the tears.	Você correu para a arquibancada para abraçá-los. Ninguém segurou as lágrimas.
+Te contestó en las redes: 'Felicitaciones, te lo merecés'.	He replied on social media: 'Congratulations, you deserve it'.	Ele respondeu nas redes: 'Parabéns, você merece'.
+No te contestó, pero el gesto fue aplaudido.	He didn't reply, but the gesture was applauded.	Ele não respondeu, mas o gesto foi aplaudido.
+Llevás ${e.goals} goles en ${r.where}. El récord es de ${e.prevHolder}: ${e.prev}. Toda la prensa habla de lo mismo.	You have $1 goals in $2. The record belongs to $3: $4. The whole press is talking about it.	Você tem $1 gols em $2. O recorde é de $3: $4. Toda a imprensa fala disso.
+Llevás ${e.goals} goles en ${r.where}. Tu propio récord es de ${e.prev}: ¿vas por más?	You have $1 goals in $2. Your own record is $3: going for more?	Você tem $1 gols em $2. Seu próprio recorde é $3: vai atrás de mais?
+¡Ya son ${e.goals} goles en ${r.where}! Superaste a ${e.prevHolder} (${e.prev}). Tu nombre queda en la historia del fútbol.	That's $1 goals in $2! You overtook $3 ($4). Your name goes down in football history.	Já são $1 gols em $2! Você superou $3 ($4). Seu nome fica na história do futebol.
+¡${e.goals} goles en ${r.where}! Superaste tu propio récord (${e.prev}). Ya no competís con nadie más que con vos.	$1 goals in $2! You beat your own record ($3). Now you only compete with yourself.	$1 gols em $2! Você superou seu próprio recorde ($3). Agora só compete com você mesmo.

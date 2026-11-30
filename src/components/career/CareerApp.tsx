@@ -20,6 +20,7 @@ import { MomentRunner, PenaltySave, PenaltyShoot } from "./Moments";
 import { Farewell } from "./Farewell";
 import { Burst } from "./Burst";
 import { TrophyIcon } from "./Trophy";
+import { Gala, TrophyLift } from "./Celebrate";
 
 const KEY = "career";
 const POS_OPTS = ["ARQ", "DFC", "LAT", "MC", "MCO", "EXT", "DC"];
@@ -488,6 +489,7 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const [feed] = useState(() => E.setPieceFeed(s, plan, rival, R));
   const [showFeed, setShowFeed] = useState(true);
   const [phase, setPhase] = useState<"pre" | "play" | "burst" | "pens" | "post">("pre");
+  const [lifted, setLifted] = useState(false);
   const [moments, setMoments] = useState<Moment[]>([]);
   const [effects, setEffects] = useState<E.Effect3[]>([]);
   const [res, setRes] = useState<MatchResult | null>(null);
@@ -550,6 +552,9 @@ function MatchStep({ s, save }: { s: CareerState; save: (s: CareerState) => void
     const won = res.gf > res.ga || (!!res.pens && res.pens[0] > res.pens[1]);
     const fresh = after.log.slice(0, Math.max(0, after.log.indexOf(s.log[0])));
     const injuryNote = fresh.find((l) => l.startsWith("🩹"));
+    // ¿Este partido te dio un título? Festejo con el trofeo levantado.
+    const newTrophy = after.trophies.slice(s.trophies.length)[0];
+    if (newTrophy && !lifted) return <TrophyLift club={team} trophy={newTrophy} onDone={() => setLifted(true)} />;
     return (
       <section className="match card">
         <Confetti fire={won ? confetti + 1000 : 0} colors={colors} />
@@ -740,6 +745,18 @@ function SeasonEnd({ s, save }: { s: CareerState; save: (s: CareerState) => void
   const natNews = s.log.find((l) => l.startsWith("🎽") || l.startsWith("📺") || l.includes("CAMPEÓN de la") || l.includes("quedó afuera de la"));
   const bo = s.log.find((l) => l.startsWith("🗳️"));
   const { place, size } = E.annualPlace(s);
+  // Primero los festejos del año: la liga (si la ganaste) y las galas de premios. Se ven una sola vez.
+  const [step, setStep] = useState(0);
+  const gala = s.gala && h && s.gala.year === h.year && !s.gala.seen ? s.gala : null;
+  const leagueTitle = titles.find((t) => (t.startsWith(h?.league ?? "-") || E.leagueOfState(s).format.tournaments.some((n) => !n && t.startsWith(h?.league ?? "-"))) && !t.startsWith("Ascenso"));
+  const steps: React.ReactNode[] = [];
+  if (gala) {
+    if (leagueTitle) steps.push(<TrophyLift key="l" club={h!.club} trophy={leagueTitle} onDone={() => setStep((x) => x + 1)} />);
+    if (gala.golden) steps.push(<Gala key="g" year={gala.year} kind="golden" rank={gala.golden.rank} name={s.name} club={s.club} onDone={() => setStep((x) => x + 1)} />);
+    if (gala.ballon) steps.push(<Gala key="b" year={gala.year} kind="ballon" rank={gala.ballon.rank} name={s.name} club={s.club} onDone={() => setStep((x) => x + 1)} />);
+  }
+  useEffect(() => { if (gala && step >= steps.length) save({ ...s, gala: { ...gala, seen: true } }); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (gala && step < steps.length) return <>{steps[step]}</>;
   return (
     <>
       <AutoLog lines={s.autoLog} />

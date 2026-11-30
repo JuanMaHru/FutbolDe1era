@@ -1259,3 +1259,51 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .dt-paused { margin: 0 0 8px; font-size: 13px; text-align: center; color: var(--muted); }
 .dt-panel { display: grid; gap: 8px; }
 .dt-tactic .seg button { font-size: 13px; padding: 8px 10px; }
+/* ===== Festejo de campeón ===== */
+.lift { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; padding: 16px;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c1) 70%, #000) 0%, color-mix(in srgb, var(--c1) 35%, #05080a) 55%, #05080a 100%); animation: liftIn .35s ease-out both; }
+.lift-rays { position: absolute; left: 50%; top: 36%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: .35;
+  background: repeating-conic-gradient(from 0deg, var(--c2) 0 6deg, transparent 6deg 18deg); animation: liftSpin 22s linear infinite; mask: radial-gradient(circle, #000 0 25%, transparent 60%); -webkit-mask: radial-gradient(circle, #000 0 25%, transparent 60%); }
+.lift-flags { position: absolute; inset: auto 0 0 0; height: 32%; display: flex; justify-content: space-around; align-items: flex-end; pointer-events: none; }
+.lift-flags span { width: 10%; height: 70%; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(90deg, var(--c1) 0 12px, var(--c2) 12px 24px); opacity: .55; transform-origin: bottom center; animation: wave 1.4s ease-in-out infinite alternate; }
+.lift-stage { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; max-width: 420px; width: 100%; }
+.lift-crest { opacity: 0; animation: liftFade .5s .1s ease-out forwards; filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+.lift-trophy { margin-top: -8px; transform: translateY(90px) scale(.6); opacity: 0; animation: raise 1.1s .45s cubic-bezier(.2,1.4,.4,1) forwards; filter: drop-shadow(0 0 28px rgba(255,214,90,.55)); }
+.lift-hands { font-size: 64px; margin-top: -40px; transform: translateY(90px); opacity: 0; animation: raiseHands 1.1s .45s cubic-bezier(.2,1.4,.4,1) forwards; }
+.lift-title { margin: 4px 0 0; font-family: var(--display); font-size: clamp(38px, 11vw, 60px); letter-spacing: .03em; color: #fff; text-shadow: 0 3px 0 var(--c1), 0 0 24px rgba(255,214,90,.6); opacity: 0; animation: liftPop .5s 1.2s ease-out forwards; }
+.lift-name { margin: 0; font-weight: 900; font-size: 18px; color: #ffe08a; opacity: 0; animation: liftFade .5s 1.4s forwards; }
+.lift-sub { margin: 0 0 8px; color: #e8efe9; opacity: 0; animation: liftFade .5s 1.5s forwards; }
+.lift .big-cta { opacity: 0; animation: liftFade .4s 1.8s forwards; }
+@keyframes liftIn { from { opacity: 0; } }
+@keyframes liftSpin { to { transform: rotate(360deg); } }
+@keyframes wave { from { transform: skewX(-6deg) scaleY(.92); } to { transform: skewX(6deg) scaleY(1.04); } }
+@keyframes raise { 0% { opacity: 0; transform: translateY(90px) scale(.6); } 60% { opacity: 1; } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes raiseHands { 0% { opacity: 0; transform: translateY(90px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes liftFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes liftPop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lift *, .lift { animation-duration: .01s !important; animation-delay: 0s !important; } .lift-rays { animation: none; } }
+
+/* ===== Gala de premios ===== */
+.gala { position: relative; overflow: hidden; display: grid; justify-items: center; gap: 10px; text-align: center; padding: 22px 14px 18px; border-radius: 18px; margin-top: 12px;
+  background: radial-gradient(ellipse at 50% 0%, #3a2f12 0%, #14110a 55%, #08070a 100%); border: 1px solid #6b5520; color: #f3ead2; }
+.gala-golden { background: radial-gradient(ellipse at 50% 0%, #123a2a 0%, #0b1712 55%, #060a08 100%); border-color: #2f7a55; }
+.gala-spots span { position: absolute; top: -40px; width: 160px; height: 420px; background: linear-gradient(180deg, rgba(255,240,190,.35), transparent 80%); filter: blur(6px); transform-origin: top center; animation: sweep 4s ease-in-out infinite alternate; pointer-events: none; }
+.gala-spots span:first-child { left: 8%; transform: rotate(-18deg); }
+.gala-spots span:last-child { right: 8%; transform: rotate(18deg); animation-delay: -2s; }
+@keyframes sweep { from { rotate: -10deg; } to { rotate: 10deg; } }
+.gala-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #d9b75a; }
+.gala-golden .gala-kicker { color: #7fd6a6; }
+.gala-title { margin: 0; font-family: var(--display); font-size: clamp(30px, 8vw, 44px); color: #fff3c4; text-shadow: 0 0 20px rgba(255,214,90,.4); }
+.gala-trophy { filter: drop-shadow(0 0 22px rgba(255,214,90,.5)); animation: galaFloat 3s ease-in-out infinite; }
+@keyframes galaFloat { 50% { transform: translateY(-6px); } }
+.gala-podium { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 6px; width: 100%; max-width: 440px; margin-top: 4px; }
+.gala-step { display: grid; gap: 6px; }
+.gala-card { min-height: 96px; display: grid; justify-items: center; align-content: center; gap: 3px; padding: 8px 4px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 12px; line-height: 1.15; transition: transform .4s, background .4s; }
+.gala-step.in .gala-card { animation: liftPop .45s ease-out; }
+.gala-step.me.in .gala-card { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: var(--accent); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 50%, transparent); }
+.gala-q { font-family: var(--display); font-size: 34px; color: rgba(255,255,255,.35); }
+.gala-base { display: grid; place-items: center; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #e7c45c, #a5801f); color: #2a1f05; font-family: var(--display); font-size: 22px; }
+.step-1 .gala-base { height: 74px; }
+.step-2 .gala-base { height: 52px; background: linear-gradient(180deg, #e3e6ea, #9aa1aa); }
+.step-3 .gala-base { height: 38px; background: linear-gradient(180deg, #e0a873, #9a6332); }
+.gala-verdict { margin: 4px 0 0; max-width: 380px; font-size: 15px; }

@@ -14,6 +14,7 @@ import { Crest } from "../art/Crest";
 import { Confetti } from "../Confetti";
 import { TrophyIcon } from "../career/Trophy";
 import { clubColors } from "../career/CareerApp";
+import { TrophyLift } from "../career/Celebrate";
 
 const KEY = "dt:career";
 const R = Math.random;
@@ -372,6 +373,7 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
   const [speed, setSpeed] = useState(1);
   const [subOut, setSubOut] = useState<string | null>(null);
   const [after, setAfter] = useState<DTState | null>(null);
+  const [lifted, setLifted] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   // Al irte a otra pestaña el partido se pausa; al volver, sigue donde estaba.
   const wasRunning = useRef(false);
@@ -444,6 +446,8 @@ function MatchView({ s, save, onExit, active = true }: { s: DTState; save: (s: D
     );
   }
 
+  const newTrophy = after?.trophies.slice(s.trophies.length)[0];
+  if (newTrophy && !lifted) return <TrophyLift club={club} trophy={newTrophy} sub={`${clubName(club)} · DT ${s.name}`} onDone={() => setLifted(true)} />;
   const ev = [...m.events].reverse();
   const won = m.gf > m.ga || (!!m.pens && m.pens[0] > m.pens[1]);
   const lastGoal = m.events.filter((e) => e.kind === "goal").slice(-1)[0];
@@ -537,7 +541,10 @@ function XIList({ s, ids, formation }: { s: DTState; ids: string[]; formation: F
 
 function SeasonEnd({ s, save }: { s: DTState; save: (s: DTState) => void }) {
   const h = s.history[s.history.length - 1];
+  // Campeón de liga (se define al cerrar la temporada): festejo una sola vez.
+  const league = h?.titles.find((t) => t.startsWith(h.league));
   useEffect(() => { if (h?.titles.length) play("win"); }, [h?.titles.length]);
+  if (h && league && s.liftSeen !== h.year) return <TrophyLift club={h.club} trophy={league} sub={`${clubName(h.club)} · DT ${s.name}`} onDone={() => save({ ...s, liftSeen: h.year })} />;
   const fired = s.firedFrom !== undefined;
   const verdict = !h ? "" : fired ? "Te fuiste antes de tiempo. Hay que levantarse." : s.goal && h.place <= s.goal.place ? "✅ Cumpliste el objetivo. La directiva está feliz." : s.goal && h.place <= s.goal.place + 3 ? "🤏 Estuviste cerca del objetivo." : "❌ No se cumplió el objetivo. Te bancan, pero la paciencia tiene límite.";
   return (
