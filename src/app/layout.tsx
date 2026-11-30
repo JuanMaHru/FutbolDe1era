@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: "/icons/apple-touch-icon.png",
   },
+  // Verificación de AdSense (método "etiqueta meta"): aparece sola cuando está NEXT_PUBLIC_ADSENSE_CLIENT.
+  ...(ADS_CLIENT ? { other: { "google-adsense-account": ADS_CLIENT } } : {}),
   twitter: { card: "summary_large_image", title: "Fútbol de Primera · El que sabe, juega", description: DESCRIPTION },
 };
 

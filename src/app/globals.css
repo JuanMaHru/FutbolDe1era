@@ -1826,3 +1826,7 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .pr-story .pr-pack.p1 { transform: translate(-135%, -46%) rotate(-12deg) scale(1.15); }
 .pr-story .pr-pack.p3 { transform: translate(35%, -46%) rotate(12deg) scale(1.15); }
 .pr-story .pr-dt-art { margin-top: 22px; }
+.card.notify { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.notify-txt { flex: 1 1 220px; }
+.notify-txt b { display: inline-flex; align-items: center; gap: 6px; }
+.notify-txt p { margin: 4px 0 0; }

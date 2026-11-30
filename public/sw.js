@@ -1,5 +1,5 @@
 // Service worker de Fútbol de Primera: abre rápido y funciona sin conexión.
-const VERSION = "fdp-v1";
+const VERSION = "fdp-v2";
 const SHELL = ["/", "/carrera", "/album", "/ligas", "/perfil", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -22,4 +22,28 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === location.origin && req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; }).catch(() => caches.match(req).then((hit) => hit || caches.match("/"))));
   }
+});
+
+// Avisos (push): muestra la notificación y, al tocarla, abre (o enfoca) el sitio en la página indicada.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
+  const title = d.title || "Fútbol de Primera";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: d.body || "¡Ya están los retos de hoy!",
+    icon: "/icons/icon-192.png",
+    badge: "/icons/icon-192.png",
+    tag: d.tag || "fdp",
+    renotify: !!d.tag,
+    data: { url: d.url || "/" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.startsWith(self.location.origin));
+    if (open) { open.navigate(url); return open.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

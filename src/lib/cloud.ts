@@ -17,7 +17,7 @@ const LOCAL_ONLY = new Set(["lang", "theme", "sound", "cloud:last", "cloud:user"
 export const CLOUD_EVENT = "primera:cloud";
 
 let client: SupabaseClient | null = null;
-async function sb(): Promise<SupabaseClient | null> {
+export async function sb(): Promise<SupabaseClient | null> {
   if (!cloudEnabled) return null;
   if (!client) {
     const { createClient } = await import("@supabase/supabase-js");
