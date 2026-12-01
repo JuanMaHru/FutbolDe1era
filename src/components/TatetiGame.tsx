@@ -2,9 +2,10 @@
 /**
  * Tateti futbolero 1 contra 1: en línea (link de invitación, en vivo) o de a dos en el mismo celular.
  */
+import { BotPicker } from "./duel/BotPicker";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { axisLabel, fitsCell, loadTatetiPool, newTateti, play, TURN_SECONDS, type Axis, type TatetiState, type TPlayer } from "@/lib/game/tateti";
+import { axisLabel, botMove, type BotLevel, fitsCell, loadTatetiPool, newTateti, play, TURN_SECONDS, type Axis, type TatetiState, type TPlayer } from "@/lib/game/tateti";
 import { createDuel, duelsEnabled, joinDuel, mySeat, pushDuel, rematchDuel, skipDuel, watchDuel, type DuelRow } from "@/lib/duel";
 import { read, write } from "@/lib/storage";
 import { play as sound } from "@/lib/sound";
@@ -64,7 +65,7 @@ function Board({ s, me, pool, onMove, busy }: { s: TatetiState; me: 0 | 1 | null
       <div className="tt-players">
         {[0, 1].map((i) => (
           <div key={i} className={`tt-player ${SEAT_CLASS[i]} ${s.status === "playing" && s.turn === i ? "on" : ""}`}>
-            <b>{name(i as 0 | 1)}{me === i ? " (vos)" : ""}</b>
+            <b>{name(i as 0 | 1)}{me === i && s.players[i] !== "Vos" ? " (vos)" : ""}</b>
             <span>{s.cells.filter((c) => c?.o === i).length} casilleros{s.score ? ` · ${s.score[i]} ganadas` : ""}</span>
           </div>
         ))}
@@ -150,7 +151,8 @@ export function TatetiGame() {
   const saveName = (n: string) => { setName(n); write("duel:name", n.trim()); };
   const seat = id ? mySeat(id) : null;
   const s = id ? row?.state ?? null : local;
-  const me: 0 | 1 | null = id ? (seat?.seat ?? null) : null;
+  const me: 0 | 1 | null = id ? (seat?.seat ?? null) : local?.bot ? 0 : null;
+  const [level, setLevel] = useState<BotLevel>("normal");
   const link = id ? shareUrl(`/tateti?d=${id}`) ?? "" : "";
   const clock = useClock(id ? s : null);
 
@@ -189,10 +191,18 @@ export function TatetiGame() {
     if (!ok) setErr("Hubo un problema con la jugada; se actualizó la partida.");
   }, [s, id, row]);
 
+  // Contra la compu: juega sola en su turno.
+  useEffect(() => {
+    if (id || !local?.bot || local.status !== "playing" || local.turn !== 1 || !pool) return;
+    const t = setTimeout(() => { const m = botMove(local, pool, local.bot!, newSeed()); sound(m.ok ? "hit" : "lose"); setLocal(play(local, 1, m)); }, 1600);
+    return () => clearTimeout(t);
+  }, [local, id, pool]);
+  const startBot = () => { if (!pool) return; sound("whistle"); track("duel_bot", { game: "tateti", level }); setLocal({ ...newTateti(pool, newSeed(), [name.trim() || "Vos", "La compu"], "playing"), bot: level, turnAt: new Date().toISOString() }); };
+
   const rematch = async () => {
     if (!pool || !s) return;
     const players = [...s.players];
-    const fresh = { ...newTateti(pool, newSeed(), players, "playing", s.score ?? [0, 0]), turn: (s.winner === 0 ? 1 : 0) as 0 | 1 };
+    const fresh = { ...newTateti(pool, newSeed(), players, "playing", s.score ?? [0, 0]), turn: (s.winner === 0 ? 1 : 0) as 0 | 1, ...(s.bot ? { bot: s.bot } : {}) };
     if (!id) { setLocal({ ...fresh, turnAt: new Date().toISOString() }); return; }
     setBusy(true);
     const nid = await rematchDuel(id, fresh);
@@ -246,8 +256,8 @@ export function TatetiGame() {
   // ----- Mismo celular -----
   if (local) return (
     <>
-      <Board s={local} me={null} pool={pool} onMove={move} busy={false} />
-      {local.status === "done" && <Result s={local} me={null} onRematch={rematch} busy={false} />}
+      <Board s={local} me={me} pool={pool} onMove={move} busy={false} />
+      {local.status === "done" && <Result s={local} me={me} onRematch={rematch} busy={false} />}
     </>
   );
 
@@ -268,6 +278,7 @@ export function TatetiGame() {
         </>
       ) : <p className="muted small">Para jugar a distancia hacen falta las cuentas del sitio; mientras, pueden jugar en el mismo celular.</p>}
       <button className="btn" onClick={startLocal}>Jugar de a dos en este celular</button>
+      <BotPicker level={level} setLevel={setLevel} onStart={startBot} />
       {err && <p className="tt-err">{err}</p>}
     </section>
   );

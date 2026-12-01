@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { loadTatetiPool, type TPlayer } from "@/lib/game/tateti";
-import { BID_SECONDS, NAME_SECONDS, TARGET, bid, callLiar, catLabel, currentBid, fitsCat, name as nameIt, newMentiroso, nextRound, surrender, timeoutLoss, type Diff, type MentirosoState } from "@/lib/game/mentiroso";
+import { BID_SECONDS, NAME_SECONDS, TARGET, bid, callLiar, catLabel, currentBid, fitsCat, name as nameIt, newMentiroso, nextRound, surrender, timeoutLoss, botStep, type Diff, type MentirosoState } from "@/lib/game/mentiroso";
 import { play as sound } from "@/lib/sound";
 import { track } from "@/lib/metrics";
 import { GuessInput } from "./GuessInput";
 import { Confetti } from "./Confetti";
 import { Ico } from "./GameIcon";
 import { DuelGate, useDuel, useTurnClock } from "./duel/useDuel";
+import { BotPicker, type BotLevel } from "./duel/BotPicker";
 
 const DIFFS: [Diff, string, string][] = [["facil", "Fácil", "Clubes grandes y muchos jugadores para nombrar"], ["media", "Media", "Hay que saber un poco más"], ["dificil", "Difícil", "Pocas respuestas: para los que saben de verdad"], ["mezcla", "Mezcla", "Una de cada, al azar"]];
 const SEAT = ["s0", "s1"];
@@ -114,7 +115,7 @@ function Score({ s, me }: { s: MentirosoState; me: 0 | 1 | null }) {
     <div className="tt-players">
       {[0, 1].map((i) => (
         <div key={i} className={`tt-player ${SEAT[i]} ${s.status === "playing" && s.round?.phase !== "end" && s.round?.actor === i ? "on" : ""}`}>
-          <b>{s.players[i] ?? "…"}{me === i ? " (vos)" : ""}</b>
+          <b>{s.players[i] ?? "…"}{me === i && s.players[i] !== "Vos" ? " (vos)" : ""}</b>
           <span className="mt-dots">{Array.from({ length: TARGET }, (_, k) => <i key={k} className={k < s.wins[i] ? "on" : ""} />)}{s.score ? ` · ${s.score[i]} ganados` : ""}</span>
         </div>
       ))}
@@ -129,7 +130,8 @@ export function MentirosoGame() {
   const d = useDuel<MentirosoState>("mentiroso", "/mentiroso");
   useEffect(() => { void loadTatetiPool().then(setPool); }, []);
   const s = d.id ? d.state : local;
-  const me = d.id ? d.me : null;
+  const me = d.id ? d.me : local?.bot ? 0 : null;
+  const [level, setLevel] = useState<BotLevel>("normal");
   const clock = useTurnClock(s?.turnAt, s?.round?.phase === "prove" ? NAME_SECONDS : BID_SECONDS, !!s && s.status === "playing" && s.round?.phase !== "end");
 
   // En línea: si el rival se colgó, le pasamos el turno; y al recibirlo, se resuelve como tiempo agotado.
@@ -140,8 +142,17 @@ export function MentirosoGame() {
   }, [clock.overdue > 15, s?.turn, s?.last?.timeout]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (s?.status === "done") track("duel_end", { game: "mentiroso", result: me === null ? "local" : s.winner === me ? "win" : "loss" }); }, [s?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Contra la compu: piensa un poco y juega.
+  useEffect(() => {
+    if (d.id || !local?.bot || !pool) return;
+    const r = local.round;
+    const wait = r?.phase === "prove" ? 1700 : r?.phase === "end" ? 2600 : 1500;
+    const t = setTimeout(() => { const n = botStep(pool, local, seed()); if (n) { sound(n.round?.phase === "prove" && r?.phase === "bid" ? "whistle" : "click"); setLocal(n); } }, wait);
+    return () => clearTimeout(t);
+  }, [local, d.id, pool]);
+
   const act = (next: MentirosoState) => (d.id ? void d.push(next) : setLocal(next));
-  const fresh = (players: string[], status: MentirosoState["status"], score?: [number, number]) => ({ ...newMentiroso(pool!, players, s?.diff ?? diff, status, seed(), score), turnAt: new Date().toISOString() });
+  const fresh = (players: string[], status: MentirosoState["status"], score?: [number, number], bot?: BotLevel) => ({ ...newMentiroso(pool!, players, s?.diff ?? diff, status, seed(), score), turnAt: new Date().toISOString(), ...((bot ?? s?.bot) ? { bot: bot ?? s?.bot } : {}) });
 
   if (!pool) return <p className="muted">Cargando jugadores…</p>;
   const gate = <DuelGate d={d} title="Mentiroso futbolero" rules={RULES} />;
@@ -190,6 +201,7 @@ export function MentirosoGame() {
         </>
       ) : <p className="muted small">Para jugar a distancia hacen falta las cuentas del sitio; mientras, pueden jugar en el mismo celular.</p>}
       <button className="btn" onClick={() => { sound("whistle"); track("duel_local", { game: "mentiroso" }); setLocal(fresh(["Jugador 1", "Jugador 2"], "playing")); }}>Jugar de a dos en este celular</button>
+      <BotPicker level={level} setLevel={setLevel} onStart={() => { sound("whistle"); track("duel_bot", { game: "mentiroso", level }); setLocal(fresh([d.name.trim() || "Vos", "La compu"], "playing", undefined, level)); }} />
       {d.err && <p className="tt-err">{d.err}</p>}
     </section>
   );

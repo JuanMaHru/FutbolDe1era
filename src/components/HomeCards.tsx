@@ -47,6 +47,8 @@ const MODES: Mode[] = [
   { id: "pronto", badge: "soon", desc: "Estamos armando nuevos juegos. ¡Muy pronto!" },
 ];
 
+const DUEL = new Set<ModeId>(["mejor11", "mentiroso", "tateti"]);
+
 type Status = "new" | "playing" | "won" | "lost";
 const statusOf = (d: BaseState): Status =>
   d.done ? (d.won ? "won" : "lost") : (d.guesses?.length ?? 0) > 0 || d.summary ? "playing" : "new";
@@ -63,6 +65,35 @@ export function HomeCards() {
     setKey(k);
     setState(Object.fromEntries(DAILY.map((g) => [g.id, { daily: loadState<BaseState>(g.id, k, { done: false, won: false }), streak: loadStats(g.id, g.max).streak }])));
   }, []);
+
+  const card = (m: (typeof MODES)[number], i: number) => {
+          // Estado del día (mismo que la lista de arriba) para las tarjetas de juegos diarios.
+          const g = DAILY.find((d) => d.path === m.href);
+          const ds = g ? state?.[g.id] : undefined;
+          const st = ds ? statusOf(ds.daily) : null;
+          const done = st === "won" || st === "lost";
+          const inner = (
+            <>
+              {st && st !== "new" ? <span className={`mode-badge mode-st chip-${st}`}>{ST_LABEL[st]}</span>
+                : m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
+              <div className="mode-art"><ModeArt mode={m.id} /></div>
+              <div className="mode-foot">
+                <span className="mode-cta">{!m.href ? "Más" : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
+                <span className="mode-name">{m.id === "pronto" ? "Próximamente" : t(`mode.${m.id}` as TKey)}</span>
+                <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
+              </div>
+            </>
+          );
+          return m.href ? (
+            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" || m.id === "mododt" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
+              {inner}
+            </Link>
+          ) : (
+            <div key={m.id} className="mode mode-soon" style={{ animationDelay: `${i * 50}ms` }} aria-disabled>
+              {inner}
+            </div>
+          );
+        };
 
   return (
     <>
@@ -93,37 +124,11 @@ export function HomeCards() {
       </section>
 
 
+      <h2 className="section-title">1 vs 1 <span className="section-sub">Desafiá a un amigo por link o jugá contra la compu</span></h2>
+      <div className="modes modes-duel">{MODES.filter((m) => DUEL.has(m.id)).map((m, i) => card(m, i))}</div>
+
       <h2 className="section-title">{t("home.pick")}</h2>
-      <div className="modes">
-        {MODES.map((m, i) => {
-          // Estado del día (mismo que la lista de arriba) para las tarjetas de juegos diarios.
-          const g = DAILY.find((d) => d.path === m.href);
-          const ds = g ? state?.[g.id] : undefined;
-          const st = ds ? statusOf(ds.daily) : null;
-          const done = st === "won" || st === "lost";
-          const inner = (
-            <>
-              {st && st !== "new" ? <span className={`mode-badge mode-st chip-${st}`}>{ST_LABEL[st]}</span>
-                : m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
-              <div className="mode-art"><ModeArt mode={m.id} /></div>
-              <div className="mode-foot">
-                <span className="mode-cta">{!m.href ? "Más" : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
-                <span className="mode-name">{m.id === "pronto" ? "Próximamente" : t(`mode.${m.id}` as TKey)}</span>
-                <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
-              </div>
-            </>
-          );
-          return m.href ? (
-            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" || m.id === "mododt" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
-              {inner}
-            </Link>
-          ) : (
-            <div key={m.id} className="mode mode-soon" style={{ animationDelay: `${i * 50}ms` }} aria-disabled>
-              {inner}
-            </div>
-          );
-        })}
-      </div>
+      <div className="modes">{MODES.filter((m) => !DUEL.has(m.id)).map((m, i) => card(m, i))}</div>
       <Efemerides />
       <div style={{ marginTop: 22 }}><DonateButton variant="card" /></div>
     </>

@@ -175,7 +175,7 @@ export function ModeArt({ mode }: { mode: ModeId }) {
           <text x="53" y="48" textAnchor="middle" fontSize="22" fontWeight="900" fill="#062312" fontFamily="system-ui">7</text>
           <rect x="78" y="44" width="64" height="40" rx="12" fill={Y} />
           <path d="M124 84 l6 14 l-16 -14z" fill={Y} />
-          <text x="110" y="71" textAnchor="middle" fontSize="15" fontWeight="900" fill="#3a2600" fontFamily="system-ui">¡MENTIRA!</text>
+          <text x="110" y="71" textAnchor="middle" fontSize="12" fontWeight="900" fill="#3a2600" fontFamily="system-ui">¡MENTIRA!</text>
         </svg>
       );
     case "mejor11":

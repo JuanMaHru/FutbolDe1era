@@ -25,6 +25,8 @@ export interface TatetiState {
   line?: number[];
   rematch?: string;
   score?: [number, number];
+  /** Contra la compu (la compu es el asiento 1). */
+  bot?: "facil" | "normal" | "dificil";
 }
 
 export const TURN_SECONDS = 45;
@@ -114,4 +116,24 @@ export function play(s: TatetiState, seat: 0 | 1, move: { cell?: number; player?
     last: { seat, cell: move.cell, id: move.player?.id, n: move.player?.name, ok: move.ok, ...(move.timeout ? { timeout: true } : {}) },
   };
   return judge(next);
+}
+
+/** Contra la compu: qué tan seguido acierta según el nivel. */
+export type BotLevel = "facil" | "normal" | "dificil";
+const BOT_HIT: Record<BotLevel, number> = { facil: 0.5, normal: 0.72, dificil: 0.9 };
+/** Jugada de la compu: gana si puede, si no tapa, si no el centro o una esquina. A veces no sabe y pierde el turno. */
+export function botMove(s: TatetiState, pool: TPlayer[], level: BotLevel, seed: number): { cell: number; player?: TPlayer; ok: boolean } {
+  const r = rng(seed);
+  const me = s.turn, you = (1 - me) as 0 | 1;
+  const empty = s.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
+  const completes = (o: 0 | 1) => empty.find((i) => LINES.some((l) => l.includes(i) && l.filter((j) => j !== i).every((j) => s.cells[j]?.o === o)));
+  let cell = completes(me) ?? (level !== "facil" || r() < 0.5 ? completes(you) : undefined);
+  if (cell === undefined) {
+    const pref = [4, 0, 2, 6, 8, 1, 3, 5, 7].filter((i) => empty.includes(i));
+    cell = level === "facil" ? empty[Math.floor(r() * empty.length)] : pref[Math.floor(r() * Math.min(pref.length, level === "dificil" ? 1 : 3))];
+  }
+  const used = new Set(s.used);
+  const opts = pool.filter((p) => p.fame >= (level === "facil" ? 50 : KNOWN) && !used.has(p.id) && fitsCell(p, s, cell!));
+  if (!opts.length || r() > BOT_HIT[level]) return { cell: cell!, ok: false };
+  return { cell: cell!, player: opts[Math.floor(r() * Math.min(opts.length, 8))], ok: true };
 }

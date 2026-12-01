@@ -42,6 +42,8 @@ export interface MentirosoState {
   rematch?: string;
   score?: [number, number];
   last?: { seat: 0 | 1; timeout?: boolean };
+  /** Contra la compu (la compu es el asiento 1). */
+  bot?: "facil" | "normal" | "dificil";
 }
 
 export const TARGET = 3;
@@ -145,4 +147,33 @@ export const surrender = (s: MentirosoState) => endRound(s, other(s.round!.prove
 export const timeoutLoss = (s: MentirosoState) => endRound(s, other(s.round!.actor), "tiempo");
 export function nextRound(pool: TPlayer[], s: MentirosoState, seed: number): MentirosoState {
   return { ...s, round: newRound(pool, s, seed), turn: s.starter, turnAt: now() };
+}
+
+/** Cuántos jugadores "sabe" la compu para esta consigna (los más famosos primero). */
+const BOT_KNOW = { facil: 0.25, normal: 0.45, dificil: 0.7 } as const;
+export function botKnows(pool: TPlayer[], r: Round, level: keyof typeof BOT_KNOW): TPlayer[] {
+  const fit = pool.filter((p) => fitsCat(p, r.cat) && p.fame >= KNOWN).sort((a, b) => b.fame - a.fame);
+  return fit.slice(0, Math.max(2, Math.round(fit.length * BOT_KNOW[level])));
+}
+/** Una acción de la compu (apostar, cantar ¡Mentiroso!, nombrar uno, rendirse o arrancar la ronda). null si no le toca. */
+export function botStep(pool: TPlayer[], s: MentirosoState, seed: number): MentirosoState | null {
+  const r = s.round;
+  if (!s.bot || !r || s.status !== "playing") return null;
+  const rnd = rng(seed);
+  if (r.phase === "end") return s.turn === 1 ? nextRound(pool, s, seed) : null;
+  if (r.actor !== 1) return null;
+  const know = botKnows(pool, r, s.bot);
+  const k = know.length;
+  if (r.phase === "bid") {
+    const cur = currentBid(r);
+    if (cur === 0) return bid(s, Math.max(2, Math.round(k * (0.4 + rnd() * 0.3))));
+    // Sospecha si la apuesta supera lo que sabe (con un poco de bluff y de duda).
+    if (cur >= k + (rnd() < 0.3 ? 1 : 0)) return callLiar(s);
+    const step = k - cur > 5 && rnd() < 0.5 ? 2 : 1;
+    return bid(s, cur + step);
+  }
+  // Tiene que nombrar: dice el siguiente que sabe; si no le quedan, se rinde.
+  const said = new Set(r.named.map((x) => x.id));
+  const next = know.find((p) => !said.has(p.id));
+  return next ? name(s, next) : surrender(s);
 }
