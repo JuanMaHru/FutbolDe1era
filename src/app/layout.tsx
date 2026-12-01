@@ -24,7 +24,8 @@ export const metadata: Metadata = {
   },
   // Verificación de AdSense (método "etiqueta meta"): aparece sola cuando está NEXT_PUBLIC_ADSENSE_CLIENT.
   ...(ADS_CLIENT ? { other: { "google-adsense-account": ADS_CLIENT } } : {}),
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
+  // Verificación de Google Search Console (método "etiqueta HTML"; es pública).
+  verification: { google: "J1yy-543Y19qmfcl5QNlf1F4Q873c5ZWp1NMAU1v83U" },
   twitter: { card: "summary_large_image", title: "Fútbol de Primera · El que sabe, juega", description: DESCRIPTION },
 };
 
