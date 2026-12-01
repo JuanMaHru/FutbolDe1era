@@ -6,6 +6,7 @@ import { loadState, loadStats, recordArchive, recordFinish, saveState, type Base
 import { notifyProfileChange, read, write } from "@/lib/storage";
 import { dailyMeta } from "@/lib/game/daily-games";
 import { setMetricsGame, track } from "@/lib/metrics";
+import { syncPushState } from "@/lib/push";
 
 export type DailyMode = "daily" | "archive";
 
@@ -59,6 +60,7 @@ export function useDailyGame<S extends BaseState>(game: GameId, day: number | un
         setRepGain(recordArchive(game, key, pts).repGain);
       }
       track("game_end", { game, won, tries, mode });
+      void syncPushState(true);
       notifyProfileChange();
     },
     [game, key, mode],

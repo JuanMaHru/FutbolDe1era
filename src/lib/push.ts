@@ -6,6 +6,9 @@
  */
 import { sb, cloudEnabled } from "./cloud";
 import { read, write } from "./storage";
+import { loadProfile } from "./progress";
+import { loadAlbum } from "./album";
+import { dateKey, keyToDate } from "./game/daily";
 
 /** Clave pública VAPID (es pública por diseño; la privada vive como secreto en GitHub). */
 export const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "BMRpQTq-x2vp_0RNbW5eyZMNrMOYWoI7Nn8akWm34P59UrW1AZFnb2Ek05dDQat3JQL_BBTok1lMF-NmwmV3Dxw";
@@ -48,6 +51,7 @@ export async function enablePush(lang = "es"): Promise<boolean> {
   const { error } = (await c?.rpc("subscribe_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang })) ?? { error: new Error("sin nube") };
   if (error) return false;
   write("push:on", true);
+  void syncPushState(true);
   return true;
 }
 
@@ -60,4 +64,32 @@ export async function disablePush(): Promise<void> {
     await sub.unsubscribe();
   }
   write("push:on", false);
+}
+
+/** Días seguidos jugando al menos un reto (cuenta hasta hoy o hasta ayer, si hoy todavía no jugó). */
+export function playStreak(): { last: string | null; streak: number } {
+  const days = new Set(Object.keys(loadProfile().results ?? {}));
+  if (!days.size) return { last: null, streak: 0 };
+  const last = [...days].sort().pop()!;
+  const prev = (k: string) => { const d = keyToDate(k); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  const today = dateKey();
+  if (last !== today && last !== prev(today)) return { last, streak: 0 };
+  let n = 0;
+  for (let k = last; days.has(k); k = prev(k)) n++;
+  return { last, streak: n };
+}
+
+let lastSync = 0;
+/** Avisa al servidor cuándo jugó, su racha y cuántos sobres tiene (para las notificaciones personalizadas). */
+export async function syncPushState(force = false) {
+  if (typeof window === "undefined" || !read<boolean>("push:on", false) || !("serviceWorker" in navigator)) return;
+  if (!force && Date.now() - lastSync < 60_000) return;
+  lastSync = Date.now();
+  try {
+    const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+    if (!sub) return;
+    const { last, streak } = playStreak();
+    const c = await sb();
+    await c?.rpc("push_state", { p_endpoint: sub.endpoint, p_last_play: last, p_streak: streak, p_packs: loadAlbum().packs.length });
+  } catch { /* sin conexión: se manda la próxima vez */ }
 }

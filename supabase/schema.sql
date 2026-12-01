@@ -117,3 +117,20 @@ returns void language sql security definer set search_path = public, auth as $$
 $$;
 revoke execute on function public.delete_my_account() from anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ===== Notificaciones automáticas personalizadas =====
+-- Cada dispositivo anotado informa (sin datos personales) cuándo jugó por última vez, su racha de días y cuántos
+-- sobres tiene sin abrir. Así el recordatorio de la noche le llega solo a quien no jugó, y el de sobres solo a quien tiene.
+alter table public.push_subs add column if not exists last_play date;
+alter table public.push_subs add column if not exists streak int not null default 0;
+alter table public.push_subs add column if not exists packs int not null default 0;
+alter table public.push_subs add column if not exists seen_at timestamptz;
+
+create or replace function public.push_state(p_endpoint text, p_last_play date, p_streak int, p_packs int)
+returns void language sql security definer set search_path = public as $$
+  update public.push_subs
+  set last_play = greatest(coalesce(last_play, p_last_play), p_last_play),
+      streak = greatest(0, least(p_streak, 10000)), packs = greatest(0, least(p_packs, 1000)), seen_at = now()
+  where endpoint = p_endpoint;
+$$;
+grant execute on function public.push_state(text, date, int, int) to anon, authenticated;

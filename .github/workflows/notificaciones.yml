@@ -1,21 +1,27 @@
 name: notificaciones
-# Avisos al celular (Web Push).
-# - Todos los días a las 00:05 de Argentina (03:05 UTC): "¡Ya están los retos de hoy!".
-# - A mano (Actions → avisos → Run workflow): un aviso con el título y texto que escribas.
-# Secretos necesarios (Settings → Secrets and variables → Actions): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY.
+# Notificaciones al celular (Web Push). Todo automático; a mano solo para novedades.
+#   Todos los días 00:05 (Argentina)  → "¡Ya están los retos de hoy!" (a todos)
+#   Todos los días 20:07              → recordatorio de racha (solo a quien jugó ayer o anteayer y hoy todavía no)
+#   Lunes 12:13                       → resumen de la semana (a todos)
+#   Sábados 13:17                     → "Tenés sobres sin abrir" (solo a quien tiene)
+#   A mano (Actions → notificaciones → Run workflow): título, texto y página que escribas.
+# Secretos (Settings → Secrets and variables → Actions): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY.
 on:
   schedule:
-    - cron: "5 3 * * *"
+    - cron: "5 3 * * *"    # 00:05 Argentina
+    - cron: "7 23 * * *"   # 20:07 Argentina
+    - cron: "13 15 * * 1"  # lunes 12:13 Argentina
+    - cron: "17 16 * * 6"  # sábado 13:17 Argentina
   workflow_dispatch:
     inputs:
       titulo:
-        description: "Título del aviso (vacío = aviso diario de retos)"
+        description: "Título de la notificación"
         required: false
       texto:
-        description: "Texto del aviso"
+        description: "Texto de la notificación"
         required: false
       ruta:
-        description: "Página que abre al tocarlo (ej. /carrera, /album)"
+        description: "Página que abre al tocarla (ej. /carrera, /album)"
         required: false
         default: "/"
 jobs:
@@ -26,8 +32,21 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-save web-push@3.6.7
+      - name: Elegir el tipo de notificación
+        id: modo
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$CRON" in
+            "5 3 * * *") echo "modo=diario" >> "$GITHUB_OUTPUT" ;;
+            "7 23 * * *") echo "modo=racha" >> "$GITHUB_OUTPUT" ;;
+            "13 15 * * 1") echo "modo=semanal" >> "$GITHUB_OUTPUT" ;;
+            "17 16 * * 6") echo "modo=sobres" >> "$GITHUB_OUTPUT" ;;
+            *) echo "modo=manual" >> "$GITHUB_OUTPUT" ;;
+          esac
       - run: node tools/send_push.mjs "$TITULO" "$TEXTO" "$RUTA"
         env:
+          MODO: ${{ steps.modo.outputs.modo }}
           TITULO: ${{ github.event.inputs.titulo }}
           TEXTO: ${{ github.event.inputs.texto }}
           RUTA: ${{ github.event.inputs.ruta }}
