@@ -7,6 +7,8 @@ create table if not exists public.saves (
 );
 
 alter table public.saves enable row level security;
+-- Permisos de tabla (las reglas de abajo hacen que cada uno vea y toque solo su progreso).
+grant select, insert, update, delete on public.saves to authenticated;
 
 drop policy if exists "leer mi progreso" on public.saves;
 create policy "leer mi progreso" on public.saves for select using (auth.uid() = user_id);
@@ -157,6 +159,8 @@ alter table public.duels enable row level security;
 alter table public.duel_seats enable row level security;
 drop policy if exists "ver duelos" on public.duels;
 create policy "ver duelos" on public.duels for select using (true);
+-- Permiso de lectura para la página (las reglas de arriba limitan qué se ve; las claves están en duel_seats, sin acceso).
+grant select on public.duels to anon, authenticated;
 
 -- Actualizaciones en vivo (Supabase Realtime).
 do $$ begin
