@@ -119,7 +119,35 @@ export function Metrics() {
           {Object.entries(ev).sort((a, b) => b[1] - a[1]).map(([k, n]) => <tr key={k}><td>{EVENT_NAME[k] ?? k}</td><td>{fmt(n)}</td></tr>)}
         </tbody></table></div>
       </section>
+      <PushForm />
       <p className="muted small">Países, dispositivos y páginas más vistas: Vercel → tu proyecto → Analytics.</p>
     </main>
+  );
+}
+
+/** Mandar una notificación a todos (solo administradores). */
+function PushForm() {
+  const [title, setTitle] = useState(""), [body, setBody] = useState(""), [path, setPath] = useState("/");
+  const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
+  const send = async () => {
+    if (!title.trim() || !confirm(`¿Mandar "${title}" a todos los que activaron las notificaciones?`)) return;
+    setBusy(true); setMsg("");
+    const c = await sb();
+    const token = (await c?.auth.getSession())?.data.session?.access_token ?? "";
+    const r = await fetch("/api/admin/push", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ titulo: title, texto: body, ruta: path }) });
+    const j = await r.json().catch(() => ({}));
+    setBusy(false);
+    setMsg(r.ok && !j.error ? `Enviada a ${j.ok} de ${j.total} dispositivos.` : `No se pudo: ${j.error ?? r.status}`);
+  };
+  return (
+    <section className="card m-push">
+      <h2>Mandar una notificación</h2>
+      <p className="muted small">Llega a todos los que activaron las notificaciones. Usala para novedades (no más de una por semana).</p>
+      <label className="field"><span>Título</span><input className="input" value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} placeholder="¡Nuevo: Tateti 1 vs 1!" /></label>
+      <label className="field"><span>Texto</span><input className="input" value={body} maxLength={140} onChange={(e) => setBody(e.target.value)} placeholder="Desafiá a un amigo por link" /></label>
+      <label className="field"><span>Página que abre</span><input className="input" value={path} onChange={(e) => setPath(e.target.value)} placeholder="/tateti" /></label>
+      <button className="btn btn-primary" disabled={busy || !title.trim()} onClick={send}>{busy ? "Enviando…" : "Mandar a todos"}</button>
+      {msg && <p className="small" style={{ margin: 0 }}>{msg}</p>}
+    </section>
   );
 }

@@ -244,3 +244,7 @@ grant execute on function public.duel_join(text, text) to anon, authenticated;
 grant execute on function public.duel_update(text, text, int, jsonb) to anon, authenticated;
 grant execute on function public.duel_skip(text, text) to anon, authenticated;
 grant execute on function public.duel_rematch(text, text, jsonb) to anon, authenticated;
+
+-- ===== Novedades ya anunciadas (para no repetir la notificación) =====
+create table if not exists public.news_sent (id text primary key, sent_at timestamptz not null default now());
+alter table public.news_sent enable row level security;
