@@ -1,4 +1,5 @@
 "use client";
+import { Crest } from "./art/Crest";
 import { Ico } from "./GameIcon";
 import { useEffect, useMemo, useState } from "react";
 import { read, write } from "@/lib/storage";
@@ -6,6 +7,7 @@ import { play } from "@/lib/sound";
 
 /** Tablas y resultados reales (football-data.org vía /api/futbol). */
 const COMPS: { code: string; name: string; flag: string }[] = [
+  { code: "ARG", name: "Liga Profesional", flag: "🇦🇷" },
   { code: "PL", name: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
   { code: "PD", name: "LaLiga", flag: "🇪🇸" },
   { code: "SA", name: "Serie A", flag: "🇮🇹" },
@@ -28,6 +30,7 @@ const LIVE = new Set(["IN_PLAY", "PAUSED", "LIVE"]);
 
 function Logo({ t, size = 20 }: { t: TeamT; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
+  if (!t.crest) return <Crest club={t.name} size={size} />;
   return t.crest ? <img src={t.crest} alt="" width={size} height={size} className="tb-crest" loading="lazy" referrerPolicy="no-referrer" /> : <span style={{ width: size }} />;
 }
 
@@ -40,7 +43,7 @@ export function Tablas() {
   useEffect(() => {
     let alive = true;
     setData(null); setErr(null);
-    fetch(`/api/futbol?comp=${comp}`).then(async (r) => {
+    fetch(comp === "ARG" ? "/api/argentina" : `/api/futbol?comp=${comp}`).then(async (r) => {
       const j = await r.json().catch(() => ({ error: "red" }));
       if (!alive) return;
       if (!r.ok || j.error) setErr(j.error ?? "red"); else setData(j);
@@ -94,7 +97,7 @@ export function Tablas() {
           {upcoming.length > 0 && <section className="card tb-block"><h3>Próximos partidos</h3><ul className="tb-list">{upcoming.map((m, i) => <MatchRow key={i} m={m} />)}</ul></section>}
           {data.tables.map((t) => (
             <section key={t.group} className="card tb-block">
-              <h3>{t.group.startsWith("GROUP_") ? t.group.replace("GROUP_", "Grupo ") : `Tabla${data.season ? ` · ${data.season}` : ""}`}</h3>
+              <h3>{t.group.startsWith("GROUP_") ? t.group.replace("GROUP_", "Grupo ") : t.group ? `${t.group}${data.season ? ` · ${data.season}` : ""}` : `Tabla${data.season ? ` · ${data.season}` : ""}`}</h3>
               <table className="tb-table">
                 <thead><tr><th>#</th><th className="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th><th aria-label="Favorito" /></tr></thead>
                 <tbody>
