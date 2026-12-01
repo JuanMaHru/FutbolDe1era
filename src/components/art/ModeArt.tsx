@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "tateti" | "pronto";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "tateti" | "mentiroso" | "pronto";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -166,6 +166,17 @@ export function ModeArt({ mode }: { mode: ModeId }) {
           <span className="mm-arrows"><b>▲</b><b>▼</b></span>
           <span className="mm-b">?</span>
         </div>
+      );
+    case "mentiroso":
+      return (
+        <svg className="art" viewBox="0 0 160 110" aria-hidden>
+          <rect x="22" y="20" width="62" height="40" rx="12" fill={AC} />
+          <path d="M40 60 l-6 14 l16 -14z" fill={AC} />
+          <text x="53" y="48" textAnchor="middle" fontSize="22" fontWeight="900" fill="#062312" fontFamily="system-ui">7</text>
+          <rect x="78" y="44" width="64" height="40" rx="12" fill={Y} />
+          <path d="M124 84 l6 14 l-16 -14z" fill={Y} />
+          <text x="110" y="71" textAnchor="middle" fontSize="15" fontWeight="900" fill="#3a2600" fontFamily="system-ui">¡MENTIRA!</text>
+        </svg>
       );
     case "tateti":
       return (
