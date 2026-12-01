@@ -1,4 +1,5 @@
 "use client";
+import { ShareImageButton } from "./GameParts";
 import { trackShare } from "@/lib/metrics";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -266,6 +267,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
               <div className="share-preview" style={{ userSelect: "all" }}>{`⚽ ${BRAND} #${n} · ${game.title} ${won ? guessIds.length : "X"}/${MAX}\n${shareGrid}`}</div>
               <div className="row">
                 <button className="btn btn-primary" onClick={share}>{t("result.share")}</button>
+                <ShareImageButton card={{ game: game.title, day: n, won, headline: won ? `¡Lo saqué en ${guessIds.length}!` : "Hoy no salió", lines: shareGrid.split("\n"), pts: mode === "daily" ? pts : undefined, streak: mode === "daily" ? stats?.streak : undefined, path: `/${gameId}` }} text={`⚽ ${BRAND} #${n} · ${game.title} ${won ? guessIds.length : "X"}/${MAX}\n${shareUrl(`/${gameId}`)}`} toast={flash} />
                 {mode === "daily" ? (
                   <Link className="btn" href={`/${other.id}`}>Jugar {other.title} →</Link>
                 ) : (

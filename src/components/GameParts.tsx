@@ -1,6 +1,7 @@
 "use client";
+import { shareCardImage, type ShareCard } from "@/lib/shareImage";
 import { trackShare } from "@/lib/metrics";
-import { GameIcon } from "./GameIcon";
+import { GameIcon, Ico } from "./GameIcon";
 import { DAILY } from "@/lib/game/daily-games";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -141,6 +142,7 @@ export function ResultCard({
       <div className="share-preview" style={{ userSelect: "all" }}>{`⚽ ${BRAND} #${day} · ${shareTitle}\n${shareBody}`}</div>
       <div className="row">
         <button className="btn btn-primary" onClick={() => shareResult(text, toast.show)}>{t("result.share")}</button>
+        <ShareImageButton card={{ game: shareTitle.replace(/\s+\S*\d+\/\d+\S*$/, ""), day, won, headline: won ? "¡Lo saqué!" : "Hoy no salió", lines: shareBody.split("\n"), pts: mode === "daily" ? pts : undefined, streak: mode === "daily" ? streak : undefined, path }} text={text} toast={toast.show} />
         <Link className="btn" href={mode === "daily" ? "/" : "/archivo"}>{mode === "daily" ? "Más juegos →" : `← ${t("nav.archive")}`}</Link>
       </div>
       {mode === "daily" && (
@@ -157,4 +159,19 @@ export function ResultCard({
 export function fmtKey(key: string) {
   const [, m, d] = key.split("-");
   return `${Number(d)}/${Number(m)}`;
+}
+
+/** Botón "Imagen para historias": arma la imagen del resultado y la comparte (o la descarga). */
+export function ShareImageButton({ card, text, toast }: { card: ShareCard; text: string; toast: (m: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <button className="btn share-img" disabled={busy} onClick={async () => {
+      play("click"); setBusy(true);
+      const r = await shareCardImage(card, text);
+      setBusy(false);
+      if (r === "shared" || r === "downloaded") trackShare(r === "shared" ? "imagen" : "imagen-descarga");
+      if (r === "downloaded") toast("Imagen descargada: subila a tus historias");
+      if (r === "fail") toast("No se pudo armar la imagen");
+    }}><Ico id="camara" size={18} /> {busy ? "Armando…" : "Imagen para historias"}</button>
+  );
 }
