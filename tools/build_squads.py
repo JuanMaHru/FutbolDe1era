@@ -104,9 +104,11 @@ if os.path.exists(WIKI):
     by_name = {norm(p["name"]).strip(): p for p in players}
     replaced = 0
     # El buscador a veces trae otro club (o la filial): el artículo tiene que compartir alguna palabra con el nombre.
-    TITLE_OK = {"Chivas": "Guadalajara", "Lyon": "Lyonnais", "Rennes": "Rennais", "Brest": "Brestois", "LAFC": "Los Angeles"}
-    MUST = {"Gimnasia y Esgrima LP": "La Plata", "Gimnasia de Jujuy": "Jujuy", "Racing de Córdoba": "Córdoba", "Estudiantes de Buenos Aires": "Buenos Aires", "San Martín de Tucumán": "Tucumán", "San Martín de San Juan": "San Juan"}
+    TITLE_OK = {"Colonia": "Köln", "Olympique de Marsella": "Marseille", "Hamburgo": "Hamburger", "Chivas": "Guadalajara", "Lyon": "Lyonnais", "Rennes": "Rennais", "Brest": "Brestois", "LAFC": "Los Angeles"}
+    MUST = {"Manchester City": "City", "Manchester United": "United", "Cerro Largo": "Largo", "Gimnasia y Esgrima LP": "La Plata", "Gimnasia de Jujuy": "Jujuy", "Racing de Córdoba": "Córdoba", "Estudiantes de Buenos Aires": "Buenos Aires", "San Martín de Tucumán": "Tucumán", "San Martín de San Juan": "San Juan"}
+    SURE = {"Real Sociedad"}  # nombres que quedan vacíos al sacar palabras comunes
     def same_club(club, title):
+        if club in SURE: return title == club
         if club in MUST and MUST[club] not in title: return False
         if re.search(r"\b(II|B|2|U\d\d|reserves|women)\b", title.replace("F.C.", "")): return False
         return bool(toks(TITLE_OK.get(club, club)) & toks(title))
@@ -148,6 +150,22 @@ for p in players:
     first[p["nat"]][parts[0]] += 1; last[p["nat"]][parts[-1]] += 1
 names = {n: {"f": [x for x, _ in first[n].most_common(60)], "l": [x for x, _ in last[n].most_common(120)]} for n in first if len(first[n]) >= 8}
 
+# Homónimos (dos Luis Suárez, varios Allan…): el id queda para el de la base (su club coincide) y los demás
+# reciben uno propio con el club, así no comparten foto, valor ni pases.
+home = {p["id"]: p.get("club") for p in base}
+seen_ids = collections.defaultdict(list)
+for club, L in squads.items():
+    for r in L: seen_ids[r[7]].append(club)
+renamed = 0
+for pid, clubs in seen_ids.items():
+    if len(clubs) < 2: continue
+    keep = home.get(pid) if home.get(pid) in clubs else clubs[0]
+    for club in clubs:
+        if club == keep: continue
+        cs = re.sub(r"[^a-z0-9]+", "-", norm(club)).strip("-")
+        for r in squads[club]:
+            if r[7] == pid: r[7] = f"{pid}--{cs}"; renamed += 1
+print("homónimos con id propio:", renamed)
 json.dump({"squads": squads}, open(os.path.join(ROOT, "src/data/squads.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(names, open(os.path.join(ROOT, "src/data/names.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 tot = sum(len(v) for v in squads.values())

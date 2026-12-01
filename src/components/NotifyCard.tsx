@@ -5,7 +5,7 @@ import { read } from "@/lib/storage";
 import { play } from "@/lib/sound";
 import { Ico } from "./GameIcon";
 
-/** Perfil: activar o desactivar los avisos al celular. */
+/** Perfil: activar o desactivar las notificaciones al celular. */
 export function NotifyCard() {
   const [st, setSt] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -21,16 +21,16 @@ export function NotifyCard() {
   return (
     <section className="card notify">
       <div className="notify-txt">
-        <b><Ico id="reloj" size={18} /> Avisos</b>
+        <b><Ico id="reloj" size={18} /> Notificaciones</b>
         <p className="muted small">
-          {st === "ios-install" ? "En iPhone, primero agregá la app a tu pantalla de inicio (Compartir → Agregar a inicio) y abrila desde ahí."
-            : st === "denied" ? "Bloqueaste los avisos para este sitio. Para activarlos, habilitá las notificaciones en los ajustes del navegador."
-            : st === "on" ? "Te avisamos cuando salen los retos del día y cuando hay novedades."
-            : "Recibí un aviso cuando salen los retos nuevos del día y cuando hay novedades. Nada más."}
+          {st === "ios-install" ? "En iPhone, para recibir notificaciones primero agregá la app a tu pantalla de inicio (Compartir → Agregar a inicio) y abrila desde ahí."
+            : st === "denied" ? "Bloqueaste las notificaciones de este sitio. Para activarlas, habilitá las notificaciones en los ajustes del navegador."
+            : st === "on" ? "Te mandamos una notificación cuando salen los retos del día y cuando hay novedades."
+            : "Recibí una notificación cuando salen los retos nuevos del día y cuando hay novedades. Nada más."}
         </p>
         {fail && <p className="small" style={{ color: "#f87171", margin: 0 }}>No se pudo activar. Probá de nuevo en un rato.</p>}
       </div>
-      {(st === "on" || st === "off") && <button className={`btn ${st === "on" ? "btn-ghost" : "btn-primary"}`} disabled={busy} onClick={toggle}>{st === "on" ? "Desactivar" : "Activar avisos"}</button>}
+      {(st === "on" || st === "off") && <button className={`btn ${st === "on" ? "btn-ghost" : "btn-primary"}`} disabled={busy} onClick={toggle}>{st === "on" ? "Desactivar" : "Activar notificaciones"}</button>}
     </section>
   );
 }

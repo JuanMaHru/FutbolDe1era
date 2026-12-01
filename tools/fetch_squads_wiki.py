@@ -47,9 +47,16 @@ def search(q):
         except Exception:
             time.sleep(3 * (i + 1))
     return []
+# Artículos fijados a mano: la búsqueda elegía otro club (City → United, Cerro → Cerro Largo, el equipo B del Sporting…).
+FORCE = {
+    "Manchester City": "Manchester City F.C.", "Cerro": "C.A. Cerro", "Gimnasia y Esgrima LP": "Club de Gimnasia y Esgrima La Plata",
+    "Monterrey": "C.F. Monterrey", "Olympique de Marsella": "Olympique de Marseille", "Sporting CP": "Sporting CP", "Colonia": "1. FC Köln",
+    "Nottingham Forest": "Nottingham Forest F.C.", "Bayern Múnich": "FC Bayern Munich", "Philadelphia Union": "Philadelphia Union", "Real Sociedad": "Real Sociedad", "Hamburgo": "Hamburger SV", "Excelsior": "Excelsior Rotterdam",
+}
 def club_titles():
     out = {}
     for name, lg, strength, country in world:
+        if name in FORCE: out[name] = FORCE[name]; continue
         found = None
         for q in (f"{name} football club {COUNTRY_WORD.get(country, '')}", f"{name} FC"):
             for t in search(q):
@@ -62,11 +69,11 @@ def club_titles():
 
 FS = re.compile(r"\{\{\s*[Ff]s player\s*\|(.*?)\}\}\s*(?=\{\{|$|<|\n)", re.S)
 def parse_squad(txt):
-    m = re.search(r"\{\{\s*[Ff]s start[^}]*\}\}(.*?)\{\{\s*[Ff]s end", txt, re.S)
+    m = re.search(r"\{\{\s*(?:[Ff]s|[Ff]ootball squad) start[^}]*\}\}(.*?)\{\{\s*(?:[Ff]s|[Ff]ootball squad) end", txt, re.S)
     if not m: return []
     out = []
     for line in m.group(1).splitlines():
-        if not re.search(r"\{\{\s*[Ff]s player", line): continue
+        if not re.search(r"\{\{\s*(?:[Ff]s|[Ff]ootball squad) player", line): continue
         f = dict(re.findall(r"\|\s*(no|nat|pos|name)\s*=\s*((?:\[\[[^\]]*\]\]|[^|}])*)", line))
         nm = f.get("name", "").strip()
         link = re.match(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]", nm)

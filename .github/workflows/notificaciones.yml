@@ -1,4 +1,4 @@
-name: avisos
+name: notificaciones
 # Avisos al celular (Web Push).
 # - Todos los días a las 00:05 de Argentina (03:05 UTC): "¡Ya están los retos de hoy!".
 # - A mano (Actions → avisos → Run workflow): un aviso con el título y texto que escribas.
