@@ -1,3 +1,16 @@
 [
-  { "id": "tateti-1vs1", "titulo": "¡Nuevo: Tateti 1 vs 1! ⚽", "texto": "Desafiá a un amigo por link y ganale con tres en línea.", "ruta": "/tateti" }
+  {
+    "id": "tateti-1vs1",
+    "titulo": "¡Nuevo: Tateti 1 vs 1! ⚽",
+    "texto": "Desafiá a un amigo por link y ganale con tres en línea.",
+    "ruta": "/tateti"
+  },
+  {
+    "id": "mentiroso-1vs1",
+    "titulo": "¡Nuevo: Mentiroso 1 vs 1! 🤥",
+    "texto": "¿Cuántos jugadores podés nombrar? Apostá contra un amigo y cantale ¡Mentiroso!",
+    "ruta": "/mentiroso",
+    "imagen": "/img/notif/mentiroso.jpg",
+    "boton": "Desafiar"
+  }
 ]
