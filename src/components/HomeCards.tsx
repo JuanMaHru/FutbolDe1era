@@ -23,6 +23,7 @@ interface Mode {
 const MODES: Mode[] = [
   { id: "carrera", href: "/carrera", badge: "new", desc: "Creá tu jugador, ganá títulos, elegí tus pases y llegá a la Selección" },
   { id: "mododt", href: "/modo-dt", badge: "new", desc: "Dirigí un club con su plantel real: táctica, cambios, títulos y juveniles" },
+  { id: "tateti", href: "/tateti", badge: "new", desc: "1 contra 1: desafiá a un amigo por link y ganale con tres en línea" },
   { id: "jugador", href: "/jugador", badge: "daily", desc: "Club, liga, país, posición, edad y dorsal" },
   { id: "dt", href: "/dt", badge: "daily", desc: "Equipo, liga, país, edad y cómo jugaba" },
   { id: "tray", href: "/trayectoria", badge: "new", desc: "Cada error revela un club de su carrera" },

@@ -39,6 +39,7 @@ const es = {
   "mode.archivo": "Archivo",
   "mode.carrera": "Modo Carrera",
   "mode.mododt": "Modo DT",
+  "mode.tateti": "Tateti 1 vs 1",
   "mode.wordle": "Palabra Crack",
   "mode.bingo": "Bingo Futbolero",
   "mode.once": "Armá el 11",

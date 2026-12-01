@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "pronto";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "tateti" | "pronto";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -166,6 +166,19 @@ export function ModeArt({ mode }: { mode: ModeId }) {
           <span className="mm-arrows"><b>▲</b><b>▼</b></span>
           <span className="mm-b">?</span>
         </div>
+      );
+    case "tateti":
+      return (
+        <svg className="art" viewBox="0 0 160 110" aria-hidden>
+          <g stroke={CH} strokeWidth="3" strokeLinecap="round" opacity="0.85">
+            <path d="M66 14v82M94 14v82M38 41h84M38 69h84" />
+          </g>
+          <circle cx="52" cy="27" r="9" fill="none" stroke={AC} strokeWidth="4" />
+          <circle cx="80" cy="55" r="9" fill="none" stroke={AC} strokeWidth="4" />
+          <circle cx="108" cy="83" r="9" fill="none" stroke={AC} strokeWidth="4" />
+          <g stroke={Y} strokeWidth="4" strokeLinecap="round"><path d="M101 20l14 14M115 20l-14 14" /><path d="M45 76l14 14M59 76l-14 14" /></g>
+          <path d="M44 20 L116 90" stroke={AC} strokeWidth="2.5" strokeDasharray="4 4" opacity="0.7" />
+        </svg>
       );
     case "bingo":
       return (

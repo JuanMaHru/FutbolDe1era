@@ -59,6 +59,7 @@ export function GuessInput<T extends Entity>({
               <li key={r.id} role="option" aria-selected={i === active}>
                 <button type="button" className={i === active ? "active" : ""} onMouseEnter={() => setActive(i)} onClick={() => pick(r)}>
                   {r.name}
+                  {"hint" in r && (r as { hint?: string }).hint ? <small className="sug-hint">{(r as { hint?: string }).hint}</small> : null}
                 </button>
               </li>
             ))

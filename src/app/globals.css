@@ -1905,3 +1905,48 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .pr-vs small { color: var(--muted); font-weight: 700; }
 .pr-vs-x { font: 800 34px/1 var(--display); color: #f5c542; }
 .pr-story .pr-hoy-row span { font-size: 19px; }
+.suggestions .sug-hint { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+
+/* ===== Tateti 1 vs 1 ===== */
+.tt-title { margin: 6px 0 12px; font-size: 34px; }
+.tt { display: grid; gap: 10px; }
+.tt-players { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tt-player { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; display: grid; gap: 2px; transition: border-color .2s, transform .2s; }
+.tt-player b { font: 800 16px/1.1 var(--display); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-player span { font-size: 12px; color: var(--muted); }
+.tt-player.s0 b { color: var(--accent); } .tt-player.s1 b { color: #f5c542; }
+.tt-player.on.s0 { border-color: var(--accent); transform: translateY(-2px); } .tt-player.on.s1 { border-color: #f5c542; transform: translateY(-2px); }
+.tt-turn { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 12px; font-weight: 800; }
+.tt-turn.s0 { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); } .tt-turn.s1 { background: color-mix(in srgb, #f5c542 18%, var(--surface)); }
+.tt-turn b { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.tt-turn b.low { color: #f87171; animation: pulse 1s infinite; }
+.tt-last { margin: 0; font-size: 13px; font-weight: 700; text-align: center; }
+.tt-last.ok { color: var(--accent); } .tt-last.no { color: #f87171; }
+.tt-grid { display: grid; grid-template-columns: 78px repeat(3, 1fr); gap: 5px; }
+.tt-row { display: contents; }
+.tt-corner { display: grid; place-items: center; color: var(--muted); }
+.tt-axis { display: grid; justify-items: center; align-content: center; gap: 3px; text-align: center; min-height: 64px; padding: 4px 2px; }
+.tt-axis span { font: 700 11px/1.1 var(--font); }
+.tt-flag { font-size: 30px; line-height: 1; }
+.tt-cell { aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--chalk); font: 800 13px/1.1 var(--font); padding: 4px; display: grid; place-items: center; text-align: center; cursor: pointer; transition: transform .15s, background .2s, border-color .2s; }
+.tt-cell:not(:disabled):hover { border-color: var(--accent); transform: scale(1.03); }
+.tt-cell:disabled { cursor: default; }
+.tt-cell.sel { border-color: var(--chalk); background: var(--surface-2); }
+.tt-cell.own { animation: ttIn .35s cubic-bezier(.2,1.4,.4,1); }
+.tt-cell.own.s0 { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); border-color: var(--accent); }
+.tt-cell.own.s1 { background: color-mix(in srgb, #f5c542 30%, var(--surface)); border-color: #f5c542; }
+.tt-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255,255,255,.5); }
+.tt-q { font: 800 30px/1 var(--display); color: var(--muted); }
+@keyframes ttIn { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.tt-pick { display: grid; gap: 8px; }
+.tt-pick p { margin: 0; }
+.tt-result { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.tt-result h2 { margin: 0; font: 800 34px/1 var(--display); text-transform: uppercase; }
+.tt-score { margin: 0; font-size: 18px; }
+.tt-lobby, .tt-join, .tt-wait { display: grid; gap: 12px; position: relative; }
+.tt-lobby h2, .tt-join h2, .tt-wait h2 { margin: 0; font-family: var(--display); text-transform: uppercase; }
+.tt-rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); font-size: 14px; }
+.tt-link { padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px dashed var(--line); font: 700 13px/1.3 monospace; word-break: break-all; }
+.tt-err { color: #f87171; font-weight: 700; margin: 0; }
+.tt-pulse { position: absolute; top: 14px; right: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s infinite; }
+@media (max-width: 380px) { .tt-grid { grid-template-columns: 64px repeat(3, 1fr); } .tt-cell { font-size: 11px; } }

@@ -134,3 +134,109 @@ returns void language sql security definer set search_path = public as $$
   where endpoint = p_endpoint;
 $$;
 grant execute on function public.push_state(text, date, int, int) to anon, authenticated;
+
+-- ===== Duelos 1 contra 1 (tateti futbolero y los que vengan) =====
+-- La partida (tablero, turnos, jugadas) es pública para quien tenga el link (id al azar).
+-- Cada lugar (seat 0 = quien invita, 1 = quien se suma) tiene una clave secreta que solo conoce su dispositivo:
+-- solo con esa clave se puede jugar en su turno.
+create table if not exists public.duels (
+  id text primary key,
+  game text not null default 'tateti',
+  version int not null default 0,
+  state jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create table if not exists public.duel_seats (
+  id text not null references public.duels (id) on delete cascade,
+  seat int not null,
+  token text not null,
+  primary key (id, seat)
+);
+alter table public.duels enable row level security;
+alter table public.duel_seats enable row level security;
+drop policy if exists "ver duelos" on public.duels;
+create policy "ver duelos" on public.duels for select using (true);
+
+-- Actualizaciones en vivo (Supabase Realtime).
+do $$ begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'duels') then
+    alter publication supabase_realtime add table public.duels;
+  end if;
+end $$;
+
+create or replace function public.duel_create(p_game text, p_state jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_id text := substr(md5(random()::text || clock_timestamp()::text), 1, 10);
+        v_tok text := md5(random()::text || clock_timestamp()::text);
+begin
+  insert into duels (id, game, state) values (v_id, left(p_game, 20), p_state);
+  insert into duel_seats values (v_id, 0, v_tok);
+  return jsonb_build_object('id', v_id, 'token', v_tok);
+end $$;
+
+-- Sumarse al lugar libre. Devuelve la clave del lugar 1 (o null si ya estaba ocupado).
+create or replace function public.duel_join(p_id text, p_name text)
+returns text language plpgsql security definer set search_path = public as $$
+declare v_tok text := md5(random()::text || clock_timestamp()::text); v_first int := floor(random() * 2);
+begin
+  if exists (select 1 from duel_seats where id = p_id and seat = 1) then return null; end if;
+  insert into duel_seats values (p_id, 1, v_tok);
+  update duels set state = state
+      || jsonb_build_object('players', jsonb_build_array(state->'players'->0, left(coalesce(p_name, 'Invitado'), 24)),
+                            'status', 'playing', 'turn', v_first, 'turnAt', now()),
+    version = version + 1, updated_at = now()
+  where id = p_id;
+  return v_tok;
+end $$;
+
+-- Jugada: solo el lugar que tiene el turno, y sobre la última versión (si no, devuelve false y el cliente recarga).
+create or replace function public.duel_update(p_id text, p_token text, p_version int, p_state jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare v_seat int; v_state jsonb; v_ver int;
+begin
+  select seat into v_seat from duel_seats where id = p_id and token = p_token;
+  if v_seat is null then return false; end if;
+  select state, version into v_state, v_ver from duels where id = p_id for update;
+  if v_ver <> p_version or v_state->>'status' <> 'playing' or (v_state->>'turn')::int <> v_seat then return false; end if;
+  update duels set state = p_state || jsonb_build_object('turnAt', now()), version = version + 1, updated_at = now() where id = p_id;
+  return true;
+end $$;
+
+-- Si el rival no juega en 60 segundos, el otro puede pasarle el turno.
+create or replace function public.duel_skip(p_id text, p_token text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare v_seat int; v_state jsonb;
+begin
+  select seat into v_seat from duel_seats where id = p_id and token = p_token;
+  if v_seat is null then return false; end if;
+  select state into v_state from duels where id = p_id for update;
+  if v_state->>'status' <> 'playing' or (v_state->>'turn')::int = v_seat
+     or (v_state->>'turnAt')::timestamptz > now() - interval '60 seconds' then return false; end if;
+  update duels set state = state || jsonb_build_object('turn', v_seat, 'turnAt', now(),
+      'last', jsonb_build_object('seat', 1 - v_seat, 'timeout', true)),
+    version = version + 1, updated_at = now() where id = p_id;
+  return true;
+end $$;
+
+-- Revancha: partida nueva con los mismos dos lugares (y las mismas claves).
+create or replace function public.duel_rematch(p_id text, p_token text, p_state jsonb)
+returns text language plpgsql security definer set search_path = public as $$
+declare v_seat int; v_new text := substr(md5(random()::text || clock_timestamp()::text), 1, 10); v_old jsonb;
+begin
+  select seat into v_seat from duel_seats where id = p_id and token = p_token;
+  if v_seat is null then return null; end if;
+  select state into v_old from duels where id = p_id for update;
+  if v_old ? 'rematch' then return v_old->>'rematch'; end if;
+  insert into duels (id, game, state) select v_new, game, p_state || jsonb_build_object('turnAt', now()) from duels where id = p_id;
+  insert into duel_seats select v_new, seat, token from duel_seats where id = p_id;
+  update duels set state = state || jsonb_build_object('rematch', v_new), version = version + 1, updated_at = now() where id = p_id;
+  return v_new;
+end $$;
+
+grant execute on function public.duel_create(text, jsonb) to anon, authenticated;
+grant execute on function public.duel_join(text, text) to anon, authenticated;
+grant execute on function public.duel_update(text, text, int, jsonb) to anon, authenticated;
+grant execute on function public.duel_skip(text, text) to anon, authenticated;
+grant execute on function public.duel_rematch(text, text, jsonb) to anon, authenticated;
