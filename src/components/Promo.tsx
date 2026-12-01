@@ -156,7 +156,7 @@ export function Promo() {
   useEffect(() => { setMounted(true); document.documentElement.classList.add("clip-mode"); return () => document.documentElement.classList.remove("clip-mode"); }, []);
   if (!mounted) return null;
   return createPortal(
-    <div className={`promo pr-${f} pr-t-${t}`}>
+    <div className={`promo-page pr-${f} pr-t-${t}`}>
       <div className="pr-bg" aria-hidden />
       <Body t={t} />
     </div>,

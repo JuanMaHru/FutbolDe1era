@@ -1752,12 +1752,12 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .screen-in:has(.lift), .screen-in:has(.lift) > * { animation: none !important; }
 
 /* ===== Piezas para redes (/promo): diseñadas a 540 px de ancho, se exportan al doble ===== */
-.promo { position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: flex; flex-direction: column; padding: 18px 24px 18px; color: var(--chalk); background: var(--bg); font-family: var(--font); }
+.promo-page { position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: flex; flex-direction: column; padding: 18px 24px 18px; color: var(--chalk); background: var(--bg); font-family: var(--font); }
 .pr-bg { position: absolute; inset: 0; z-index: -1; background:
   radial-gradient(120% 60% at 50% -10%, hsl(145 70% 30% / .45), transparent 60%),
   radial-gradient(90% 50% at 50% 110%, hsl(218 70% 30% / .6), transparent 70%),
   repeating-linear-gradient(90deg, transparent 0 54px, rgba(255,255,255,.025) 54px 108px), var(--bg); }
-.promo > *:not(.pr-bg) { position: relative; }
+.promo-page > *:not(.pr-bg) { position: relative; }
 .pr-top { display: flex; justify-content: center; }
 .pr-head { text-align: center; margin-top: 8px; }
 .pr-kicker { display: inline-block; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 800 13px/1.2 var(--font); letter-spacing: .12em; text-transform: uppercase; }
