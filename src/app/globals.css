@@ -1890,3 +1890,18 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .acc-delete { margin-top: 10px; font-size: 13px; }
 .acc-delete summary { cursor: pointer; color: var(--muted); }
 .acc-delete .danger { color: #f87171; border-color: #f87171; margin-top: 6px; }
+.pr-hoy { display: grid; gap: 10px; width: 100%; }
+.pr-hoy-row { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 10px 14px; }
+.pr-hoy-row b { font: 800 22px/1 var(--display); text-transform: uppercase; color: var(--accent); }
+.pr-hoy-row span { font: 700 16px/1.25 var(--font); }
+.pr-dato { text-align: center; display: grid; gap: 6px; }
+.pr-dato b { font: 800 84px/1 var(--display); color: #f5c542; }
+.pr-dato span { font: 700 18px/1.2 var(--font); color: var(--muted); }
+.pr-dato p { margin: 18px 0 0; font: 700 17px/1.3 var(--font); }
+.pr-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; width: 100%; }
+.pr-vs > div { display: grid; justify-items: center; gap: 6px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 10px; }
+.pr-vs-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 800 26px/1 var(--display); }
+.pr-vs b { font: 800 28px/1 var(--display); text-transform: uppercase; }
+.pr-vs small { color: var(--muted); font-weight: 700; }
+.pr-vs-x { font: 800 34px/1 var(--display); color: #f5c542; }
+.pr-story .pr-hoy-row span { font-size: 19px; }

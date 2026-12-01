@@ -13,8 +13,18 @@ import { Kit } from "./art/Kit";
 import { PackArt } from "./PackOpener";
 import { GameIcon } from "./GameIcon";
 import { SITE_URL } from "@/lib/site";
+import { efemerides } from "@/lib/efemerides";
+import { THEMES } from "@/lib/game/masomenos";
+import { PLAYERS } from "@/lib/game/games";
+import { fameOf } from "@/lib/difficulty";
+import { clubName } from "@/lib/clubs";
 
-export const PROMO_TEMPLATES = ["juegos", "trofeos", "carrera", "album", "dt", "reto"] as const;
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const seedOf = () => Number(new URLSearchParams(location.search).get("seed") ?? Math.floor(Date.now() / 864e5));
+const pick = <T,>(arr: T[], s: number) => arr[((s % arr.length) + arr.length) % arr.length];
+const top = () => PLAYERS.filter((p) => fameOf(p.id) > 0).sort((a, b) => fameOf(b.id) - fameOf(a.id)).slice(0, 80);
+
+export const PROMO_TEMPLATES = ["juegos", "trofeos", "carrera", "album", "dt", "reto", "hoy", "dato", "encuesta"] as const;
 type T = (typeof PROMO_TEMPLATES)[number];
 const SITE = SITE_URL.replace(/^https?:\/\//, "");
 
@@ -82,6 +92,48 @@ function Body({ t }: { t: T }) {
           </div>
         </Frame>
       );
+    case "hoy": {
+      const d = new URLSearchParams(location.search).get("d");
+      const e = efemerides(d ? new Date(`2026-${d}T15:00:00Z`) : new Date());
+      const [mm, dd] = e.md.split("-").map(Number);
+      const items = [
+        ...e.events.map((h) => ({ big: `Hace ${h.ago} años`, text: h.text })),
+        ...e.births.slice(0, 3).map((b) => ({ big: `Cumple ${b.age}`, text: b.name })),
+        ...e.clubs.slice(0, 2).map((c) => ({ big: `${c.years} años`, text: `Se fundó ${clubName(c.club)}` })),
+        ...e.soon.slice(0, 2).map((h) => ({ big: `${h.inDays === 1 ? "Mañana" : `En ${h.inDays} días`} · hace ${(d ? 2026 : new Date().getFullYear()) - h.year} años`, text: h.text })),
+      ].slice(0, 4);
+      return (
+        <Frame kicker="Un día como hoy" title={<>{dd} de <span className="hl">{MESES[mm - 1]}</span></>} sub="Lo que pasó en el fútbol en esta fecha." cta="Todos los días, en la página de inicio">
+          <div className="pr-hoy">{items.map((x, i) => <div key={i} className="pr-hoy-row"><b>{x.big}</b><span>{x.text}</span></div>)}</div>
+        </Frame>
+      );
+    }
+    case "dato": {
+      const s = seedOf();
+      const themes = THEMES.filter((th) => th.kind === "jugador" && ["goles", "partidos", "clubes", "valormax", "altura"].includes(th.id));
+      const th = pick(themes, s);
+      const ids = new Set(top().map((p) => p.id));
+      const items = th.items(new Date()).filter((x) => ids.has(x.id)).sort((a, b) => b.value - a.value);
+      const it = pick(items.slice(0, 12), Math.floor(s / themes.length));
+      return (
+        <Frame kicker="¿Sabías que…?" title={<>{it?.name ?? "—"}</>} sub={th.label} cta="¿Más o menos? Jugalo gratis">
+          <div className="pr-dato"><b>{it ? th.fmt(it.value) : ""}</b><span>{it ? clubName(it.sub) : ""}</span><p>¿Lo sabías? Contalo en los comentarios.</p></div>
+        </Frame>
+      );
+    }
+    case "encuesta": {
+      const s = seedOf(), list = top().slice(0, 40);
+      const a = pick(list, s), b = pick(list.filter((p) => p.id !== a.id && p.position === a.position), s * 7 + 3) ?? pick(list, s + 1);
+      return (
+        <Frame kicker="Encuesta" title={<>¿Quién fue <span className="hl">mejor?</span></>} sub="Votá en los comentarios: 1 o 2." cta="Jugá con los que saben de fútbol">
+          <div className="pr-vs">
+            <div><span className="pr-vs-n">1</span><b>{a.name}</b><small>{clubName(a.club)}</small></div>
+            <span className="pr-vs-x">VS</span>
+            <div><span className="pr-vs-n">2</span><b>{b.name}</b><small>{clubName(b.club)}</small></div>
+          </div>
+        </Frame>
+      );
+    }
     case "reto":
       return (
         <Frame kicker="Reto del día" title={<>¿Quién <span className="hl">es?</span></>} sub="Un jugador nuevo todos los días. Seis intentos y pistas que te acercan." cta="Jugá el de hoy">

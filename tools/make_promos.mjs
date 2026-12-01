@@ -6,13 +6,14 @@ import { mkdirSync } from "node:fs";
 const base = process.argv[2] ?? "http://localhost:3000";
 const out = process.argv[3] ?? "promos";
 mkdirSync(out, { recursive: true });
-const T = ["juegos", "trofeos", "carrera", "album", "dt", "reto"];
+const T = (process.argv[4] ?? "juegos,trofeos,carrera,album,dt,reto,hoy,dato,encuesta").split(",");
+const DAY = (process.argv[5] ?? "").trim();
 const F = { post: [540, 675], story: [540, 960] };
 const b = await chromium.launch();
 for (const [f, [w, h]] of Object.entries(F)) {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   for (const t of T) {
-    await p.goto(`${base}/promo?t=${t}&f=${f}`, { waitUntil: "networkidle" });
+    await p.goto(`${base}/promo?t=${t}&f=${f}${DAY && t === "hoy" ? `&d=${DAY}` : ""}`, { waitUntil: "networkidle" });
     await p.waitForTimeout(900);
     await p.screenshot({ path: `${out}/${t}-${f}.png` });
     console.log(`${out}/${t}-${f}.png`);

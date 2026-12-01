@@ -35,11 +35,11 @@ function Logo({ t, size = 20 }: { t: TeamT; size?: number }) {
 }
 
 export function Tablas() {
-  const [comp, setComp] = useState("PL");
+  const [comp, setComp] = useState("ARG");
   const [data, setData] = useState<Data | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [fav, setFav] = useState<Fav | null>(null);
-  useEffect(() => { const f = read<Fav | null>("tablas:fav", null); setFav(f); setComp(read<string>("tablas:comp", f?.comp ?? "PL")); }, []);
+  useEffect(() => { const f = read<Fav | null>("tablas:fav", null); setFav(f); setComp(read<string>("tablas:comp", f?.comp ?? "ARG")); }, []);
   useEffect(() => {
     let alive = true;
     setData(null); setErr(null);

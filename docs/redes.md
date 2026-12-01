@@ -1,0 +1,28 @@
+# Redes: qué publicar y cómo generarlo
+
+Todo se genera desde GitHub → **Actions** (no hace falta instalar nada):
+
+- **Generar clips para redes**: videos verticales de 11 a 14 segundos, con voz, subtítulos y efectos. Formatos: `tray` (trayectoria), `quien` (4 pistas), `ordenar`, `vale` (¿quién vale más?) o `mezcla`.
+- **Generar imágenes para redes**: posteos (1080×1350) e historias (1080×1920). Plantillas: `hoy` (un día como hoy), `dato` (¿sabías que…?), `encuesta` (¿quién fue mejor?), `reto`, `juegos`, `trofeos`, `carrera`, `album`, `dt`.
+
+Al terminar cada corrida, abajo de todo aparece el archivo para descargar (.zip).
+
+## Calendario semanal sugerido
+
+| Día | TikTok / Reels / Shorts | Instagram feed o historias | Para qué |
+|---|---|---|---|
+| Lunes | Clip `quien` | Historia: `hoy` | Arrancar la semana con un reto fácil de comentar |
+| Martes | Clip `tray` | Posteo: `dato` | El formato que más se comparte |
+| Miércoles | Clip `vale` | Historia: `encuesta` (con la encuesta de Instagram) | Comentarios y votos |
+| Jueves | Clip `ordenar` | Posteo: `trofeos` o `carrera` | Mostrar el Modo Carrera |
+| Viernes | Clip `tray` | Historia: `reto` | Llevar gente al reto del finde |
+| Sábado | Clip `quien` | Historia: resultado propio del reto (botón "Imagen para historias") | Prueba social |
+| Domingo | Clip `mezcla` | Posteo: `album` | Álbum y sobres |
+
+## Consejos
+
+- **Primer segundo**: el gancho ya viene en el clip; no lo cortes.
+- **Música**: generá con efectos "ninguno" y poné un sonido en tendencia desde la app (más alcance y sin problemas de derechos).
+- **Link en la bio**: `futbol-de1era.vercel.app/?ref=tiktok` (o `?ref=instagram`). En `/metricas` vas a ver cuántos llegaron de cada red.
+- **Responder comentarios** en la primera hora ayuda mucho al alcance.
+- **Constancia** > perfección: 1 clip por día durante 30 días rinde más que 5 en un día.
