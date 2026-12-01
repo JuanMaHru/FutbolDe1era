@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { addShopPacks, PACK_INFO, SHOP_PACK_SIZE, type PackTier } from "@/lib/album";
@@ -46,13 +47,14 @@ export function Shop() {
     const ok = await showRewarded("sobre-gratis");
     setWatching(false);
     if (!ok) return;
-    countReward("pack"); addShopPacks(1); play("win");
+    countReward("pack"); track("ad_reward", { item: "sobre" }); addShopPacks(1); play("win");
     setAdLeft(rewardsLeft("pack", AD_PACKS_PER_DAY));
     setDone("¡Gracias! Te ganaste 1 sobre. Abrilo en el álbum.");
   };
   const buy = (n: number, cost: number, tier: PackTier) => {
     if (!spendRep(cost)) { play("lose"); return; }
     addShopPacks(n, tier);
+    track("shop_buy", { item: `sobre-${tier}`, n, cost });
     play("win");
     setBalance(repBalance(loadProfile()));
     setDone(`¡Listo! ${n === 1 ? "Te llevaste 1 sobre" : `Te llevaste ${n} sobres`}. Abrilos en el álbum.`);

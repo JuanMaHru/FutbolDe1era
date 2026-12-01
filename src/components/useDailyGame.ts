@@ -5,6 +5,7 @@ import type { GameId } from "@/lib/game/types";
 import { loadState, loadStats, recordArchive, recordFinish, saveState, type BaseState, type GameStats } from "@/lib/progress";
 import { notifyProfileChange, read, write } from "@/lib/storage";
 import { dailyMeta } from "@/lib/game/daily-games";
+import { setMetricsGame, track } from "@/lib/metrics";
 
 export type DailyMode = "daily" | "archive";
 
@@ -26,7 +27,10 @@ export function useDailyGame<S extends BaseState>(game: GameId, day: number | un
     const k = isArchive ? dayToKey(day!) : today;
     setKey(k);
     setMode(isArchive ? "archive" : "daily");
-    setState(loadState<S>(game, k, init(k)));
+    const st0 = loadState<S>(game, k, init(k));
+    setState(st0);
+    setMetricsGame(game);
+    track("game_open", { game, mode: isArchive ? "archive" : "daily", done: !!st0.done });
     setStats(loadStats(game, dailyMeta(game).max));
     setRepGain(null);
     if (!read<boolean>(`seenHelp:${game}`, false)) {
@@ -54,6 +58,7 @@ export function useDailyGame<S extends BaseState>(game: GameId, day: number | un
       } else {
         setRepGain(recordArchive(game, key, pts).repGain);
       }
+      track("game_end", { game, won, tries, mode });
       notifyProfileChange();
     },
     [game, key, mode],

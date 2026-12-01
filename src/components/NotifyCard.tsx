@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import { useEffect, useState } from "react";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push";
 import { read } from "@/lib/storage";
@@ -15,7 +16,7 @@ export function NotifyCard() {
   const toggle = async () => {
     play("click"); setBusy(true); setFail(false);
     if (st === "on") { await disablePush(); setSt("off"); }
-    else { const ok = await enablePush(read<string>("lang", "es")); setSt(ok ? "on" : Notification.permission === "denied" ? "denied" : "off"); setFail(!ok); }
+    else { const ok = await enablePush(read<string>("lang", "es")); setSt(ok ? "on" : Notification.permission === "denied" ? "denied" : "off"); setFail(!ok); track(ok ? "notif_on" : "notif_fail"); }
     setBusy(false);
   };
   return (

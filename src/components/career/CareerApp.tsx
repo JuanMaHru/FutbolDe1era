@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as E from "@/lib/career/engine";
@@ -54,7 +55,7 @@ export function CareerApp() {
   if (s === undefined) return <div className="card muted" style={{ marginTop: 24 }}>Cargando tu carrera…</div>;
   return (
     <>
-      {!s ? <Create onCreate={save} migrated={migrated} /> : <Hub s={s} save={save} />}
+      {!s ? <Create onCreate={(n) => { track("career_new", { pos: n.position, nat: n.nationality }); save(n); }} migrated={migrated} /> : <Hub s={s} save={save} />}
     </>
   );
 }

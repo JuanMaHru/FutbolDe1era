@@ -1,4 +1,5 @@
 "use client";
+import { trackShare } from "@/lib/metrics";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BRAND, GAMES, type GuessGameId } from "@/lib/game/games";
@@ -185,6 +186,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
     if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
       try {
         await navigator.share({ text });
+        trackShare("app");
         return;
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
@@ -192,6 +194,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
     }
     try {
       await navigator.clipboard.writeText(text);
+      trackShare("copy");
       flash(t("result.copied"));
     } catch {
       flash(t("result.copyFail"));

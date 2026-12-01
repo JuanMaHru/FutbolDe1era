@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PACK_INFO, SHOP_PACK_SIZE, type PackTier, type Sticker as S } from "@/lib/album";
@@ -36,6 +37,7 @@ export function PackOpener({ got, fresh, tier, edition, onPasteNew, onClose, mor
   onPasteNew: () => void; onClose: () => void; more: number; onMore: () => void;
 }) {
   const [stage, setStage] = useState<Stage>("pack");
+  useEffect(() => { track("pack_open", { tier }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [i, setI] = useState(0);
   const [suspense, setSuspense] = useState(false);
   const [confetti, setConfetti] = useState(0);

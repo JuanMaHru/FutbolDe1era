@@ -1865,3 +1865,28 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .f-ordenar .clip-count { margin-bottom: 18vw; }
 .clip-mid { padding-bottom: 20vw; }
+
+/* ===== /metricas ===== */
+.metrics { display: grid; gap: 14px; }
+.metrics h2 { margin: 0 0 8px; font-family: var(--display); text-transform: uppercase; font-size: 18px; letter-spacing: .02em; }
+.m-range { display: flex; gap: 6px; }
+.m-range button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--chalk); font-weight: 700; cursor: pointer; }
+.m-range button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.m-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.m-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+.m-tile span { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.m-tile b { font-family: var(--display); font-size: 34px; line-height: 1.05; }
+.m-tile small { color: var(--muted); }
+.m-bars { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--line); }
+.m-bar { flex: 1; min-width: 3px; min-height: 2px; padding: 0; border: 0; border-radius: 4px 4px 0 0; background: var(--accent); cursor: pointer; opacity: .85; }
+.m-bar:hover, .m-bar:focus-visible { opacity: 1; outline: 2px solid var(--chalk); outline-offset: 1px; }
+.m-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.m-tip { margin: 8px 0 0; font-size: 14px; min-height: 20px; }
+.m-table-wrap { overflow-x: auto; }
+.m-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.m-table th, .m-table td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.m-table th:first-child, .m-table td:first-child { text-align: left; white-space: normal; }
+.m-table th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.acc-delete { margin-top: 10px; font-size: 13px; }
+.acc-delete summary { cursor: pointer; color: var(--muted); }
+.acc-delete .danger { color: #f87171; border-color: #f87171; margin-top: 6px; }

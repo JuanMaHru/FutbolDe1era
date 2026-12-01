@@ -5,6 +5,8 @@ import { THEME_BOOT } from "@/lib/theme";
 import { Footer } from "@/components/LegalNotice";
 import { TabBar } from "@/components/TabBar";
 import { CloudSync } from "@/components/Account";
+import { MetricsBoot } from "@/components/MetricsBoot";
+import { Analytics } from "@vercel/analytics/next";
 import { ADS_CLIENT, ADS_TEST } from "@/lib/ads";
 import { FONTS_URL, SITE_URL } from "@/lib/site";
 
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <TabBar />
         <CloudSync />
+        <MetricsBoot />
+        <Analytics />
       </body>
     </html>
   );

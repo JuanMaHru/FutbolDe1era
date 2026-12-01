@@ -1,4 +1,5 @@
 "use client";
+import { trackShare } from "@/lib/metrics";
 import { GameIcon } from "./GameIcon";
 import { DAILY } from "@/lib/game/daily-games";
 import Link from "next/link";
@@ -81,6 +82,7 @@ export async function shareResult(text: string, toast: (m: string) => void) {
   if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
     try {
       await navigator.share({ text });
+      trackShare("app");
       return;
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
@@ -88,6 +90,7 @@ export async function shareResult(text: string, toast: (m: string) => void) {
   }
   try {
     await navigator.clipboard.writeText(text);
+    trackShare("copy");
     toast(t("result.copied"));
   } catch {
     toast(t("result.copyFail"));

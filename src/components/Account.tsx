@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import * as C from "@/lib/cloud";
@@ -58,6 +59,7 @@ export function AccountCard() {
     (async () => {
       const remote = await C.fetchRemote();
       const known = read<string>("cloud:user", "") === user.id;
+      if (!known) track("login");
       const local = C.summary(C.localSnapshot());
       const localEmpty = !local.days && !local.stickers && !local.career;
       if (known) {
@@ -94,7 +96,7 @@ export function AccountCard() {
           <b>Guardá tu progreso</b>
           <p className="muted small">Entrá con tu cuenta de Google y no pierdas tus rachas, tu álbum ni tu carrera si cambiás de celular. Es opcional.</p>
         </div>
-        <button className="btn google-btn" onClick={() => { play("click"); void C.signInWithGoogle(); }}><GoogleG /> Continuar con Google</button>
+        <button className="btn google-btn" onClick={() => { play("click"); track("login_start"); void C.signInWithGoogle(); }}><GoogleG /> Continuar con Google</button>
       </section>
     );
   }
@@ -114,6 +116,17 @@ export function AccountCard() {
         </div>
         <button className="btn btn-ghost" onClick={async () => { await C.flushSync(); await C.signOut(); C.setSyncing(false); setUser(null); }}>Salir</button>
       </div>
+      <details className="acc-delete">
+        <summary>Borrar mi cuenta</summary>
+        <p className="muted small">Se borra tu cuenta y el progreso guardado en la nube. Lo que tengas en este dispositivo no se toca. No se puede deshacer.</p>
+        <button className="btn btn-ghost danger" disabled={busy} onClick={async () => {
+          if (!confirm("¿Seguro? Se borra tu cuenta y tu progreso guardado en la nube.")) return;
+          setBusy(true); C.setSyncing(false);
+          const ok = await C.deleteAccount();
+          setBusy(false);
+          if (ok) { write("cloud:user", ""); write("cloud:last", 0); setUser(null); } else alert("No se pudo borrar. Probá de nuevo o escribinos.");
+        }}>Borrar mi cuenta definitivamente</button>
+      </details>
       {choice && (
         <div className="acc-choice">
           <p><b>Tenés progreso en este dispositivo y en tu cuenta.</b> ¿Con cuál te quedás? El otro se reemplaza.</p>

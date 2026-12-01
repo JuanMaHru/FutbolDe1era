@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/metrics";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as D from "@/lib/dt/engine";
@@ -34,7 +35,7 @@ export function DTApp() {
   }, []);
   const save = (n: DTState | null) => { setS(n); write(KEY, n); };
   if (!ready || s === undefined) return <div className="card muted" style={{ marginTop: 24 }}>Cargando los planteles…</div>;
-  return !s ? <Create onCreate={save} /> : <Hub s={s} save={save} />;
+  return !s ? <Create onCreate={(n) => { track("dt_new", { club: n.cal.club, full: !!n.playAll }); save(n); }} /> : <Hub s={s} save={save} />;
 }
 
 /* ================= Creación ================= */

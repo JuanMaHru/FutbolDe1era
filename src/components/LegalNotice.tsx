@@ -8,7 +8,7 @@ export function Footer() {
       <span>Fútbol de Primera · Proyecto de fans, sin relación con clubes, ligas ni federaciones.</span>
       <span>
         {REAL_CRESTS ? "Los escudos pertenecen a sus clubes y se muestran solo para identificarlos. " : "Escudos y trofeos ilustrados por nosotros, no oficiales. "}
-        <Link href="/aviso-legal">Aviso legal</Link> · <a href={`mailto:${CONTACT_EMAIL}?subject=Pedido%20de%20baja%20-%20F%C3%BAtbol%20de%20Primera`}>Pedidos de baja</a>
+        <Link href="/aviso-legal">Aviso legal</Link> · <Link href="/privacidad">Privacidad</Link> · <a href={`mailto:${CONTACT_EMAIL}?subject=Pedido%20de%20baja%20-%20F%C3%BAtbol%20de%20Primera`}>Pedidos de baja</a>
       </span>
     </footer>
   );
@@ -29,9 +29,11 @@ export function LegalNotice() {
           : <>Los escudos que se ven son ilustraciones propias hechas con los colores de cada club; no son los escudos oficiales.</>}
       </p>
       <h2>Trofeos y premios</h2>
-      <p>Los íconos de copas y premios son ilustraciones propias, inspiradas en los trofeos reales pero no son reproducciones de los diseños oficiales.</p>
+      <p>Los trofeos y premios son ilustraciones propias, dibujadas a partir de su forma real, sin logos oficiales.</p>
       <h2>Datos</h2>
       <p>Las trayectorias, planteles y estadísticas salen de información pública. Pueden tener errores: si ves alguno, avisanos.</p>
+      <h2>Privacidad</h2>
+      <p>Qué datos usamos y cómo borrarlos: <Link href="/privacidad">política de privacidad</Link>.</p>
       <h2>Pedidos de baja</h2>
       <p>Si sos titular de una marca, escudo o imagen y querés que la saquemos, escribinos a {mail} indicando qué contenido es. Lo retiramos a la brevedad.</p>
     </div>

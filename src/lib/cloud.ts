@@ -12,9 +12,11 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/(rest|auth)\/v1\/?$/, "").replace(/\/+$/, "");
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 export const cloudEnabled = !!(URL && KEY);
+/** Para llamadas sueltas (métricas con keepalive al cerrar la pestaña). */
+export const cloudConfig = { url: URL ?? "", key: KEY ?? "" };
 const PREFIX = "primera:v1:";
 /** Claves que no se sincronizan (preferencias del dispositivo). */
-const LOCAL_ONLY = new Set(["lang", "theme", "sound", "cloud:last", "cloud:user"]);
+const LOCAL_ONLY = new Set(["lang", "theme", "sound", "cloud:last", "cloud:user", "metrics:device", "metrics:first", "metrics:lastVisit", "push:on"]);
 export const CLOUD_EVENT = "primera:cloud";
 
 let client: SupabaseClient | null = null;
@@ -75,6 +77,15 @@ export async function signInWithGoogle() {
   const c = await sb();
   if (!c) return;
   await c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/perfil` } });
+}
+/** Borra la cuenta y el progreso guardado en la nube (lo de este dispositivo queda). */
+export async function deleteAccount(): Promise<boolean> {
+  const c = await sb();
+  if (!c) return false;
+  const { error } = await c.rpc("delete_my_account");
+  if (error) return false;
+  await c.auth.signOut();
+  return true;
 }
 export async function signOut() {
   const c = await sb();
