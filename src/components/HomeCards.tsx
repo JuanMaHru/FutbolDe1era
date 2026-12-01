@@ -125,7 +125,7 @@ export function HomeCards() {
 
 
       <h2 className="section-title">1 vs 1 <span className="section-sub">Desafiá a un amigo por link o jugá contra la compu</span></h2>
-      <div className="modes modes-duel">{MODES.filter((m) => DUEL.has(m.id)).map((m, i) => card(m, i))}</div>
+      <div className="modes modes-duel">{MODES.filter((m) => DUEL.has(m.id)).map((m, i) => card(m, i))}{card({ id: "pronto", badge: "soon", desc: "Más duelos 1 vs 1 muy pronto" }, 3)}</div>
 
       <h2 className="section-title">{t("home.pick")}</h2>
       <div className="modes">{MODES.filter((m) => !DUEL.has(m.id)).map((m, i) => card(m, i))}</div>
