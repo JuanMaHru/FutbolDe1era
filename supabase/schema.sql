@@ -248,3 +248,8 @@ grant execute on function public.duel_rematch(text, text, jsonb) to anon, authen
 -- ===== Novedades ya anunciadas (para no repetir la notificación) =====
 create table if not exists public.news_sent (id text primary key, sent_at timestamptz not null default now());
 alter table public.news_sent enable row level security;
+
+-- ===== Permisos de la cuenta del servidor (envío de notificaciones, novedades) =====
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
