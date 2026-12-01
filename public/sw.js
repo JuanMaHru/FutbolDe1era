@@ -1,6 +1,6 @@
 // Service worker de Fútbol de Primera: abre rápido y funciona sin conexión.
-const VERSION = "fdp-v2";
-const SHELL = ["/", "/carrera", "/album", "/ligas", "/perfil", "/icons/icon-192.png"];
+const VERSION = "fdp-v3";
+const SHELL = ["/", "/carrera", "/album", "/ligas", "/perfil", "/icons/icon-192-v2.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
@@ -31,8 +31,8 @@ self.addEventListener("push", (e) => {
   const title = d.title || "Fútbol de Primera";
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || "¡Ya están los retos de hoy!",
-    icon: "/icons/icon-192.png",
-    badge: "/icons/icon-192.png",
+    icon: "/icons/icon-192-v2.png",
+    badge: "/icons/icon-192-v2.png",
     tag: d.tag || "fdp",
     renotify: !!d.tag,
     data: { url: d.url || "/" },

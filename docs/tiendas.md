@@ -12,7 +12,7 @@ La app es el mismo sitio "empaquetado": cada mejora que se sube al sitio aparece
    - Descarga un .zip con el archivo **.aab** (lo que se sube a Play) y una **clave de firma** (keystore + contraseñas). **Guardá la clave en un lugar seguro**: sin ella no se puede actualizar la app.
 3. **Ficha de la tienda** (Play Console → la app → Presencia en la tienda):
    - Nombre: *Fútbol de Primera* · Descripción corta (80 caracteres) y larga.
-   - Ícono 512×512: `public/icons/icon-512.png` · Portada 1024×500 y capturas: las que generamos (carpeta de capturas).
+   - Ícono 512×512: `public/icons/icon-512-v2.png` · Portada 1024×500 y capturas: las que generamos (carpeta de capturas).
 4. **Formularios obligatorios**:
    - **Política de privacidad**: `https://futbol-de1era.vercel.app/privacidad`
    - **Eliminación de cuenta**: `https://futbol-de1era.vercel.app/perfil` (botón "Borrar mi cuenta") y la misma política.

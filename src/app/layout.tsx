@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "es_AR", url: SITE_URL, siteName: "Fútbol de Primera", title: "Fútbol de Primera · El que sabe, juega", description: DESCRIPTION },
   appleWebApp: { capable: true, title: "Fútbol de 1era", statusBarStyle: "black-translucent" },
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: "/icons/apple-touch-icon.png",
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icons/icon-192-v2.png", sizes: "192x192", type: "image/png" }],
+    apple: "/icons/apple-touch-icon-v2.png",
   },
   // Verificación de AdSense (método "etiqueta meta"): aparece sola cuando está NEXT_PUBLIC_ADSENSE_CLIENT.
   ...(ADS_CLIENT ? { other: { "google-adsense-account": ADS_CLIENT } } : {}),

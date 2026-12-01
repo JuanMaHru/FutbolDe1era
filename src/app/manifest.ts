@@ -15,9 +15,9 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "es-AR",
     categories: ["games", "sports", "entertainment"],
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/icons/icon-192-v2.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512-v2.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/maskable-512-v2.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     screenshots: [
       { src: "/screenshots/inicio.webp", sizes: "1080x1920", type: "image/webp", form_factor: "narrow", label: "Retos del día" },
@@ -25,9 +25,9 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/screenshots/album.webp", sizes: "1080x1920", type: "image/webp", form_factor: "narrow", label: "Álbum de figuritas" },
     ],
     shortcuts: [
-      { name: "Retos del día", url: "/", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Modo Carrera", url: "/carrera", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Álbum", url: "/album", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Retos del día", url: "/", icons: [{ src: "/icons/icon-192-v2.png", sizes: "192x192" }] },
+      { name: "Modo Carrera", url: "/carrera", icons: [{ src: "/icons/icon-192-v2.png", sizes: "192x192" }] },
+      { name: "Álbum", url: "/album", icons: [{ src: "/icons/icon-192-v2.png", sizes: "192x192" }] },
     ],
   };
 }

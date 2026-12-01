@@ -39,7 +39,7 @@ export function InstallApp({ variant = "banner" }: { variant?: "banner" | "butto
   if (hidden) return null;
   return (
     <div className="install-banner">
-      <img src="/icons/icon-192.png" alt="" width={44} height={44} />
+      <img src="/icons/icon-192-v2.png" alt="" width={44} height={44} />
       <div><b>Instalá Fútbol de Primera</b><span className="muted small">{help ? "En iPhone: Compartir ⬆️ → Agregar a inicio." : "Abrila como una app, más rápida y sin conexión."}</span></div>
       <button className="btn btn-primary small" onClick={install}>Instalar</button>
       <button className="icon-btn" aria-label="Ahora no" onClick={() => { write("install:dismissed", true); setHidden(true); }}>✕</button>
