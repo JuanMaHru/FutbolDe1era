@@ -12,5 +12,13 @@
     "ruta": "/mentiroso",
     "imagen": "/img/notif/mentiroso.jpg",
     "boton": "Desafiar"
+  },
+  {
+    "id": "mejor11-1vs1",
+    "titulo": "¡Nuevo: El mejor 11! ⚽",
+    "texto": "Girá la ruleta, te toca un club y elegí tu jugador. Desafiá a un amigo o a la compu.",
+    "ruta": "/mejor-11",
+    "imagen": "/img/notif/mejor11.jpg",
+    "boton": "Jugar"
   }
 ]

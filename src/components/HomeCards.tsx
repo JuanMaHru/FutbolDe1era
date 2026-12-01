@@ -12,6 +12,9 @@ import { ModeArt, type ModeId } from "./art/ModeArt";
 import { useProfile } from "./useProfile";
 import { DonateButton } from "./Donate";
 import { Efemerides } from "./Efemerides";
+import { shareResult, useToast } from "./GameParts";
+import { shareUrl } from "@/lib/site";
+import { track } from "@/lib/metrics";
 
 interface Mode {
   id: ModeId;
@@ -24,6 +27,7 @@ const MODES: Mode[] = [
   { id: "carrera", href: "/carrera", badge: "new", desc: "Creá tu jugador, ganá títulos, elegí tus pases y llegá a la Selección" },
   { id: "mododt", href: "/modo-dt", badge: "new", desc: "Dirigí un club con su plantel real: táctica, cambios, títulos y juveniles" },
   { id: "tateti", href: "/tateti", badge: "new", desc: "1 contra 1: desafiá a un amigo por link y ganale con tres en línea" },
+  { id: "mejor11", href: "/mejor-11", badge: "new", desc: "Girá la ruleta, te toca un club y elegí tu jugador. ¿Quién arma el mejor 11?" },
   { id: "mentiroso", href: "/mentiroso", badge: "new", desc: "1 contra 1: apostá cuántos jugadores sabés. Si no te creen, demostralo" },
   { id: "jugador", href: "/jugador", badge: "daily", desc: "Club, liga, país, posición, edad y dorsal" },
   { id: "dt", href: "/dt", badge: "daily", desc: "Equipo, liga, país, edad y cómo jugaba" },
@@ -85,6 +89,7 @@ export function HomeCards() {
             );
           })}
         </div>
+        <DayShare state={state} dayKey={key} />
       </section>
 
 
@@ -122,5 +127,27 @@ export function HomeCards() {
       <Efemerides />
       <div style={{ marginTop: 22 }}><DonateButton variant="card" /></div>
     </>
+  );
+}
+
+/** Resumen del día para mandar al grupo: un renglón por reto terminado. Aparece con 2 o más retos jugados. */
+function DayShare({ state, dayKey }: { state: Record<string, { daily: BaseState; streak: number }> | null; dayKey: string }) {
+  const toast = useToast();
+  if (!state || !dayKey) return null;
+  const done = DAILY.filter((g) => { const st = statusOf(state[g.id].daily); return st === "won" || st === "lost"; });
+  if (done.length < 2) return null;
+  const won = done.filter((g) => state[g.id].daily.won).length;
+  const best = Math.max(0, ...DAILY.map((g) => state[g.id].streak));
+  const lines = done.map((g) => {
+    const d = state[g.id].daily;
+    const res = d.summary ? d.summary : d.won ? `${d.guesses?.length ?? "?"}/${g.max}` : "X";
+    return `${d.won ? "🟩" : "🟥"} ${g.short}: ${res}`;
+  });
+  const text = [`⚽ Fútbol de Primera #${dayNumber(dayKey)} · Mi día`, ...lines, `🏆 ${won}/${done.length} retos${best > 1 ? ` · 🔥 racha ${best}` : ""}`, `¿Me superás? 👉 ${shareUrl("/") ?? ""}`].join("\n");
+  return (
+    <div className="board-share">
+      <button className="btn btn-primary" onClick={() => { track("share", { game: "dia", how: "resumen" }); void shareResult(text, toast.show); }}>Compartir mi día ({won}/{done.length})</button>
+      {toast.node}
+    </div>
   );
 }

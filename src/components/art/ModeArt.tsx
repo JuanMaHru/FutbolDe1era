@@ -4,7 +4,7 @@ import { DEFAULT_THEME, currentTheme } from "@/lib/theme";
 import { Kit } from "./Kit";
 import { Crest } from "./Crest";
 
-export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "tateti" | "mentiroso" | "pronto";
+export type ModeId = "jugador" | "dt" | "tray" | "traydt" | "ligas" | "archivo" | "carrera" | "wordle" | "bingo" | "once" | "masomenos" | "piramide" | "intruso" | "conexion" | "anios" | "club" | "mododt" | "tateti" | "mentiroso" | "mejor11" | "pronto";
 
 const G = "#22a95b", Y = "#e4a91c", M = "var(--miss)", CH = "#eef4ef", AC = "var(--accent)";
 
@@ -176,6 +176,18 @@ export function ModeArt({ mode }: { mode: ModeId }) {
           <rect x="78" y="44" width="64" height="40" rx="12" fill={Y} />
           <path d="M124 84 l6 14 l-16 -14z" fill={Y} />
           <text x="110" y="71" textAnchor="middle" fontSize="15" fontWeight="900" fill="#3a2600" fontFamily="system-ui">¡MENTIRA!</text>
+        </svg>
+      );
+    case "mejor11":
+      return (
+        <svg className="art" viewBox="0 0 160 110" aria-hidden>
+          <circle cx="50" cy="55" r="36" fill="none" stroke={CH} strokeWidth="3" opacity="0.85" />
+          {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M50 55 L${50 + 36 * Math.cos((i * Math.PI) / 4)} ${55 + 36 * Math.sin((i * Math.PI) / 4)}`} stroke={CH} strokeWidth="1.5" opacity="0.5" />)}
+          <path d="M50 55 L50 19 A36 36 0 0 1 75.5 29.5z" fill={AC} opacity="0.9" />
+          <path d="M50 12 l-6 -9 h12z" fill={Y} />
+          <rect x="96" y="14" width="52" height="82" rx="6" fill="none" stroke={AC} strokeWidth="2.5" />
+          <path d="M96 55h52" stroke={AC} strokeWidth="2" />
+          {[[122, 88], [106, 72], [122, 74], [138, 72], [110, 52], [134, 52], [122, 28]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="4.5" fill={i === 6 ? Y : CH} />)}
         </svg>
       );
     case "tateti":

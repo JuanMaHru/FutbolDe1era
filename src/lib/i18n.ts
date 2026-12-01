@@ -41,6 +41,7 @@ const es = {
   "mode.mododt": "Modo DT",
   "mode.tateti": "Tateti 1 vs 1",
   "mode.mentiroso": "Mentiroso 1 vs 1",
+  "mode.mejor11": "El mejor 11",
   "mode.wordle": "Palabra Crack",
   "mode.bingo": "Bingo Futbolero",
   "mode.once": "Armá el 11",

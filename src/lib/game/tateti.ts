@@ -37,14 +37,14 @@ const CLUBS = ["Real Madrid", "Barcelona", "Atlético de Madrid", "Manchester Un
 const NATIONS = ["ARG", "BRA", "URU", "ESP", "FRA", "ENG", "ITA", "GER", "POR", "NED", "COL", "BEL"];
 
 /** Jugador de la base del tateti (Wikidata: todos los que pasaron por los clubes del tablero). */
-export interface TPlayer { id: string; name: string; nats: string[]; year: number; fame: number; clubs: Set<string>; hint: string }
-type Raw = { clubs: string[]; players: [string, string[], number, number, number[]][] };
+export interface TPlayer { id: string; name: string; nats: string[]; year: number; fame: number; clubs: Set<string>; hint: string; /** Líneas en las que jugó: A, D, M, F. */ lines?: string }
+type Raw = { clubs: string[]; players: [string, string[], number, number, number[], string?][] };
 let cache: Promise<TPlayer[]> | null = null;
 export function loadTatetiPool(): Promise<TPlayer[]> {
   cache ??= import("@/data/tateti.json").then((m) => {
     const d = (m.default ?? m) as unknown as Raw;
-    return d.players.map(([name, nats, year, fame, cl], i) => ({
-      id: `t${i}`, name, nats, year, fame, clubs: new Set(cl.map((k) => d.clubs[k])),
+    return d.players.map(([name, nats, year, fame, cl, lines], i) => ({
+      id: `t${i}`, name, nats, year, fame, lines: lines || undefined, clubs: new Set(cl.map((k) => d.clubs[k])),
       hint: [nats.map((n) => COUNTRIES[n]?.flag ?? n).join(" "), year ? `nació en ${year}` : ""].filter(Boolean).join(" · "),
     }));
   });

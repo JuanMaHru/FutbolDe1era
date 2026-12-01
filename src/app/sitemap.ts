@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { SEO_PLAYERS, seoClubs } from "@/lib/seo";
 
 const DAILY = ["", "/jugador", "/dt", "/trayectoria", "/trayectoria/dt", "/once", "/palabra", "/bingo", "/club", "/conexion", "/intruso", "/en-que-anio", "/mas-o-menos", "/piramide"];
-const OTHER = ["/tateti", "/mentiroso", "/carrera", "/modo-dt", "/album", "/vitrina", "/ligas", "/archivo", "/jugadores", "/aviso-legal", "/privacidad"];
+const OTHER = ["/tateti", "/mentiroso", "/mejor-11", "/carrera", "/modo-dt", "/album", "/vitrina", "/ligas", "/archivo", "/jugadores", "/aviso-legal", "/privacidad"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

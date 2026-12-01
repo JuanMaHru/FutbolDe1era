@@ -19,5 +19,5 @@ export function shareText(opts: {
 }): string {
   const score = opts.won ? `${opts.rows.length}/${opts.maxGuesses}` : `X/${opts.maxGuesses}`;
   const grid = opts.rows.map((r) => r.map((c) => EMOJI[c.status]).join("")).join("\n");
-  return [`⚽ ${opts.brand} #${opts.day} · ${opts.title} ${score}`, grid, opts.url].filter(Boolean).join("\n");
+  return [`⚽ ${opts.brand} #${opts.day} · ${opts.title} ${score}`, grid, opts.url && `¿Me superás? 👉 ${opts.url}`].filter(Boolean).join("\n");
 }

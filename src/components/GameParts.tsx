@@ -127,7 +127,7 @@ export function ResultCard({
   children?: React.ReactNode;
 }) {
   const toast = useToast();
-  const text = [`⚽ ${BRAND} #${day} · ${shareTitle}`, shareBody, shareUrl(path)].filter(Boolean).join("\n");
+  const text = [`⚽ ${BRAND} #${day} · ${shareTitle}`, shareBody, `¿Me superás? 👉 ${shareUrl(path) ?? ""}`].filter(Boolean).join("\n");
   return (
     <section className={`card result ${won ? "" : "lost"}`} aria-live="polite">
       <p className="result-title">{title}</p>

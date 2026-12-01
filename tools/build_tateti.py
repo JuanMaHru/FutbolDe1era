@@ -1,7 +1,7 @@
 """
 Base del Tateti futbolero: para cada club grande, todos los jugadores (actuales e históricos) que pasaron por él
 según Wikidata (P54), con país, año de nacimiento y fama (cantidad de artículos en Wikipedia).
-Escribe src/data/tateti.json (compacto): { clubs: [nombre], players: [[nombre, [países], año, fama, [índices de clubes]]] }.
+Escribe src/data/tateti.json (compacto): { clubs: [nombre], players: [[nombre, [países], año, fama, [índices de clubes], líneas "ADMF"]] }.
 Uso: python3 tools/build_tateti.py   (con caché en tools/.wdcache; se puede volver a correr)
 """
 import json, os, re, sys
@@ -81,6 +81,13 @@ def fetch(club_q):
     }}'''
     return sparql(q)
 
+# Puesto (P413) → línea: A arquero, D defensa, M medio, F delantero.
+POS = {"Q201330": "A", "Q336286": "D", "Q268258": "D", "Q90173132": "D", "Q1489923": "D", "Q193592": "M", "Q8025128": "M",
+       "Q90326494": "M", "Q18691898": "M", "Q280658": "F", "Q3446915": "F", "Q6037916": "F", "Q11681748": "F", "Q1385516": "F", "Q9731197": "F"}
+
+def fetch_pos(club_q):
+    return sparql(f'''SELECT ?p ?pos WHERE {{ ?p p:P54/ps:P54 wd:{club_q} ; wdt:P106 wd:Q937857 ; wikibase:sitelinks ?links ; wdt:P413 ?pos . FILTER(?links >= 6) }}''')
+
 def main():
     names = list(CLUBS)
     people = {}
@@ -98,11 +105,14 @@ def main():
             if c1 in UK: e["nats"].add(UK[c1])
             iso = r.get("iso")
             if iso and iso != "GBR": e["nats"].add(ISO2FIFA.get(iso, iso))
+        for r in fetch_pos(q):
+            pq = qid(r["p"]); l = POS.get(qid(r["pos"]))
+            if pq in people and l: people[pq].setdefault("l", set()).add(l)
         print(f"  {name}: {len(rows)} filas, {len(people) - n0} nuevos (total {len(people)})", flush=True)
     out = []
     for pq, e in people.items():
         if not e["nats"]: continue
-        out.append([e["n"], sorted(e["nats"]), e["y"], e["f"], sorted(e["c"])])
+        out.append([e["n"], sorted(e["nats"]), e["y"], e["f"], sorted(e["c"]), "".join(sorted(e.get("l", set()), key="ADMF".index))])
     out.sort(key=lambda x: -x[3])
     path = os.path.join(H, "..", "src", "data", "tateti.json")
     json.dump({"clubs": names, "players": out}, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
