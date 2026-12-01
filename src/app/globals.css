@@ -1984,3 +1984,28 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .mt-diff b { font: 800 15px/1 var(--display); text-transform: uppercase; }
 .mt-diff span { font-size: 11px; color: var(--muted); }
 .mt-diff.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+
+/* Fichas para buscadores (jugadores y clubes) */
+.seo-page { display: grid; gap: 14px; }
+.seo-page h1 { margin: 0; font-family: var(--font-title, "Barlow Condensed"), sans-serif; font-size: clamp(30px, 7vw, 44px); line-height: 1; }
+.seo-page h2 { margin: 8px 0 0; font-size: 18px; }
+.seo-crumbs { font-size: 13px; opacity: .75; }
+.seo-crumbs a { color: inherit; }
+.seo-head { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.seo-club { align-items: center; }
+.seo-photo { margin: 0; width: 160px; }
+.seo-photo img { width: 160px; height: 200px; object-fit: cover; border-radius: 14px; display: block; }
+.seo-photo figcaption { font-size: 10px; opacity: .6; margin-top: 4px; }
+.seo-facts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.seo-facts li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.06); }
+.seo-facts span { font-size: 11px; opacity: .65; text-transform: uppercase; letter-spacing: .04em; }
+.seo-career { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.seo-career li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); }
+.seo-career li a { font-weight: 700; color: inherit; }
+.seo-career li span { margin-left: auto; font-size: 13px; opacity: .7; white-space: nowrap; }
+.seo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.seo-tags a { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.07); color: inherit; font-size: 13px; text-decoration: none; }
+.seo-cta p { margin: 4px 0 10px; }
+.seo-about { margin-top: 28px; opacity: .8; font-size: 14px; }
+.seo-about h2 { font-size: 16px; margin: 0 0 6px; }
+.seo-about a { color: inherit; text-decoration: underline; }

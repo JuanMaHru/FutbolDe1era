@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Archive } from "@/components/Archive";
 
-export const metadata: Metadata = { title: "Archivo · Fútbol de Primera" };
+export const metadata: Metadata = { alternates: { canonical: "/archivo" }, title: "Archivo · Fútbol de Primera" };
 
 export default function Page() {
   return (

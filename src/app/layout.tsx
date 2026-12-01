@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Fútbol de Primera · El que sabe, juega",
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "es_AR", url: SITE_URL, siteName: "Fútbol de Primera", title: "Fútbol de Primera · El que sabe, juega", description: DESCRIPTION },
   appleWebApp: { capable: true, title: "Fútbol de 1era", statusBarStyle: "black-translucent" },
   icons: {
@@ -25,6 +24,7 @@ export const metadata: Metadata = {
   },
   // Verificación de AdSense (método "etiqueta meta"): aparece sola cuando está NEXT_PUBLIC_ADSENSE_CLIENT.
   ...(ADS_CLIENT ? { other: { "google-adsense-account": ADS_CLIENT } } : {}),
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
   twitter: { card: "summary_large_image", title: "Fútbol de Primera · El que sabe, juega", description: DESCRIPTION },
 };
 

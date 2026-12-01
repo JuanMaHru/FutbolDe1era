@@ -1,5 +1,5 @@
 import { PyramidGame } from "@/components/PyramidGame";
-export const metadata = { title: "Pirámide · Fútbol de Primera" };
+export const metadata = { alternates: { canonical: "/piramide" }, title: "Pirámide · Fútbol de Primera" };
 export default function Page() {
   return <PyramidGame />;
 }

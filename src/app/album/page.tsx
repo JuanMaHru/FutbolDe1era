@@ -1,5 +1,5 @@
 import { Album } from "@/components/Album";
-export const metadata = { title: "Álbum de figuritas · Fútbol de Primera" };
+export const metadata = { alternates: { canonical: "/album" }, title: "Álbum de figuritas · Fútbol de Primera" };
 export default function Page() {
   return (
     <>

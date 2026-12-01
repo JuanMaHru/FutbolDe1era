@@ -1,5 +1,5 @@
 import { Perfil } from "@/components/Perfil";
-export const metadata = { title: "Tu perfil · Fútbol de Primera" };
+export const metadata = { alternates: { canonical: "/perfil" }, title: "Tu perfil · Fútbol de Primera" };
 export default function Page() {
   return (
     <>

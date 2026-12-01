@@ -1,5 +1,5 @@
 import { Catalog } from "@/components/career/Catalog";
-export const metadata = { title: "Vitrina · Fútbol de Primera" };
+export const metadata = { alternates: { canonical: "/vitrina" }, title: "Vitrina · Fútbol de Primera" };
 export default function Page() {
   return (
     <>
