@@ -8,7 +8,7 @@ import { sb, cloudEnabled } from "./cloud";
 import { read, write } from "./storage";
 
 /** Clave pública VAPID (es pública por diseño; la privada vive como secreto en GitHub). */
-export const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "BP5Oo62S2RlyqGvBJC9H5EpUvEIvHfvJFhWiEunKjKbdiEa6FCIYXnLyfUOU4G4FG8yqwt2k1ETz5WVyBPs-Z-o";
+export const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "BMRpQTq-x2vp_0RNbW5eyZMNrMOYWoI7Nn8akWm34P59UrW1AZFnb2Ek05dDQat3JQL_BBTok1lMF-NmwmV3Dxw";
 
 export type PushState = "unsupported" | "ios-install" | "denied" | "off" | "on";
 

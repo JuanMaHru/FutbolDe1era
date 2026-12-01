@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const webpush = require("web-push");
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY } = process.env;
-const VAPID_PUBLIC = process.env.VAPID_PUBLIC_KEY || "BP5Oo62S2RlyqGvBJC9H5EpUvEIvHfvJFhWiEunKjKbdiEa6FCIYXnLyfUOU4G4FG8yqwt2k1ETz5WVyBPs-Z-o";
+const VAPID_PUBLIC = process.env.VAPID_PUBLIC_KEY || "BMRpQTq-x2vp_0RNbW5eyZMNrMOYWoI7Nn8akWm34P59UrW1AZFnb2Ek05dDQat3JQL_BBTok1lMF-NmwmV3Dxw";
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !VAPID_PRIVATE_KEY) {
   console.log("Faltan secretos (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PRIVATE_KEY): no se manda nada.");
   process.exit(0);
