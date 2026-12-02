@@ -25,6 +25,7 @@ import { Shop } from "@/components/Shop";
 import { Catalog } from "@/components/career/Catalog";
 import { Footer, LegalNotice } from "@/components/LegalNotice";
 import { FONTS_URL, SITE_URL } from "@/lib/site";
+import { applySettings } from "@/lib/settings";
 import { Album } from "@/components/Album";
 import { TabBar } from "@/components/TabBar";
 import { Perfil } from "@/components/Perfil";
@@ -135,6 +136,8 @@ new MutationObserver((ms) => ms.forEach((m) => {
   if (m.type === "attributes") fixSrc(m.target as Element);
   m.addedNodes.forEach((n) => { if (n instanceof Element) { if (n.tagName === "IMG" || n.tagName === "image") fixSrc(n); n.querySelectorAll("img").forEach(fixSrc); } });
 })).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+
+applySettings();
 
 // Tipografías de la marca.
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS_URL; document.head.appendChild(l); }

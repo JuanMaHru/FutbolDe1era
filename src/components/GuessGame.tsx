@@ -322,7 +322,7 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
       {rows.length === 0 && !done && (
         <button className="howto-teaser" onClick={() => setHelp(true)}>
           <span className="sw hit" /><span className="sw near" /><span className="sw miss" />
-          <span>Verde igual · Amarillo cerca · <u>Ver ejemplo</u></span>
+          <span><span className="cb-off">Verde</span><span className="cb-on">Naranja</span> igual · <span className="cb-off">Amarillo</span><span className="cb-on">Azul</span> cerca · <u>Ver ejemplo</u></span>
         </button>
       )}
 

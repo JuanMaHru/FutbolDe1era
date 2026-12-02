@@ -51,8 +51,8 @@ export function HowTo({ game, open, onClose, today }: { game: GameDefinition<Ent
         </div>
 
         <div className="howto-legend">
-          <div><span className="sw hit" /> <b>Verde</b>: es igual</div>
-          <div><span className="sw near" /> <b>Amarillo</b>: estás cerca</div>
+          <div><span className="sw hit" /> <b><span className="cb-off">Verde</span><span className="cb-on">Naranja</span></b>: es igual</div>
+          <div><span className="sw near" /> <b><span className="cb-off">Amarillo</span><span className="cb-on">Azul</span></b>: estás cerca</div>
           <div><span className="sw miss" /> <b>Oscuro</b>: no coincide</div>
           <div><span className="sw arrow">▲▼</span> El número buscado es <b>mayor / menor</b></div>
         </div>

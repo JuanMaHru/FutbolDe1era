@@ -2055,3 +2055,41 @@ body[data-swipe="right"] main { animation: swipeR .32s ease-out; }
 .m11-final h2, .m11-final p { margin: 0; }
 @keyframes m11-glow { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent); } }
 .section-sub { display: block; font: 600 13px/1.3 var(--body, inherit); text-transform: none; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+
+/* ===== Ajustes (engranaje) ===== */
+.settings-dialog .theme-body { gap: 14px; }
+.set-group { display: grid; gap: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.set-group h3 { margin: 4px 0 0; font: 800 13px/1 var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.set-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.set-row > div { display: grid; gap: 2px; }
+.set-row b { font-size: 15px; } .set-row span { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+.seg.seg-3 { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.switch { flex: none; width: 48px; height: 28px; border-radius: 999px; border: 0; background: var(--surface-2); position: relative; cursor: pointer; transition: background .2s; box-shadow: inset 0 0 0 1px var(--line); }
+.switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--chalk); transition: transform .2s; }
+.switch.on { background: var(--accent); } .switch.on i { transform: translateX(20px); background: #fff; }
+.set-demo { display: flex; gap: 8px; } .set-demo .cell { width: 54px; min-height: 44px; font-weight: 900; font-size: 18px; }
+
+/* Modo daltónico: paleta de alto contraste de Wordle (naranja = acierto, azul = cerca) y un símbolo en cada casillero. */
+html.a11y-cb { --hit: #f5793a; --hit-ink: #ffffff; --near: #85c0f9; --near-ink: #08223d; }
+html.a11y-cb .pyr-slot.near { border-color: var(--near); background: color-mix(in srgb, var(--near) 22%, var(--surface)); }
+html.a11y-cb .pr-row.near { background: var(--near); color: var(--near-ink); }
+html.a11y-cb .cell, html.a11y-cb .w-tile, html.a11y-cb .kb-key { position: relative; }
+html.a11y-cb :is(.cell, .w-tile, .kb-key).hit::after, html.a11y-cb :is(.cell, .w-tile, .kb-key).near::after, html.a11y-cb :is(.cell, .w-tile).miss::after {
+  position: absolute; top: 2px; right: 4px; font: 900 11px/1 var(--font); opacity: .9; pointer-events: none;
+}
+html.a11y-cb :is(.cell, .w-tile, .kb-key).hit::after { content: "✓"; }
+html.a11y-cb :is(.cell, .w-tile, .kb-key).near::after { content: "~"; font-size: 13px; }
+html.a11y-cb :is(.cell, .w-tile).miss::after { content: "✗"; color: var(--muted); }
+html.a11y-cb .set-demo .cell::after { content: none; }
+
+/* Alto contraste */
+html.a11y-hc { --muted: hsl(218 22% 88%); --line: hsl(218 30% 52%); --miss: hsl(218 30% 27%); --surface: hsl(218 44% 11%); }
+html.a11y-hc .card, html.a11y-hc .mode, html.a11y-hc .board { border-color: var(--line); }
+html.a11y-hc a:not(.btn):not(.mode):not(.board-row):not(.nav-link):not(.brand) { text-decoration: underline; }
+
+/* Letra más grande */
+html.a11y-big body { zoom: 1.1; }
+
+/* Reducir animaciones */
+html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+.cb-on { display: none; } html.a11y-cb .cb-on { display: inline; } html.a11y-cb .cb-off { display: none; }

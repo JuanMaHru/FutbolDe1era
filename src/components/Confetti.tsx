@@ -9,7 +9,7 @@ export function Confetti({ fire, colors: custom }: { fire: number; colors?: stri
   useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!fire) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm")) return;
     const cv = ref.current;
     if (!cv) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

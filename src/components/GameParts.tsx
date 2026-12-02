@@ -1,4 +1,5 @@
 "use client";
+import { shareEmoji } from "@/lib/settings";
 import { shareCardImage, type ShareCard } from "@/lib/shareImage";
 import { trackShare } from "@/lib/metrics";
 import { GameIcon, Ico } from "./GameIcon";
@@ -78,7 +79,8 @@ export function useToast() {
   return { show, node: msg ? <div className="toast" role="status">{msg}</div> : null };
 }
 
-export async function shareResult(text: string, toast: (m: string) => void) {
+export async function shareResult(raw: string, toast: (m: string) => void) {
+  const text = shareEmoji(raw);
   play("click");
   if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
     try {
