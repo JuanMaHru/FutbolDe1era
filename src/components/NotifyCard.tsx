@@ -1,4 +1,5 @@
 "use client";
+import { embedded } from "@/lib/embed";
 import { track } from "@/lib/metrics";
 import { useEffect, useState } from "react";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push";
@@ -12,7 +13,7 @@ export function NotifyCard() {
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState(false);
   useEffect(() => { pushState().then(setSt).catch(() => setSt("unsupported")); }, []);
-  if (!st || st === "unsupported") return null;
+  if (!st || st === "unsupported" || embedded()) return null;
   const toggle = async () => {
     play("click"); setBusy(true); setFail(false);
     if (st === "on") { await disablePush(); setSt("off"); }

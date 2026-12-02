@@ -1,4 +1,6 @@
 "use client";
+import { embedded } from "@/lib/embed";
+import { SITE_URL } from "@/lib/site";
 import { track } from "@/lib/metrics";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -89,6 +91,18 @@ export function AccountCard() {
   };
 
   if (!C.cloudEnabled || user === undefined) return null;
+  if (!user && embedded()) {
+    // Adentro de itch.io (u otra página) Google no deja iniciar sesión: se ofrece abrir el sitio.
+    return (
+      <section className="card account">
+        <div>
+          <b>Guardá tu progreso</b>
+          <p className="muted small">Para entrar con tu cuenta de Google, recibir notificaciones e instalar la app, abrí la versión completa.</p>
+        </div>
+        <a className="btn google-btn" href={`${SITE_URL}/perfil`} target="_blank" rel="noopener">Abrir Fútbol de Primera</a>
+      </section>
+    );
+  }
   if (!user) {
     return (
       <section className="card account">

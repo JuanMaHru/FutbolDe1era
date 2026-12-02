@@ -1,4 +1,5 @@
 "use client";
+import { embedded } from "@/lib/embed";
 import { Ico } from "./GameIcon";
 import { useEffect, useState } from "react";
 import { read, write } from "@/lib/storage";
@@ -16,7 +17,7 @@ export function InstallApp({ variant = "banner" }: { variant?: "banner" | "butto
   useEffect(() => {
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
     const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-    setInstalled(!!standalone);
+    setInstalled(!!standalone || embedded());
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
     setHidden(read<boolean>("install:dismissed", false));
     const on = (e: Event) => { e.preventDefault(); setEvt(e as BIP); };
