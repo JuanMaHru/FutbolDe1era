@@ -4,7 +4,7 @@ export function pathToHash(path: string): string {
   return `#${path.replace(/^\//, "").split("/").join("-")}`;
 }
 /** Rutas cuyo nombre tiene guiones: no se parten en "/". */
-const HYPHENATED = ["mas-o-menos", "en-que-anio", "aviso-legal"];
+const HYPHENATED = ["mas-o-menos", "en-que-anio", "aviso-legal", "mejor-11"];
 export function hashToPath(hash: string): string {
   let h = hash.replace(/^#/, "");
   if (!h || h === "inicio") return "/";

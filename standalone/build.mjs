@@ -35,7 +35,15 @@ const out = await build({
     "next/navigation": resolve(here, "shims/next-navigation.ts"),
     "@": resolve(root, "src"),
   },
-  define: { "process.env.NEXT_PUBLIC_STANDALONE": '"1"' },
+  // Variables públicas (las mismas que van en el sitio). Las de Supabase se toman del entorno al compilar, si están.
+  define: {
+    "process.env.NEXT_PUBLIC_STANDALONE": '"1"',
+    "process.env.NODE_ENV": '"production"',
+    "process.env.NEXT_PUBLIC_SUPABASE_URL": JSON.stringify(process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""),
+    "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": JSON.stringify(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? ""),
+    "process.env.NEXT_PUBLIC_ADSENSE_CLIENT": '""',
+    "process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY": '""',
+  },
   plugins: [globals],
   logLevel: "warning",
   logOverride: { "unsupported-directive": "silent" },

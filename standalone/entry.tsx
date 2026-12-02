@@ -24,10 +24,13 @@ import { DTApp } from "@/components/dt/DTApp";
 import { Shop } from "@/components/Shop";
 import { Catalog } from "@/components/career/Catalog";
 import { Footer, LegalNotice } from "@/components/LegalNotice";
-import { FONTS_URL } from "@/lib/site";
+import { FONTS_URL, SITE_URL } from "@/lib/site";
 import { Album } from "@/components/Album";
 import { TabBar } from "@/components/TabBar";
 import { Perfil } from "@/components/Perfil";
+import { TatetiGame } from "@/components/TatetiGame";
+import { MentirosoGame } from "@/components/MentirosoGame";
+import { Mejor11Game } from "@/components/Mejor11Game";
 
 function Page({ path }: { path: string }) {
   const game = path.match(/^\/(jugador|dt)(?:\/(\d+))?$/);
@@ -55,6 +58,10 @@ function Page({ path }: { path: string }) {
     if (other[1] === "palabra") return <PalabraGame key={path} day={day} />;
     return <BingoGame key={path} day={day} />;
   }
+  const duel = (t: string, hl: string, el: React.ReactNode) => <div className="game tateti-page"><h1 className="hero-title tt-title">{t} <span className="hl">{hl}</span></h1>{el}</div>;
+  if (path === "/tateti") return duel("Tateti", "1 vs 1", <TatetiGame />);
+  if (path === "/mentiroso") return duel("Mentiroso", "1 vs 1", <MentirosoGame />);
+  if (path === "/mejor-11") return duel("El mejor", "11", <Mejor11Game />);
   if (path === "/carrera") return <CareerApp />;
   if (path === "/modo-dt") return <DTApp />;
   if (path === "/tienda") return <Shop />;
@@ -121,6 +128,13 @@ function App() {
     </>
   );
 }
+
+// Las imágenes del sitio (escudos, fotos, camisetas, logo) viven en el sitio público: fuera de él se cargan desde ahí.
+const fixSrc = (el: Element) => { const s = el.getAttribute("src"); if (s && s.startsWith("/") && !s.startsWith("//")) el.setAttribute("src", SITE_URL + s); };
+new MutationObserver((ms) => ms.forEach((m) => {
+  if (m.type === "attributes") fixSrc(m.target as Element);
+  m.addedNodes.forEach((n) => { if (n instanceof Element) { if (n.tagName === "IMG" || n.tagName === "image") fixSrc(n); n.querySelectorAll("img").forEach(fixSrc); } });
+})).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
 
 // Tipografías de la marca.
 { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = FONTS_URL; document.head.appendChild(l); }
