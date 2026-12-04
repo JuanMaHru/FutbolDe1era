@@ -2,7 +2,7 @@ name: Generar clips para redes
 
 # Genera videos verticales (TikTok / Reels / Shorts) con voz en español rioplatense.
 # Cómo usarlo: GitHub → pestaña Actions → "Generar clips para redes" → Run workflow (elegís cuántos).
-# Al terminar, abajo de todo en la página de la corrida aparece "clips" para descargar (MP4 + portada + texto con hashtags).
+# Al terminar, los archivos sueltos (MP4 + portada + texto con hashtags) quedan en https://github.com/JuanMaHru/FutbolDe1era/releases
 on:
   workflow_dispatch:
     inputs:

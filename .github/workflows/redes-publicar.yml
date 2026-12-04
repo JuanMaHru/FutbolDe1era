@@ -1,0 +1,52 @@
+name: Publicar contenido para redes
+
+# Cada vez que termina "Generar clips para redes" o "Generar imágenes para redes",
+# sube los archivos SUELTOS (sin .zip) a una página fija y fácil de abrir desde el celular:
+#   https://github.com/JuanMaHru/FutbolDe1era/releases
+# La más nueva queda arriba. Los textos con hashtags de cada clip quedan copiados en la descripción.
+# También se puede correr a mano con el número de una corrida anterior.
+on:
+  workflow_run:
+    workflows: ["Generar clips para redes", "Generar imágenes para redes"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Número de la corrida (el que aparece en la URL de la corrida)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run_id || github.event.workflow_run.id }}
+    steps:
+      - name: Bajar los archivos de la corrida
+        run: gh run download "$RUN" -R "$GITHUB_REPOSITORY" -D out
+      - name: Crear la página de descarga
+        run: |
+          set -e
+          mkdir -p files
+          find out -type f -exec cp {} files/ \;
+          if ls files/*.mp4 >/dev/null 2>&1; then KIND="Clips"; else KIND="Imágenes"; fi
+          WHEN=$(TZ=America/Argentina/Buenos_Aires date +"%d/%m/%Y %H:%M")
+          {
+            echo "Tocá cada archivo para descargarlo (en el celular se abre o se guarda directo)."
+            echo
+            for t in files/*.txt; do
+              [ -e "$t" ] || continue
+              echo "### $(basename "$t" .txt)"
+              echo '```'
+              cat "$t"
+              echo '```'
+              echo
+            done
+          } > notes.md
+          gh release create "redes-$RUN" files/* -R "$GITHUB_REPOSITORY" \
+            --title "$KIND para redes · $WHEN" --notes-file notes.md --latest

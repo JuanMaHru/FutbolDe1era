@@ -2,7 +2,7 @@ name: Generar imágenes para redes
 
 # Genera las piezas para Instagram/TikTok/X: 1080×1350 (posteo) y 1080×1920 (historia).
 # Cómo usarlo: GitHub → Actions → "Generar imágenes para redes" → Run workflow.
-# Al terminar, abajo de todo en la corrida aparece "imagenes" para descargar (un .zip con los PNG).
+# Al terminar, los PNG sueltos quedan en https://github.com/JuanMaHru/FutbolDe1era/releases
 on:
   workflow_dispatch:
     inputs:

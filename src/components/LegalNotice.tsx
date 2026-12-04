@@ -8,7 +8,7 @@ export function Footer() {
       <span>Fútbol de Primera · Proyecto de fans, sin relación con clubes, ligas ni federaciones.</span>
       <span>
         {REAL_CRESTS ? "Los escudos pertenecen a sus clubes y se muestran solo para identificarlos. " : "Escudos y trofeos ilustrados por nosotros, no oficiales. "}
-        <Link href="/jugadores">Jugadores y clubes</Link> · <Link href="/aviso-legal">Aviso legal</Link> · <Link href="/privacidad">Privacidad</Link> · <a href={`mailto:${CONTACT_EMAIL}?subject=Pedido%20de%20baja%20-%20F%C3%BAtbol%20de%20Primera`}>Pedidos de baja</a>
+        <Link href="/jugadores">Jugadores y clubes</Link> · <a href="https://nohru.itch.io/futbol-de-primera" target="_blank" rel="noopener">itch.io</a> · <Link href="/aviso-legal">Aviso legal</Link> · <Link href="/privacidad">Privacidad</Link> · <a href={`mailto:${CONTACT_EMAIL}?subject=Pedido%20de%20baja%20-%20F%C3%BAtbol%20de%20Primera`}>Pedidos de baja</a>
       </span>
     </footer>
   );

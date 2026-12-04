@@ -5,7 +5,8 @@ Todo se genera desde GitHub → **Actions** (no hace falta instalar nada):
 - **Generar clips para redes**: videos verticales de 11 a 14 segundos, con voz, subtítulos y efectos. Formatos: `tray` (trayectoria), `quien` (4 pistas), `ordenar`, `vale` (¿quién vale más?) o `mezcla`.
 - **Generar imágenes para redes**: posteos (1080×1350) e historias (1080×1920). Plantillas: `hoy` (un día como hoy), `dato` (¿sabías que…?), `encuesta` (¿quién fue mejor?), `reto`, `juegos`, `trofeos`, `carrera`, `album`, `dt`.
 
-Al terminar cada corrida, abajo de todo aparece el archivo para descargar (.zip).
+Al terminar cada corrida (unos 3 minutos), los archivos quedan **sueltos, listos para bajar desde el celular** en:
+**https://github.com/JuanMaHru/FutbolDe1era/releases** (lo más nuevo arriba; los textos con hashtags de cada clip están copiados ahí mismo).
 
 ## Calendario semanal sugerido
 
