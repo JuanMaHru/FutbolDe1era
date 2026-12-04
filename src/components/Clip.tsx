@@ -8,7 +8,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { CAREERS, sortedCareer, yearsLabel } from "@/lib/game/careers";
-import { photoOf } from "@/lib/game/bios";
 import { COUNTRIES, POSITIONS } from "@/lib/game/meta";
 import { PLAYERS } from "@/lib/game/games";
 import { THEMES, type HolItem } from "@/lib/game/masomenos";
@@ -17,12 +16,19 @@ import { fameOf } from "@/lib/difficulty";
 import { clubName } from "@/lib/clubs";
 import { Crest } from "./art/Crest";
 import { BrandLogo } from "./Brand";
+import { MOMENTS } from "@/lib/game/anios";
+import { buildIntruso } from "@/lib/game/intruso";
+import { PEOPLE, sharedSpell } from "@/lib/game/conexion";
+import { careerOf, photoOf } from "@/lib/game/bios";
+import { efemerides } from "@/lib/efemerides";
+import { FACTS, MORE } from "@/lib/clipfacts";
+import holData from "@/data/hol.json";
 
-export const CLIP_FORMATS = ["tray", "quien", "ordenar", "vale"] as const;
+export const CLIP_FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy"] as const;
 export type ClipFormat = (typeof CLIP_FORMATS)[number];
 type Cue = "whoosh" | "tick" | "ding" | "crowd" | "pop";
 type Scene = { id: string; dur: number };
-type Script = { name: string; scenes: Scene[]; lines: [number, string][]; cues: [number, Cue][]; hook: [string, string]; render: (scene: string, local: number, t: number) => React.ReactNode };
+type Script = { name: string; scenes: Scene[]; lines: [number, string][]; cues: [number, Cue][]; hook: [string, string]; cover?: number; noSub?: (scene: string) => boolean; render: (scene: string, local: number, t: number) => React.ReactNode };
 
 /** Jugadores que sirven para un clip de trayectoria: varios clubes y foto. */
 export const clipPool = () => CAREERS.filter((c) => c.kind === "jugador" && new Set(c.career.map((s) => s.club)).size >= 4 && photoOf(c.id));
@@ -228,7 +234,278 @@ function valeScript(seed: number): Script {
   };
 }
 
-export function buildClip(fmt: ClipFormat, seed: number, id: string | null): Script {
+/* ---------- Ayudas para los formatos con más texto ---------- */
+/** Segundos que tarda la voz en decir un texto (edge-tts al +10 %, con margen). */
+const speak = (s: string) => 0.5 + s.length / 13.5;
+const noEmoji = (s: string) => s.replace(/\p{Extended_Pictographic}|\p{Regional_Indicator}|️|‍/gu, "").replace(/\s+/g, " ").trim();
+const sentences = (s: string) => (s.match(/[^.!?]+[.!?]+/g) ?? (s ? [s] : [])).map((x) => x.trim());
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const listY = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const LET = "ABCD";
+/** Pone varias frases una detrás de otra desde `at`; devuelve las líneas y cuándo termina la última. */
+function say(at: number, texts: string[]): { lines: [number, string][]; end: number } {
+  const lines: [number, string][] = [];
+  let t = at;
+  for (const x of texts.map(noEmoji).filter(Boolean)) { lines.push([t, x]); t += speak(x); }
+  return { lines, end: t };
+}
+
+/* ---------- Formato 5: 3 preguntas (como los minijuegos) ---------- */
+type Opt = { label: string; club?: string; value?: string };
+type Q = { ask: string; sub?: string; icon?: string; opts: Opt[]; ok: number; voice: string; tell: string };
+
+function qAnio(r: () => number): Q {
+  const m = MOMENTS[Math.floor(r() * MOMENTS.length)];
+  const ys = new Set([m.year]);
+  for (const d of shuffled([-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 7, 9], Math.floor(r() * 1e9))) {
+    const y = m.year + d;
+    if (y >= 1900 && y <= 2026) ys.add(y);
+    if (ys.size === 4) break;
+  }
+  const opts = [...ys].sort((a, b) => a - b);
+  return { ask: "¿En qué año fue?", sub: m.text, icon: m.icon, opts: opts.map((y) => ({ label: String(y) })), ok: opts.indexOf(m.year), voice: `${m.text}. ¿En qué año fue?`, tell: `Fue en ${m.year}.` };
+}
+function qIntruso(r: () => number): Q | null {
+  const rd = buildIntruso(Math.floor(r() * 1e6))[0];
+  if (!rd) return null;
+  const ok = rd.options.findIndex((p) => p.id === rd.intruder);
+  return {
+    ask: "¿Quién es el intruso?", sub: "Tres tienen algo en común. Uno no.",
+    opts: rd.options.map((p) => ({ label: p.name, club: p.club })), ok,
+    voice: "Tres tienen algo en común y uno no. ¿Quién es el intruso?",
+    tell: `El intruso es ${rd.options[ok].name}. Los otros tres ${lowerFirst(noEmoji(rd.rule.label))}.`,
+  };
+}
+const COMPARE = [
+  { th: "goles", ask: "¿Quién hizo más goles con su selección?", more: true, min: 0.2 },
+  { th: "partidos", ask: "¿Quién jugó más partidos con su selección?", more: true, min: 0.2 },
+  { th: "altura", ask: "¿Quién es más alto?", more: true, min: 0.03 },
+  { th: "fundacion", ask: "¿Qué club es más antiguo?", more: false, min: 0.004 },
+  { th: "estadio", ask: "¿Qué club tiene el estadio más grande?", more: true, min: 0.15 },
+];
+function qCompare(r: () => number): Q | null {
+  const c = COMPARE[Math.floor(r() * COMPARE.length)];
+  const theme = THEMES.find((t) => t.id === c.th);
+  if (!theme) return null;
+  const top = new Set(famous().map((p) => p.id));
+  const items = theme.items(new Date()).filter((x) => x.value > 0 && (theme.kind === "club" || top.has(x.id)));
+  for (let k = 0; k < 200 && items.length > 2; k++) {
+    const a = items[Math.floor(r() * items.length)], b = items[Math.floor(r() * items.length)];
+    if (a.id === b.id || Math.abs(a.value - b.value) / Math.max(a.value, b.value) < c.min) continue;
+    const win = (a.value > b.value) === c.more ? a : b;
+    const pair = [a, b];
+    return {
+      ask: c.ask, opts: pair.map((x) => ({ label: theme.kind === "club" ? clubName(x.name) : x.name, club: theme.kind === "club" ? x.id : x.sub, value: theme.fmt(x.value) })),
+      ok: pair.indexOf(win), voice: `${c.ask.replace(/[¿?]/g, "")}: ¿${theme.kind === "club" ? clubName(a.name) : a.name} o ${theme.kind === "club" ? clubName(b.name) : b.name}?`,
+      tell: pair.map((x) => `${theme.kind === "club" ? clubName(x.name) : x.name}: ${theme.fmt(x.value)}.`).join(" "),
+    };
+  }
+  return null;
+}
+function qConexion(r: () => number): Q | null {
+  const top = new Set(famous().map((p) => p.id));
+  const people = PEOPLE.filter((p) => top.has(p.id));
+  for (let k = 0; k < 400 && people.length > 2; k++) {
+    const a = people[Math.floor(r() * people.length)], b = people[Math.floor(r() * people.length)];
+    const sp = a.id !== b.id ? sharedSpell(a, b) : null;
+    // Mejor si ya no juegan juntos (si no, es demasiado fácil); al final aceptamos cualquiera.
+    if (!sp || (sp.to >= 2026 && k < 300)) continue;
+    const ca = new Set(a.career.map((s) => s.club)), cb = new Set(b.career.map((s) => s.club));
+    // Distractores: clubes de uno solo de los dos (así seguro no coincidieron ahí).
+    const only = shuffled([...ca, ...cb].filter((x) => !(ca.has(x) && cb.has(x))), Math.floor(r() * 1e9));
+    const extra = shuffled([...new Set(people.flatMap((p) => p.career.map((s) => s.club)))].filter((x) => !ca.has(x) && !cb.has(x)), Math.floor(r() * 1e9));
+    const wrong = [...new Set([...only, ...extra])].slice(0, 3);
+    const clubs = shuffled([sp.club, ...wrong], Math.floor(r() * 1e9));
+    return {
+      ask: "¿En qué club jugaron juntos?", sub: `${a.name} y ${b.name}`,
+      opts: clubs.map((x) => ({ label: clubName(x), club: x })), ok: clubs.indexOf(sp.club),
+      voice: `¿En qué club jugaron juntos ${a.name} y ${b.name}?`,
+      tell: `En ${clubName(sp.club)}, ${sp.to >= 2026 ? `desde ${sp.from}` : sp.from === sp.to ? `en ${sp.from}` : `entre ${sp.from} y ${sp.to}`}.`,
+    };
+  }
+  return null;
+}
+
+function triviaScript(seed: number): Script {
+  const r = rng(seed * 31 + 7);
+  const make: Record<string, () => Q | null> = { anio: () => qAnio(r), intruso: () => qIntruso(r), compare: () => qCompare(r), conexion: () => qConexion(r) };
+  const kinds = shuffled(Object.keys(make), Math.floor(r() * 1e9)).slice(0, 3);
+  const qs = kinds.map((k) => make[k]() ?? qAnio(r));
+  const scenes: Scene[] = [{ id: "hook", dur: 1.8 }];
+  const lines: [number, string][] = [[0.1, "Tres preguntas. ¿Cuántas sacás?"]];
+  const cues: [number, Cue][] = [];
+  let t = 1.8, cover = 0;
+  qs.forEach((q, i) => {
+    const dq = Math.max(3.2, speak(q.voice) + 0.4), dr = Math.max(2.4, speak(q.tell) + 0.5);
+    scenes.push({ id: `q${i}`, dur: dq }, { id: `t${i}`, dur: 2.4 }, { id: `r${i}`, dur: dr });
+    lines.push([t + 0.15, q.voice], [t + dq + 2.4 + 0.1, q.tell]);
+    cues.push([t, "whoosh"], [t + dq, "tick"], [t + dq + 0.8, "tick"], [t + dq + 1.6, "tick"], [t + dq + 2.4, "ding"]);
+    if (!i) cover = t + dq + 2.4;
+    t += dq + 2.4 + dr;
+  });
+  cues.push([t - 1.5, "crowd"]);
+  scenes.push({ id: "cta", dur: 3 });
+  lines.push([t + 0.1, "¿Cuántas sacaste? Contalo en los comentarios."]);
+  return {
+    name: `3 preguntas ${seed}`, hook: ["3 preguntas", "¿Cuántas sacás?"], scenes, lines, cues, cover,
+    noSub: (sc) => /^[qt]\d/.test(sc),
+    render: (sc, local) => {
+      const m = sc.match(/^([qtr])(\d)$/);
+      if (!m) return CTA("¿Cuántas sacaste?");
+      const i = Number(m[2]), q = qs[i], phase = m[1];
+      return (
+        <div className="clip-mid" key={i}>
+          <div className="clip-quiz">
+            <p className="clip-quiz-n">Pregunta {i + 1} de 3</p>
+            <h2 className="clip-quiz-q">{q.ask}</h2>
+            {q.sub && <p className="clip-quiz-sub">{q.icon ? `${q.icon} ` : ""}{q.sub}</p>}
+            <div className={`clip-opts n${q.opts.length}`}>
+              {q.opts.map((o, k) => (
+                <div key={k} className={`clip-opt ${phase === "r" ? (k === q.ok ? "ok" : "no") : ""}`} style={{ animationDelay: `${0.25 + k * 0.12}s` }}>
+                  <span className="clip-step">{LET[k]}</span>
+                  {o.club && <Crest club={o.club} size={56} />}
+                  <b>{o.label}</b>
+                  {phase === "r" && o.value && <em>{o.value}</em>}
+                </div>
+              ))}
+            </div>
+          </div>
+          {phase === "t" && <Countdown local={local} dur={2.4} label={q.ask} />}
+          {phase === "r" && <span key={`f${i}`} className="clip-flash" aria-hidden />}
+        </div>
+      );
+    },
+  };
+}
+
+/* ---------- Formato 6: 3 curiosidades ---------- */
+function curioScript(seed: number): Script {
+  const facts = shuffled(FACTS, seed * 17 + 3).slice(0, 3);
+  const scenes: Scene[] = [{ id: "hook", dur: 2.2 }];
+  const lines: [number, string][] = [[0.1, "Tres curiosidades del fútbol que seguro no sabías."]];
+  const cues: [number, Cue][] = [];
+  let t = 2.2;
+  facts.forEach((f, i) => {
+    const s = say(t + 0.4, sentences(f.text));
+    const dur = s.end - t + 0.7;
+    scenes.push({ id: `f${i}`, dur });
+    lines.push(...s.lines);
+    cues.push([t, "whoosh"], [t + 0.3, "pop"]);
+    t += dur;
+  });
+  const end = say(t + 0.1, ["¿Cuál no sabías?", "Contalo en los comentarios."]);
+  scenes.push({ id: "cta", dur: Math.max(3, end.end - t + 0.4) });
+  lines.push(...end.lines);
+  cues.push([t, "ding"]);
+  return {
+    name: facts[0].title, hook: ["3 curiosidades", "que no sabías"], scenes, lines, cues, cover: 2.2 + 0.6,
+    render: (sc) => {
+      const m = sc.match(/^f(\d)$/);
+      if (!m) return CTA("¿Cuál no sabías?");
+      const i = Number(m[1]), f = facts[i];
+      return (
+        <div className="clip-mid" key={i}>
+          <div className="clip-fact">
+            <span className="clip-fact-n">Curiosidad {i + 1} de 3</span>
+            <span className="clip-fact-ic" aria-hidden>{f.icon}</span>
+            <div className="clip-fact-big">{f.big}</div>
+            <h2>{f.title}</h2>
+          </div>
+        </div>
+      );
+    },
+  };
+}
+
+/* ---------- Formato 7: un día como hoy en el fútbol ---------- */
+type DayItem = { tag: string; big: string; title: string; icon?: string; photo?: string; club?: string; texts: string[] };
+const HOL_CLUBS = (holData as unknown as { clubs: Record<string, { fundacion?: number; capacidad?: number; estadio?: string }> }).clubs;
+
+function hoyScript(day?: string | null): Script {
+  const now = day && /^\d\d-\d\d$/.test(day) ? new Date(`2026-${day}T15:00:00Z`) : new Date();
+  const e = efemerides(now);
+  const [mm, dd] = e.md.split("-").map(Number);
+  const fecha = `${dd} de ${MESES[mm - 1]}`;
+  const items: DayItem[] = [];
+  for (const h of e.events.slice(0, 2)) items.push({
+    tag: `Hace ${h.ago} años`, big: String(h.year), title: noEmoji(h.text), icon: h.icon,
+    texts: [`En ${h.year}: ${h.text}.`, ...sentences(MORE[`${h.md}-${h.year}`] ?? "")],
+  });
+  // Cumpleaños: los famosos; si el día viene flojo, también los menos conocidos.
+  const births = e.births.filter((x) => x.fame >= 15);
+  for (const b of (births.length || items.length ? births : e.births).slice(0, items.length ? 1 : 2)) {
+    const p = PLAYERS.find((x) => x.id === b.id);
+    const seen = new Set<string>();
+    const clubs = careerOf(b.id).filter((s) => !s.loan && !seen.has(s.club) && seen.add(s.club)).map((s) => clubName(s.club));
+    const texts = [`Hoy cumple ${b.age} años ${b.name}.`];
+    if (p) texts.push(`Juega de ${(POSITIONS[p.position]?.label ?? "jugador").toLowerCase()} y es de ${COUNTRIES[p.nationality]?.name ?? "su país"}.`);
+    if (clubs.length > 1) texts.push(`En su carrera pasó por ${listY(clubs.slice(0, 5))}.`);
+    items.push({ tag: "Cumpleaños", big: `${b.age} años`, title: b.name, photo: b.id, texts });
+  }
+  for (const c of e.clubs.slice(0, 1)) {
+    if (items.length >= 3) break;
+    const [y, m2, d2] = c.date.split("-").map(Number);
+    const h = HOL_CLUBS[c.club];
+    const texts = [`Hoy cumple ${c.years} años ${clubName(c.club)}.`, `Se fundó el ${d2} de ${MESES[m2 - 1]} de ${y}.`];
+    if (h?.estadio && h.capacidad) texts.push(`Juega de local en ${h.estadio}, con lugar para ${h.capacidad.toLocaleString("es-AR")} personas.`);
+    items.push({ tag: "Aniversario", big: `${c.years} años`, title: clubName(c.club), club: c.club, texts });
+  }
+  // Si hoy hubo poco, completamos con lo que se viene en los próximos días.
+  for (const h of e.soon) {
+    if (items.length >= 2) break;
+    const [m3, d3] = h.md.split("-").map(Number);
+    items.push({ tag: `El ${d3} de ${MESES[m3 - 1]}`, big: String(h.year), title: noEmoji(h.text), icon: h.icon,
+      texts: [`Y se viene una fecha especial. El ${d3} de ${MESES[m3 - 1]} de ${h.year}: ${h.text}.`, ...sentences(MORE[`${h.md}-${h.year}`] ?? "")] });
+  }
+  // Y si sigue flojo, una curiosidad para cerrar.
+  if (items.length < 2) {
+    const f = FACTS[(mm * 31 + dd) % FACTS.length];
+    items.push({ tag: "¿Sabías que…?", big: f.big, title: f.title, icon: f.icon, texts: ["Y un dato para cerrar.", ...sentences(f.text)] });
+  }
+  const list = items.slice(0, 3);
+  const scenes: Scene[] = [{ id: "hook", dur: 2.4 }];
+  const lines: [number, string][] = [[0.1, `Un día como hoy, ${fecha}, en el fútbol.`]];
+  const cues: [number, Cue][] = [];
+  let t = 2.4;
+  list.forEach((it, i) => {
+    const s = say(t + 0.4, it.texts);
+    const dur = s.end - t + 0.7;
+    scenes.push({ id: `e${i}`, dur });
+    lines.push(...s.lines);
+    cues.push([t, "whoosh"], [t + 0.3, "pop"]);
+    t += dur;
+  });
+  const end = say(t + 0.1, ["¿Te acordabas?", "Todos los días hay retos nuevos. Link en el perfil."]);
+  scenes.push({ id: "cta", dur: Math.max(3, end.end - t + 0.4) });
+  lines.push(...end.lines);
+  cues.push([t, "ding"]);
+  return {
+    name: `un dia como hoy ${e.md}`, hook: ["Un día como hoy", fecha], scenes, lines, cues, cover: 2.4 + 0.6,
+    render: (sc) => {
+      const m = sc.match(/^e(\d)$/);
+      if (!m) return CTA("¿Te acordabas?");
+      const i = Number(m[1]), it = list[i];
+      const ph = it.photo ? photoOf(it.photo) : undefined;
+      return (
+        <div className="clip-mid" key={i}>
+          <div className="clip-day">
+            <span className="clip-day-tag">{it.tag}</span>
+            {ph ? <Photo id={it.photo!} size={44} /> : it.club ? <Crest club={it.club} size={300} /> : <span className="clip-fact-ic" aria-hidden>{it.icon}</span>}
+            <div className="clip-fact-big">{it.big}</div>
+            <h2>{it.title}</h2>
+            {ph && <small>Foto: {ph.author} · {ph.license}</small>}
+          </div>
+        </div>
+      );
+    },
+  };
+}
+
+export function buildClip(fmt: ClipFormat, seed: number, id: string | null, day?: string | null): Script {
+  if (fmt === "trivia") return triviaScript(seed);
+  if (fmt === "curiosidades") return curioScript(seed);
+  if (fmt === "hoy") return hoyScript(day);
   return fmt === "quien" ? quienScript(seed, id) : fmt === "ordenar" ? ordenarScript(seed) : fmt === "vale" ? valeScript(seed) : trayScript(seed, id);
 }
 
@@ -237,25 +514,26 @@ export function Clip() {
   const seed = Number(q.get("seed") ?? Date.now() % 100000);
   const fq = q.get("f") ?? "tray";
   const fmt: ClipFormat = (CLIP_FORMATS as readonly string[]).includes(fq) ? (fq as ClipFormat) : CLIP_FORMATS[seed % CLIP_FORMATS.length];
-  const sc = useMemo(() => buildClip(fmt, seed, q.get("id")), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const sc = useMemo(() => buildClip(fmt, seed, q.get("id"), q.get("d")), []); // eslint-disable-line react-hooks/exhaustive-deps
   const starts = sc.scenes.reduce<number[]>((acc, s, i) => [...acc, i ? acc[i - 1] + sc.scenes[i - 1].dur : 0], []);
   const total = starts[starts.length - 1] + sc.scenes[sc.scenes.length - 1].dur;
   const still = q.get("t") === "0";
-  const [t, setT] = useState(still ? starts[sc.scenes.findIndex((s) => s.id === "reveal")] + 0.8 : 0);
+  const reveal = sc.cover ?? starts[sc.scenes.findIndex((s) => s.id === "reveal")];
+  const [t, setT] = useState(still ? reveal + 0.8 : 0);
   useEffect(() => {
     if (still) return;
     const start = performance.now();
     let raf = 0;
     const loop = () => { setT((performance.now() - start) / 1000); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
-    (window as unknown as { __clip?: object }).__clip = { total, name: sc.name, format: fmt, lines: sc.lines, cues: sc.cues, reveal: starts[sc.scenes.findIndex((s) => s.id === "reveal")] };
+    (window as unknown as { __clip?: object }).__clip = { total, name: sc.name, format: fmt, lines: sc.lines, cues: sc.cues, reveal };
     return () => cancelAnimationFrame(raf);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const k = Math.max(0, starts.findLastIndex((s) => t >= s));
   const scene = sc.scenes[k].id, local = t - starts[k];
-  // Subtítulo: la línea de voz vigente (hasta que empiece la siguiente, máximo 2,6 s).
-  const line = [...sc.lines].reverse().find(([at]) => t >= at && t < at + 2.6);
+  // Subtítulo: la línea de voz vigente (hasta que empiece la siguiente, o lo que tarda en decirse).
+  const line = sc.noSub?.(scene) ? undefined : [...sc.lines].reverse().find(([at, txt]) => t >= at && t < at + Math.max(2.6, speak(txt) + 0.3));
   const next = line ? sc.lines.find(([at]) => at > line[0]) : undefined;
   const sub = line && (!next || t < next[0]) ? line[1] : null;
 

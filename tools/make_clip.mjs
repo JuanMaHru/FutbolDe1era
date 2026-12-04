@@ -1,7 +1,7 @@
 /**
  * Genera clips verticales (1080×1920, MP4) para TikTok / Reels / Shorts a partir de /clip.
  *   node tools/make_clip.mjs --base https://futbol-de1era.vercel.app --n 3 --formato mezcla
- * Opciones: --base (sitio), --n (cuántos), --formato (tray | quien | ordenar | vale | mezcla), --seed (para repetir uno),
+ * Opciones: --base (sitio), --n (cuántos), --formato (tray | quien | ordenar | vale | trivia | curiosidades | hoy | mezcla), --fecha (MM-DD, para "hoy"), --seed (para repetir uno),
  *           --id (jugador puntual, en tray/quien), --out (carpeta, por defecto clips/),
  *           --voice (voz de edge-tts; por defecto es-AR-TomasNeural; "none" = sin voz),
  *           --efectos (suaves | ninguno: solo voz, para sumar música desde TikTok/Instagram).
@@ -20,7 +20,8 @@ const N = Number(arg("n", "1"));
 const OUT = arg("out", "clips");
 const VOICE = arg("voice", "es-AR-TomasNeural");
 const SFX = arg("efectos", "suaves");
-const FORMATS = ["tray", "quien", "ordenar", "vale"];
+const FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy"];
+const FECHA = arg("fecha", "");
 const FORMATO = arg("formato", "mezcla");
 mkdirSync(OUT, { recursive: true });
 const tmp = join(OUT, ".tmp"); rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
@@ -46,18 +47,23 @@ const CAPTION = {
   quien: ["¿Con cuántas pistas lo sacaste? ⚽ Comentalo.", "#futbol #quienes #adivinaeljugador #futbolargentino #retofutbolero #futbolde1era"],
   ordenar: ["¿Cuántos pusiste en el lugar correcto? ⚽ Contalo en los comentarios.", "#futbol #valordemercado #ranking #futbolargentino #retofutbolero #futbolde1era"],
   vale: ["¿Le pegaste? ⚽ Comentá a quién elegiste.", "#futbol #valordemercado #masomenos #futbolargentino #retofutbolero #futbolde1era"],
+  trivia: ["3 preguntas de fútbol. ¿Cuántas sacaste? ⚽ Comentá tu resultado.", "#futbol #trivia #preguntasdefutbol #futbolargentino #retofutbolero #futbolde1era"],
+  curiosidades: ["¿Cuál de estas no sabías? ⚽ Contalo en los comentarios.", "#futbol #curiosidades #datosdefutbol #historiadelfutbol #sabiasque #futbolde1era"],
+  hoy: ["Un día como hoy en el fútbol. ¿Te acordabas? ⚽", "#futbol #undiacomohoy #efemerides #historiadelfutbol #futbolargentino #futbolde1era"],
 };
 
 const browser = await chromium.launch();
 const base = Number(arg("seed", String(Math.floor(Math.random() * 1e5))));
 for (let k = 0; k < N; k++) {
   const seed = base + k;
-  const fmt = FORMATS.includes(FORMATO) ? FORMATO : FORMATS[(base + k) % FORMATS.length];
+  // "mezcla": en una tanda no repite "hoy" (sería el mismo día).
+  const mix = k > 0 ? FORMATS.filter((f) => f !== "hoy") : FORMATS;
+  const fmt = FORMATS.includes(FORMATO) ? FORMATO : mix[(base + k) % mix.length];
   const ctx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1, recordVideo: { dir: tmp, size: { width: 1080, height: 1920 } } });
   const page = await ctx.newPage();
   const t0 = Date.now();
   const id = arg("id", "");
-  await page.goto(`${BASE}/clip?f=${fmt}&seed=${seed}${id ? `&id=${id}` : ""}`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/clip?f=${fmt}&seed=${seed}${id ? `&id=${id}` : ""}${FECHA ? `&d=${FECHA}` : ""}`, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__clip, null, { timeout: 30000 });
   const offset = (Date.now() - t0) / 1000;
   const info = await page.evaluate(() => window.__clip);

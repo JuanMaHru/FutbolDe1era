@@ -2093,3 +2093,33 @@ html.a11y-big body { zoom: 1.1; }
 /* Reducir animaciones */
 html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 .cb-on { display: none; } html.a11y-cb .cb-on { display: inline; } html.a11y-cb .cb-off { display: none; }
+
+/* Clips: 3 preguntas, curiosidades y un día como hoy */
+.clip-quiz { display: grid; justify-items: center; gap: 2.4vw; width: 90vw; text-align: center; align-self: start; padding-top: 4vw; }
+.clip-quiz-n { margin: 0; padding: 1.2vw 4.4vw; border-radius: 99vw; background: #22c55e; color: #062012; font: 900 4vw/1 var(--font); text-transform: uppercase; letter-spacing: .06em; animation: liftPop .35s both; }
+.clip-quiz-q { margin: 0; font-family: var(--display); font-size: 11vw; line-height: 1; text-transform: uppercase; animation: clipWord .45s .1s cubic-bezier(.2,1.5,.4,1) both; }
+.clip-quiz-sub { margin: 0; font-size: 5.6vw; line-height: 1.2; font-weight: 800; color: #ffd84a; animation: liftFade .4s .2s both; }
+.clip-opts { display: grid; gap: 2.2vw; width: 100%; margin-top: 2vw; }
+.clip-opt { display: flex; align-items: center; gap: 3vw; padding: 2.6vw 4vw; border-radius: 4vw; background: rgba(255,255,255,.09); border: .5vw solid rgba(255,255,255,.14); text-align: left; animation: liftPop .35s ease-out both; transition: opacity .3s, background .3s, border-color .3s, transform .3s; }
+.clip-opt img, .clip-opt svg { width: 9vw !important; height: 9vw !important; flex: none; }
+.clip-opt b { flex: 1; font-size: 6.2vw; line-height: 1.05; }
+.clip-opt em { font-style: normal; font-family: var(--display); font-size: 7vw; color: #ffd84a; }
+.clip-opt.ok { background: rgba(34,197,94,.3); border-color: #22c55e; transform: scale(1.04); }
+.clip-opt.ok .clip-step { background: #ffd84a; }
+.clip-opt.no { opacity: .45; }
+.f-trivia .clip-count { width: 30vw; }
+.f-trivia .clip-ring { width: 28vw; height: 28vw; }
+.f-trivia .clip-num { height: 28vw; font-size: 16vw; }
+.clip-fact, .clip-day { display: grid; justify-items: center; gap: 2.4vw; width: 88vw; text-align: center; }
+.clip-fact-n, .clip-day-tag { padding: 1.2vw 4.4vw; border-radius: 99vw; background: #22c55e; color: #062012; font: 900 4.2vw/1 var(--font); text-transform: uppercase; letter-spacing: .06em; animation: liftPop .35s both; }
+.clip-fact-ic { font-size: 22vw; line-height: 1; animation: clipCrest .6s .1s ease-out both; }
+.clip-fact-big { font-family: var(--display); font-size: 24vw; line-height: .9; color: #ffd84a; animation: clipWord .5s .2s cubic-bezier(.2,1.5,.4,1) both; }
+.clip-fact h2, .clip-day h2 { margin: 0; font-family: var(--display); font-size: 10vw; line-height: 1; text-transform: uppercase; animation: liftFade .4s .35s both; }
+.clip-day h2 { font-size: 8.4vw; text-transform: none; font-family: var(--font); font-weight: 900; line-height: 1.12; }
+.clip-day img.clip-photo { object-fit: cover; object-position: top; border-radius: 6vw; border: 1.2vw solid #22c55e; animation: clipCrest .6s .1s ease-out both; }
+.clip-day > svg, .clip-day > img:not(.clip-photo) { width: 40vw !important; height: 40vw !important; animation: clipCrest .6s .1s ease-out both; }
+.clip-day small { font-size: 2.6vw; color: rgba(255,255,255,.55); }
+.clip-fact, .clip-day { align-self: start; padding-top: 5vw; }
+.clip-day .clip-fact-ic { font-size: 16vw; }
+.clip-day .clip-fact-big { font-size: 18vw; }
+.clip-day h2 { font-size: 7vw; }

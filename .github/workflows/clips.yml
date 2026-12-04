@@ -13,8 +13,11 @@ on:
       formato:
         description: "Formato (mezcla = uno de cada, rotando)"
         type: choice
-        options: [mezcla, tray, quien, ordenar, vale]
+        options: [mezcla, trivia, curiosidades, hoy, tray, quien, ordenar, vale]
         default: mezcla
+      fecha:
+        description: "Para 'hoy': día y mes (MM-DD). Vacío = hoy"
+        required: false
       voz:
         description: "Voz"
         type: choice
@@ -41,9 +44,11 @@ jobs:
       - run: pip install edge-tts && sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: npm run build
       - name: Generar
+        env:
+          FECHA: ${{ inputs.fecha }}
         run: |
           (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
-          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} --out clips
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} ${FECHA:+--fecha "$FECHA"} --out clips
       - uses: actions/upload-artifact@v4
         with:
           name: clips
