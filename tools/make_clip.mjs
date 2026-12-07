@@ -59,11 +59,28 @@ for (let k = 0; k < N; k++) {
   // "mezcla": en una tanda no repite "hoy" (sería el mismo día).
   const mix = k > 0 ? FORMATS.filter((f) => f !== "hoy") : FORMATS;
   const fmt = FORMATS.includes(FORMATO) ? FORMATO : mix[(base + k) % mix.length];
+  const id = arg("id", "");
+  const url = `${BASE}/clip?f=${fmt}&seed=${seed}${id ? `&id=${id}` : ""}${FECHA ? `&d=${FECHA}` : ""}`;
+  // Pasada previa (sin grabar): se genera la voz de cada línea y se mide cuánto dura de verdad,
+  // así la página arma las escenas con esos tiempos y una frase nunca se pisa con la siguiente.
+  const vfiles = new Map(), vd = {};
+  if (VOICE !== "none") {
+    const pre = await browser.newPage();
+    await pre.goto(url, { waitUntil: "networkidle" });
+    await pre.waitForFunction(() => window.__clip, null, { timeout: 30000 });
+    const lines0 = (await pre.evaluate(() => window.__clip)).lines;
+    await pre.close();
+    lines0.forEach(([, text], i) => {
+      const f = join(tmp, `v${k}-${i}.mp3`);
+      if (!tts(text, f)) return;
+      const d = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
+      if (d > 0) { vfiles.set(text, f); vd[text] = d; }
+    });
+  }
   const ctx = await browser.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1, recordVideo: { dir: tmp, size: { width: 1080, height: 1920 } } });
   const page = await ctx.newPage();
   const t0 = Date.now();
-  const id = arg("id", "");
-  await page.goto(`${BASE}/clip?f=${fmt}&seed=${seed}${id ? `&id=${id}` : ""}${FECHA ? `&d=${FECHA}` : ""}`, { waitUntil: "networkidle" });
+  await page.goto(`${url}${Object.keys(vd).length ? `&vd=${encodeURIComponent(JSON.stringify(vd))}` : ""}`, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__clip, null, { timeout: 30000 });
   const offset = (Date.now() - t0) / 1000;
   const info = await page.evaluate(() => window.__clip);
@@ -73,7 +90,9 @@ for (let k = 0; k < N; k++) {
   const name = `${new Date().toISOString().slice(0, 10)}-${fmt}-${slug(info.name)}`.slice(0, 90);
 
   // Voz: cada línea del guion en su momento (son las mismas que se ven como subtítulos).
-  const voice = info.lines.map(([at, text], i) => ({ at, text, file: join(tmp, `v${i}.mp3`) })).filter((l) => tts(l.text, l.file));
+  const voice = info.lines.filter(([, text]) => vfiles.has(text)).map(([at, text]) => ({ at, text, file: vfiles.get(text), dur: vd[text] }));
+  // Aviso si, aun así, una voz empieza antes de que termine la anterior.
+  voice.forEach((a, i) => { if (i && voice[i - 1].at + voice[i - 1].dur > a.at + 0.05) console.warn(`  ⚠ voz pisada en ${a.at.toFixed(1)} s: "${a.text.slice(0, 40)}"`); });
   const total = info.total + 0.2;
   const cues = [
     ...(SFX === "ninguno" ? [] : info.cues.map(([at, kind]) => ({ file: FX[kind][0], at, vol: FX[kind][1] }))),

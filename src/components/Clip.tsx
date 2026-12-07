@@ -236,7 +236,8 @@ function valeScript(seed: number): Script {
 
 /* ---------- Ayudas para los formatos con más texto ---------- */
 /** Segundos que tarda la voz en decir un texto (edge-tts al +10 %, con margen). */
-const speak = (s: string) => 0.5 + s.length / 13.5;
+let VD: Record<string, number> = {};
+const speak = (s: string) => (VD[s] != null ? VD[s] + 0.35 : 0.5 + s.length / 12);
 const noEmoji = (s: string) => s.replace(/\p{Extended_Pictographic}|\p{Regional_Indicator}|️|‍/gu, "").replace(/\s+/g, " ").trim();
 const sentences = (s: string) => (s.match(/[^.!?]+[.!?]+/g) ?? (s ? [s] : [])).map((x) => x.trim());
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -332,10 +333,11 @@ function triviaScript(seed: number): Script {
   const make: Record<string, () => Q | null> = { anio: () => qAnio(r), intruso: () => qIntruso(r), compare: () => qCompare(r), conexion: () => qConexion(r) };
   const kinds = shuffled(Object.keys(make), Math.floor(r() * 1e9)).slice(0, 3);
   const qs = kinds.map((k) => make[k]() ?? qAnio(r));
-  const scenes: Scene[] = [{ id: "hook", dur: 1.8 }];
-  const lines: [number, string][] = [[0.1, "Tres preguntas. ¿Cuántas sacás?"]];
+  const h0 = "Tres preguntas. ¿Cuántas sacás?", th = Math.max(1.8, speak(h0) + 0.3);
+  const scenes: Scene[] = [{ id: "hook", dur: th }];
+  const lines: [number, string][] = [[0.1, h0]];
   const cues: [number, Cue][] = [];
-  let t = 1.8, cover = 0;
+  let t = th, cover = 0;
   qs.forEach((q, i) => {
     const dq = Math.max(3.2, speak(q.voice) + 0.4), dr = Math.max(2.4, speak(q.tell) + 0.5);
     scenes.push({ id: `q${i}`, dur: dq }, { id: `t${i}`, dur: 2.4 }, { id: `r${i}`, dur: dr });
@@ -345,8 +347,9 @@ function triviaScript(seed: number): Script {
     t += dq + 2.4 + dr;
   });
   cues.push([t - 1.5, "crowd"]);
-  scenes.push({ id: "cta", dur: 3 });
-  lines.push([t + 0.1, "¿Cuántas sacaste? Contalo en los comentarios."]);
+  const c0 = "¿Cuántas sacaste? Contalo en los comentarios.";
+  scenes.push({ id: "cta", dur: Math.max(3, speak(c0) + 0.4) });
+  lines.push([t + 0.1, c0]);
   return {
     name: `3 preguntas ${seed}`, hook: ["3 preguntas", "¿Cuántas sacás?"], scenes, lines, cues, cover,
     noSub: (sc) => /^[qt]\d/.test(sc),
@@ -382,10 +385,11 @@ function triviaScript(seed: number): Script {
 /* ---------- Formato 6: 3 curiosidades ---------- */
 function curioScript(seed: number): Script {
   const facts = shuffled(FACTS, seed * 17 + 3).slice(0, 3);
-  const scenes: Scene[] = [{ id: "hook", dur: 2.2 }];
-  const lines: [number, string][] = [[0.1, "Tres curiosidades del fútbol que seguro no sabías."]];
+  const h0 = "Tres curiosidades del fútbol que seguro no sabías.", th = Math.max(2.2, speak(h0) + 0.3);
+  const scenes: Scene[] = [{ id: "hook", dur: th }];
+  const lines: [number, string][] = [[0.1, h0]];
   const cues: [number, Cue][] = [];
-  let t = 2.2;
+  let t = th;
   facts.forEach((f, i) => {
     const s = say(t + 0.4, sentences(f.text));
     const dur = s.end - t + 0.7;
@@ -399,7 +403,7 @@ function curioScript(seed: number): Script {
   lines.push(...end.lines);
   cues.push([t, "ding"]);
   return {
-    name: facts[0].title, hook: ["3 curiosidades", "que no sabías"], scenes, lines, cues, cover: 2.2 + 0.6,
+    name: facts[0].title, hook: ["3 curiosidades", "que no sabías"], scenes, lines, cues, cover: th + 0.6,
     render: (sc) => {
       const m = sc.match(/^f(\d)$/);
       if (!m) return CTA("¿Cuál no sabías?");
@@ -464,10 +468,11 @@ function hoyScript(day?: string | null): Script {
     items.push({ tag: "¿Sabías que…?", big: f.big, title: f.title, icon: f.icon, texts: ["Y un dato para cerrar.", ...sentences(f.text)] });
   }
   const list = items.slice(0, 3);
-  const scenes: Scene[] = [{ id: "hook", dur: 2.4 }];
-  const lines: [number, string][] = [[0.1, `Un día como hoy, ${fecha}, en el fútbol.`]];
+  const h0 = `Un día como hoy, ${fecha}, en el fútbol.`, th = Math.max(2.4, speak(h0) + 0.3);
+  const scenes: Scene[] = [{ id: "hook", dur: th }];
+  const lines: [number, string][] = [[0.1, h0]];
   const cues: [number, Cue][] = [];
-  let t = 2.4;
+  let t = th;
   list.forEach((it, i) => {
     const s = say(t + 0.4, it.texts);
     const dur = s.end - t + 0.7;
@@ -481,7 +486,7 @@ function hoyScript(day?: string | null): Script {
   lines.push(...end.lines);
   cues.push([t, "ding"]);
   return {
-    name: `un dia como hoy ${e.md}`, hook: ["Un día como hoy", fecha], scenes, lines, cues, cover: 2.4 + 0.6,
+    name: `un dia como hoy ${e.md}`, hook: ["Un día como hoy", fecha], scenes, lines, cues, cover: th + 0.6,
     render: (sc) => {
       const m = sc.match(/^e(\d)$/);
       if (!m) return CTA("¿Te acordabas?");
@@ -514,7 +519,7 @@ export function Clip() {
   const seed = Number(q.get("seed") ?? Date.now() % 100000);
   const fq = q.get("f") ?? "tray";
   const fmt: ClipFormat = (CLIP_FORMATS as readonly string[]).includes(fq) ? (fq as ClipFormat) : CLIP_FORMATS[seed % CLIP_FORMATS.length];
-  const sc = useMemo(() => buildClip(fmt, seed, q.get("id"), q.get("d")), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const sc = useMemo(() => { try { VD = JSON.parse(q.get("vd") ?? "{}"); } catch { VD = {}; } return buildClip(fmt, seed, q.get("id"), q.get("d")); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const starts = sc.scenes.reduce<number[]>((acc, s, i) => [...acc, i ? acc[i - 1] + sc.scenes[i - 1].dur : 0], []);
   const total = starts[starts.length - 1] + sc.scenes[sc.scenes.length - 1].dur;
   const still = q.get("t") === "0";
