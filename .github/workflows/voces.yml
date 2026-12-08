@@ -1,0 +1,27 @@
+name: Probar voces
+
+# Genera la misma frase en varias voces y velocidades para elegir cuál suena mejor.
+# Los audios quedan sueltos en https://github.com/JuanMaHru/FutbolDe1era/releases (título "Voces de prueba").
+on:
+  workflow_dispatch:
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install edge-tts
+      - name: Generar
+        run: |
+          mkdir -p voces
+          TXT="Hace cuarenta años, Maradona hizo el gol del siglo. Antes de la temporada, las apuestas pagaban cinco mil a uno por un Leicester campeón. ¿Quién vale más: Lisandro Martínez o Jan Oblak?"
+          for v in es-AR-TomasNeural es-AR-ElenaNeural es-UY-MateoNeural es-UY-ValentinaNeural es-MX-JorgeNeural es-MX-DaliaNeural es-US-AlonsoNeural es-US-PalomaNeural es-ES-AlvaroNeural es-ES-ElviraNeural en-US-AndrewMultilingualNeural en-US-BrianMultilingualNeural en-US-AvaMultilingualNeural en-US-EmmaMultilingualNeural; do
+            edge-tts --voice "$v" --rate=-4% --text "$TXT" --write-media "voces/$v.mp3" || echo "no disponible: $v"
+          done
+          ls -la voces
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voces
+          path: voces/

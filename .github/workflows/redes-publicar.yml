@@ -7,7 +7,7 @@ name: Publicar contenido para redes
 # También se puede correr a mano con el número de una corrida anterior.
 on:
   workflow_run:
-    workflows: ["Generar clips para redes", "Generar imágenes para redes"]
+    workflows: ["Generar clips para redes", "Generar imágenes para redes", "Probar voces"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -34,7 +34,7 @@ jobs:
           set -e
           mkdir -p files
           find out -type f -exec cp {} files/ \;
-          if ls files/*.mp4 >/dev/null 2>&1; then KIND="Clips"; else KIND="Imágenes"; fi
+          if ls files/*.mp4 >/dev/null 2>&1; then KIND="Clips"; elif ls files/*.mp3 >/dev/null 2>&1; then KIND="Voces de prueba"; else KIND="Imágenes"; fi
           WHEN=$(TZ=America/Argentina/Buenos_Aires date +"%d/%m/%Y %H:%M")
           {
             echo "Tocá cada archivo para descargarlo (en el celular se abre o se guarda directo)."
@@ -49,4 +49,4 @@ jobs:
             done
           } > notes.md
           gh release create "redes-$RUN" files/* -R "$GITHUB_REPOSITORY" \
-            --title "$KIND para redes · $WHEN" --notes-file notes.md --latest
+            --title "$KIND · $WHEN" --notes-file notes.md --latest

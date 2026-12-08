@@ -4,7 +4,7 @@
  * Opciones: --base (sitio), --n (cuántos), --formato (tray | quien | ordenar | vale | trivia | curiosidades | hoy | mezcla), --fecha (MM-DD, para "hoy"), --seed (para repetir uno),
  *           --id (jugador puntual, en tray/quien), --out (carpeta, por defecto clips/),
  *           --voice (voz de edge-tts; por defecto es-AR-TomasNeural; "none" = sin voz),
- *           --efectos (suaves | ninguno: solo voz, para sumar música desde TikTok/Instagram).
+ *           --velocidad (ej. -4%, +0%, +10%), --efectos (suaves | ninguno: solo voz, para sumar música desde TikTok/Instagram).
  * El guion (escenas, voz = subtítulos, efectos) lo arma la página (src/components/Clip.tsx) y lo deja en window.__clip.
  * Por cada clip deja: <nombre>.mp4, <nombre>.jpg (portada) y <nombre>.txt (descripción con hashtags y el texto de la voz).
  */
@@ -20,6 +20,7 @@ const N = Number(arg("n", "1"));
 const OUT = arg("out", "clips");
 const VOICE = arg("voice", "es-AR-TomasNeural");
 const SFX = arg("efectos", "suaves");
+const RATE = arg("velocidad", "-4%"); // más lento que el normal suena menos apurado y menos robótico
 const FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy"];
 const FECHA = arg("fecha", "");
 const FORMATO = arg("formato", "mezcla");
@@ -29,7 +30,7 @@ const tmp = join(OUT, ".tmp"); rmSync(tmp, { recursive: true, force: true }); mk
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function tts(text, file) {
   if (VOICE === "none") return false;
-  const r = spawnSync("edge-tts", ["--voice", VOICE, "--rate=+10%", "--text", text, "--write-media", file], { stdio: "ignore", timeout: 60000 });
+  const r = spawnSync("edge-tts", ["--voice", VOICE, `--rate=${RATE.startsWith("-") || RATE.startsWith("+") ? RATE : "+" + RATE}`, "--text", text, "--write-media", file], { stdio: "ignore", timeout: 60000 });
   return r.status === 0 && existsSync(file);
 }
 // Efectos sintetizados (sin derechos de terceros), bajitos.

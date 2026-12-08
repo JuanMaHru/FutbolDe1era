@@ -21,8 +21,13 @@ on:
       voz:
         description: "Voz"
         type: choice
-        options: [es-AR-TomasNeural, es-AR-ElenaNeural, none]
+        options: [es-AR-TomasNeural, es-AR-ElenaNeural, es-UY-MateoNeural, es-UY-ValentinaNeural, es-MX-JorgeNeural, es-US-AlonsoNeural, es-ES-AlvaroNeural, en-US-AndrewMultilingualNeural, en-US-BrianMultilingualNeural, en-US-AvaMultilingualNeural, none]
         default: es-AR-TomasNeural
+      velocidad:
+        description: "Velocidad de la voz (más lenta suena más natural)"
+        type: choice
+        options: ["-4%", "-10%", "+0%", "+10%"]
+        default: "-4%"
       efectos:
         description: "Efectos de sonido (ninguno = solo voz, para sumar música desde TikTok/Instagram)"
         type: choice
@@ -48,7 +53,7 @@ jobs:
           FECHA: ${{ inputs.fecha }}
         run: |
           (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
-          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} ${FECHA:+--fecha "$FECHA"} --out clips
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --velocidad "${{ inputs.velocidad }}" --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} ${FECHA:+--fecha "$FECHA"} --out clips
       - uses: actions/upload-artifact@v4
         with:
           name: clips

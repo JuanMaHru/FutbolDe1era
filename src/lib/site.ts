@@ -11,11 +11,9 @@ export function shareUrl(path: string): string | undefined {
   return `${/^https?:\/\/(localhost|127\.)/.test(origin) ? SITE_URL : origin}${path}`;
 }
 
-/** Redes del proyecto: completar con la URL y el ícono pasa a estar activo. */
+/** Redes del proyecto (por ahora solo Instagram; sumar X o TikTok acá cuando existan: el ícono aparece solo). */
 export const SOCIAL: { id: "instagram" | "x" | "tiktok"; label: string; url: string }[] = [
-  { id: "instagram", label: "Instagram", url: "" },
-  { id: "x", label: "X", url: "" },
-  { id: "tiktok", label: "TikTok", url: "" },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/futbol.de1era/" },
 ];
 
 /**
