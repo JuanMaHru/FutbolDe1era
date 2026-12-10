@@ -26,11 +26,13 @@ jobs:
           # Fecha (MM-DD) del lunes que viene, para el clip y la historia de "un día como hoy".
           LUNES=$(TZ=America/Argentina/Buenos_Aires date -d "next monday" +%m-%d)
           clip() { gh workflow run clips.yml -R "$GITHUB_REPOSITORY" -f formato="$1" -f cantidad=1 ${2:+-f fecha="$2"}; sleep 3; }
+          # Formatos TikTok (sin voz): tsabes = "¿Cuánto sabés?", ttray = clubes, tfoto = foto que se aclara.
+          tt() { gh workflow run clips.yml -R "$GITHUB_REPOSITORY" -f formato="$1" -f cantidad="$2" -f voz=none -f efectos=ninguno; sleep 3; }
           clip hoy "$LUNES"      # lunes
-          clip tray              # martes
-          clip trivia            # miércoles
-          clip ordenar           # jueves
-          clip curiosidades      # viernes
-          clip quien             # sábado
-          clip vale              # domingo
+          tt tsabes 2            # martes
+          tt ttray 1             # miércoles
+          tt tsabes 2            # jueves
+          tt tfoto 1             # viernes
+          tt tsabes 2            # sábado
+          clip curiosidades      # domingo
           gh workflow run imagenes.yml -R "$GITHUB_REPOSITORY" -f plantillas="hoy,dato,encuesta,reto,juegos,trofeos,carrera,album" -f fecha="$LUNES"
