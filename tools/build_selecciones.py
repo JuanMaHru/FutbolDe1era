@@ -25,10 +25,13 @@ for tq, te in tents.items():
     l = wd.label(te, "es") or ""
     if not te or not NAT.search(l) or YOUNG.search(l) or YOUNG.search(wd.label(te, "en") or ""): continue
     c = wd._vals(te, "P17")
-    if c: senior[tq] = c[0][0]
-cents = wd.entities(sorted(set(senior.values())))
-def name(cq):
+    if c: senior[tq] = (c[0][0], l)
+cents = wd.entities(sorted({v[0] for v in senior.values()}))
+UK = ("Inglaterra", "Escocia", "Gales", "Irlanda del Norte")
+def name(val):
+    cq, tl = val
     l = wd.label(cents[cq], "es") if cq in cents else None
+    if l == "Reino Unido": l = next((u for u in UK if u.lower() in tl.lower()), None)  # el país de Inglaterra figura como Reino Unido
     if not l: return None
     l = FIX.get(l, l)
     return "Selección Argentina" if l == "Argentina" else f"Selección de {l}"
