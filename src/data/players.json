@@ -452,7 +452,7 @@
  {
   "id": "santiago-ascacibar",
   "name": "Santiago Ascacíbar",
-  "club": "Estudiantes",
+  "club": "Boca Juniors",
   "league": "Liga Profesional",
   "nationality": "ARG",
   "position": "MC",
@@ -743,8 +743,8 @@
  {
   "id": "paulo-diaz",
   "name": "Paulo Díaz",
-  "club": "River Plate",
-  "league": "Liga Profesional",
+  "club": "Atlanta United",
+  "league": "MLS",
   "nationality": "CHI",
   "position": "DFC",
   "number": 17,
@@ -773,8 +773,8 @@
  {
   "id": "giuliano-galoppo",
   "name": "Giuliano Galoppo",
-  "club": "River Plate",
-  "league": "Liga Profesional",
+  "club": "Atlanta United",
+  "league": "MLS",
   "nationality": "ARG",
   "position": "MC",
   "number": 34,
@@ -814,7 +814,7 @@
  {
   "id": "marcos-rojo",
   "name": "Marcos Rojo",
-  "club": "Racing Club",
+  "club": "Estudiantes",
   "league": "Liga Profesional",
   "nationality": "ARG",
   "position": "DFC",
@@ -997,8 +997,8 @@
  {
   "id": "agustin-bouzat",
   "name": "Agustín Bouzat",
-  "club": "Vélez Sarsfield",
-  "league": "Liga Profesional",
+  "club": "Houston Dynamo",
+  "league": "MLS",
   "nationality": "ARG",
   "position": "MC",
   "number": 10,
@@ -1290,8 +1290,8 @@
  {
   "id": "facundo-torres",
   "name": "Facundo Torres",
-  "club": "Palmeiras",
-  "league": "Brasileirão",
+  "club": "Austin",
+  "league": "MLS",
   "nationality": "URU",
   "position": "EXT",
   "number": 17,
