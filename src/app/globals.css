@@ -2123,3 +2123,22 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .clip-day .clip-fact-ic { font-size: 16vw; }
 .clip-day .clip-fact-big { font-size: 18vw; }
 .clip-day h2 { font-size: 7vw; }
+
+/* Después de cada reto: el próximo, y el aviso de mañana */
+.nextup { display: grid; gap: 10px; margin: 14px 0 6px; }
+.nextup-go { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(34,209,105,.22), rgba(34,209,105,.08)); border: 1.5px solid var(--accent); color: inherit; text-decoration: none; font-weight: 800; }
+.nextup-go:hover { filter: brightness(1.12); }
+.nextup-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(0,0,0,.25); flex: none; }
+.nextup-txt { flex: 1; display: grid; line-height: 1.2; }
+.nextup-txt small { font-weight: 700; color: var(--muted); }
+.nextup-txt b { font-size: 18px; }
+.nextup-ask { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 14px; }
+.nextup-ask span { flex: 1 1 200px; }
+/* Botón principal de la home */
+.hero-cta { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, var(--accent), #14a352); color: #062312; text-decoration: none; box-shadow: 0 10px 30px rgba(34,209,105,.28); }
+.hero-cta:hover { filter: brightness(1.06); }
+.hero-cta-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(0,0,0,.18); flex: none; color: #062312; }
+.hero-cta-txt { flex: 1; display: grid; line-height: 1.15; }
+.hero-cta-txt small { font-weight: 800; opacity: .75; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.hero-cta-txt b { font-family: var(--display); font-size: clamp(24px, 6vw, 34px); text-transform: uppercase; }
+.hero-cta-go { font-size: 26px; }

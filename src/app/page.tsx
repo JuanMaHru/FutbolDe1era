@@ -19,9 +19,7 @@ export default function Home() {
       <p className="lead">
         Retos diarios iguales para todos. Tu conocimiento de fútbol es tu stat: cada acierto suma para tu liga y para tu carrera.
       </p>
-      <InstallApp />
-      <ClubBanner />
-      <HomeCards />
+      <HomeCards after={<><InstallApp /><ClubBanner /></>} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <section className="seo-about">
         <h2>Fútbol de Primera: juegos de fútbol todos los días</h2>

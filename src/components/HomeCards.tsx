@@ -15,6 +15,8 @@ import { Efemerides } from "./Efemerides";
 import { shareResult, useToast } from "./GameParts";
 import { shareUrl } from "@/lib/site";
 import { track } from "@/lib/metrics";
+import { remainingToday } from "@/lib/nextdaily";
+import type { DailyMeta } from "@/lib/game/daily-games";
 
 interface Mode {
   id: ModeId;
@@ -55,7 +57,25 @@ const statusOf = (d: BaseState): Status =>
 
 const ST_LABEL: Record<Exclude<Status, "new">, string> = { won: "Completado", lost: "Perdido", playing: "En juego" };
 
-export function HomeCards() {
+/** Botón principal: el reto que conviene jugar ahora (el que dejaste a medias o el más fácil de arrancar). */
+function HeroCta({ ready }: { ready: boolean }) {
+  const [next, setNext] = useState<{ g: DailyMeta | null; left: number } | null>(null);
+  useEffect(() => { if (ready) { const l = remainingToday(); setNext({ g: l[0] ?? null, left: l.length }); } }, [ready]);
+  if (!next) return <div className="hero-cta" style={{ visibility: "hidden" }} aria-hidden><span className="hero-cta-ic" /><span className="hero-cta-txt"><small>·</small><b>·</b></span></div>;
+  const g = next.g;
+  return (
+    <Link href={g ? g.path : "/mejor-11"} className="hero-cta" onClick={() => { play("click"); track("hero_cta", { to: g?.id ?? "duelos" }); }}>
+      <span className="hero-cta-ic" aria-hidden>{g ? <GameIcon id={g.id} /> : "🏆"}</span>
+      <span className="hero-cta-txt">
+        <small>{g ? (next.left === DAILY.length ? "Reto de hoy · gratis, sin registrarte" : `Seguí jugando · te quedan ${next.left} retos de hoy`) : "¡Completaste todos los retos de hoy!"}</small>
+        <b>{g ? g.title : "Desafiá a un amigo 1 vs 1"}</b>
+      </span>
+      <span className="hero-cta-go" aria-hidden>▶</span>
+    </Link>
+  );
+}
+
+export function HomeCards({ after }: { after?: React.ReactNode }) {
   const [state, setState] = useState<Record<string, { daily: BaseState; streak: number }> | null>(null);
   const [key, setKey] = useState("");
   const profile = useProfile();
@@ -97,6 +117,7 @@ export function HomeCards() {
 
   return (
     <>
+      <HeroCta ready={!!state} />
       <section className="board" aria-label={t("home.today")}>
         <div className="board-head">
           <span className="board-title">{t("home.today")} {key && <span className="board-num">#{dayNumber(key)}</span>}</span>
@@ -122,6 +143,7 @@ export function HomeCards() {
         </div>
         <DayShare state={state} dayKey={key} />
       </section>
+      {after}
 
 
       <h2 className="section-title">1 vs 1 <span className="section-sub">Desafiá a un amigo por link o jugá contra la compu</span></h2>

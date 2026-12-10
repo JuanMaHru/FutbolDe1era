@@ -13,6 +13,7 @@ import { play } from "@/lib/sound";
 import { Countdown } from "./Countdown";
 import { IconClose, IconHelp } from "./Icons";
 import { DonateButton } from "./Donate";
+import { NextUp } from "./NextUp";
 import type { DailyMode } from "./useDailyGame";
 
 /** Botón para volver a la lista de juegos (o al archivo). */
@@ -147,6 +148,7 @@ export function ResultCard({
         <ShareImageButton card={{ game: shareTitle.replace(/\s+\S*\d+\/\d+\S*$/, ""), day, won, headline: won ? "¡Lo saqué!" : "Hoy no salió", lines: shareBody.split("\n"), pts: mode === "daily" ? pts : undefined, streak: mode === "daily" ? streak : undefined, path }} text={text} toast={toast.show} />
         <Link className="btn" href={mode === "daily" ? "/" : "/archivo"}>{mode === "daily" ? "Más juegos →" : `← ${t("nav.archive")}`}</Link>
       </div>
+      {mode === "daily" && <NextUp current={DAILY.find((g) => g.path === path)?.id} />}
       {mode === "daily" && (
         <p className="muted small" style={{ marginBottom: 0 }}>
           {t("result.next")} <Countdown />
