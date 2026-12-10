@@ -2183,3 +2183,12 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .st-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 1.2vw; background: rgba(255,255,255,.12); }
 .st-bar span { display: block; height: 100%; background: #22c55e; }
 .clip-mode .st ~ *, .clip-mode .tabbar { display: none !important; }
+
+/* Pirámide: bandeja con todos los jugadores */
+.pyr-slot.sel { outline: 3px solid var(--accent); transform: translateY(-2px); }
+.pyr-tray { display: grid; gap: 10px; }
+.pyr-tray-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.pyr-chip { display: grid; justify-items: center; gap: 3px; padding: 8px 6px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--chalk); text-align: center; cursor: pointer; }
+.pyr-chip b { font-size: 13px; line-height: 1.1; }
+.pyr-chip.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.pyr-chip.back { grid-column: 1 / -1; border-style: dashed; padding: 10px; font-weight: 800; }

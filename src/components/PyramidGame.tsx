@@ -15,7 +15,7 @@ import { useDailyGame } from "./useDailyGame";
 import { RoundTimer, useLevel, useRoundClock } from "./Difficulty";
 
 interface PState { done: boolean; won: boolean; placed: (string | null)[]; idx: number; helpUsed: boolean; helpSeen?: number; summary?: string; guesses: string[] }
-const WIN_AT = 5;
+const WIN_AT = 7;
 /** Apellido para la casilla (respeta partículas: Mac Allister, De Paul, Di María, Van Dijk). */
 const surname = (n: string) => {
   const w = n.split(" ");
@@ -38,52 +38,63 @@ export function PyramidGame({ day }: { day?: number }) {
   const g = useDailyGame<PState>("piramide", day, () => ({ done: false, won: false, placed: Array(SIZE).fill(null), idx: 0, helpUsed: false, guesses: [] }));
   const [confetti, setConfetti] = useState(0);
   const [flash, setFlash] = useState<number | null>(null);
+  /** Lo que tiene "en la mano": un jugador de la bandeja o uno ya ubicado en la pirámide. */
+  const [sel, setSel] = useState<string | null>(null);
   const date = g.key ? keyToDate(g.key) : new Date();
   const lv = useLevel("piramide", g.key, g.state, () => {});
   const pyr = useMemo(() => (g.key && lv.diff.chosen ? buildPyramid(levelSeed(dayNumber(g.key) * 131 + 17, lv.diff.content), date, lv.diff.content) : null), [g.key, lv.diff.content, lv.diff.chosen]); // eslint-disable-line react-hooks/exhaustive-deps
   const timeoutRef = useRef<() => void>(() => {});
   const s = g.state;
-  const left = useRoundClock(lv.diff.cfg.perRound, `${s?.idx ?? 0}`, !!s && !s.done && !!pyr, () => timeoutRef.current());
+  const total = lv.diff.cfg.time;
+  const left = useRoundClock(total || undefined, "all", !!s && !s.done && !!pyr, () => timeoutRef.current());
 
   if (lv.gate) return lv.gate;
   if (!s || !g.key || !pyr) return <div className="card muted" style={{ marginTop: 24 }}>Armando la pirámide…</div>;
   const th = themeById(pyr.theme);
   const byId = new Map(pyr.items.map((x) => [x.id, x]));
-  const current = s.idx < SIZE ? pyr.items[s.idx] : null;
   const correct = correctCount(pyr, s.placed);
   const pts = Math.round(correct * lv.diff.mult);
+  const tray = pyr.items.filter((x) => !s.placed.includes(x.id));
+  const full = tray.length === 0;
 
-  const place = (slot: number) => {
-    if (s.done || !current || s.placed[slot]) return;
+  const move = (placed: (string | null)[]) => g.save({ ...s, placed, guesses: placed.filter(Boolean) as string[] });
+  /** Toca un lugar de la pirámide: ubica lo seleccionado (intercambia si está ocupado) o levanta el jugador de ahí. */
+  const tapSlot = (slot: number) => {
+    if (s.done) return;
+    const here = s.placed[slot];
+    if (!sel) { if (here) { setSel(here); play("click"); } return; }
+    if (sel === here) { setSel(null); return; }
     const placed = [...s.placed];
-    placed[slot] = current.id;
-    const idx = s.idx + 1;
-    const done = idx >= SIZE;
+    const from = placed.indexOf(sel);
+    if (from >= 0) placed[from] = here; // intercambio con lo que había en este lugar (o queda libre el de origen)
+    placed[slot] = sel;
+    play("click"); setFlash(slot); setTimeout(() => setFlash(null), 400);
+    setSel(null); move(placed);
+  };
+  const tapTray = (id: string) => { if (s.done) return; play("click"); setSel(sel === id ? null : id); };
+  /** Devuelve un jugador ubicado a la bandeja. */
+  const unplace = () => { if (!sel) return; const i = s.placed.indexOf(sel); if (i < 0) { setSel(null); return; } const placed = [...s.placed]; placed[i] = null; setSel(null); move(placed); };
+  const confirm = (fill = false) => {
+    if (s.done) return;
+    let placed = [...s.placed];
+    if (fill) { const rest = tray.map((x) => x.id); placed = placed.map((x) => x ?? rest.shift() ?? null); } // se acabó el tiempo: lo que falta va en orden
+    if (placed.some((x) => !x)) return;
     const ok = correctCount(pyr, placed);
-    play("click");
-    setFlash(slot); setTimeout(() => setFlash(null), 400);
-    g.save({ ...s, placed, idx, done, won: done && ok >= WIN_AT, guesses: placed.filter(Boolean) as string[], summary: done ? `${ok}/${SIZE}` : undefined });
-    if (done) {
-      if (ok >= 8) { play("win"); setConfetti((n) => n + 1); } else play(ok >= WIN_AT ? "win" : "lose");
-      g.finish(ok >= WIN_AT, Math.max(1, Math.min(meta.max, SIZE - ok + 1)), Math.round(ok * lv.diff.mult));
-    }
+    setSel(null);
+    g.save({ ...s, placed, idx: SIZE, done: true, won: ok >= WIN_AT, guesses: placed as string[], summary: `${ok}/${SIZE}` });
+    if (ok >= 8) { play("win"); setConfetti((n) => n + 1); } else play(ok >= WIN_AT ? "win" : "lose");
+    g.finish(ok >= WIN_AT, Math.max(1, Math.min(meta.max, SIZE - ok + 1)), Math.round(ok * lv.diff.mult));
   };
-  // Si se acaba el tiempo de la jugada, va al primer lugar libre de abajo.
-  timeoutRef.current = () => { const free = [...s.placed.keys()].reverse().find((i) => !s.placed[i]); if (free !== undefined) place(free); };
-  const help = () => {
-    if (s.helpUsed || s.done) return;
-    play("hit");
-    g.save({ ...s, helpUsed: true, helpSeen: correct });
-  };
+  timeoutRef.current = () => confirm(true);
 
   const shareBody = ROWS.map((row) => row.map((i) => (s.placed[i] && pyr.answer[i] === s.placed[i] ? "🟩" : "⬛")).join("")).join("\n") + `\n🔺 ${correct}/${SIZE}`;
 
   return (
     <>
       <Confetti fire={confetti} />
-      <GameTop title="Pirámide" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">{s.done ? `${correct}/${SIZE}` : `${s.idx}/${SIZE}`}</span>{lv.badge}</>} />
+      <GameTop title="Pirámide" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">{s.done ? `${correct}/${SIZE}` : `${SIZE - tray.length}/${SIZE}`}</span>{lv.badge}</>} />
       <p className="pyr-theme"><Ico id={th.kind === "club" ? "club" : "jugador"} size={18} /> <b>{orderLabel(th)}</b>{th.approx && <span className="muted small"> · valores aproximados</span>}</p>
-      <p className="muted small pyr-hint">Arriba, el #1. Abajo, el #10.</p>
+      <p className="muted small pyr-hint">Arriba, el #1. Abajo, el #10. Con {WIN_AT} bien ganás.</p>
 
       <div className="pyramid">
         {ROWS.map((row, r) => (
@@ -94,8 +105,8 @@ export function PyramidGame({ day }: { day?: number }) {
               const right = s.done && id ? pyr.answer[i] === id : null;
               const near = s.done && id && !right ? Math.abs(pyr.answer.indexOf(id) - i) === 1 : false;
               return (
-                <button key={i} className={`pyr-slot ${it ? "full" : ""} ${right === true ? "ok" : right === false ? (near ? "near" : "bad") : ""} ${flash === i ? "pop" : ""}`}
-                  disabled={!!it || s.done || !current} onClick={() => place(i)} aria-label={`Puesto ${i + 1}`}>
+                <button key={i} className={`pyr-slot ${it ? "full" : ""} ${it && sel === it.id ? "sel" : ""} ${right === true ? "ok" : right === false ? (near ? "near" : "bad") : ""} ${flash === i ? "pop" : ""}`}
+                  disabled={s.done} onClick={() => tapSlot(i)} aria-label={`Puesto ${i + 1}`}>
                   <span className="pyr-n">#{i + 1}</span>
                   {it ? (
                     <>
@@ -103,7 +114,7 @@ export function PyramidGame({ day }: { day?: number }) {
                       <span className="pyr-name">{it.kind === "club" ? it.name : surname(it.name)}</span>
                       {s.done && <span className="pyr-val">{th.fmt(it.value)}</span>}
                     </>
-                  ) : <span className="pyr-empty">{current ? "+" : ""}</span>}
+                  ) : <span className="pyr-empty">{sel ? "+" : ""}</span>}
                 </button>
               );
             })}
@@ -111,21 +122,21 @@ export function PyramidGame({ day }: { day?: number }) {
         ))}
       </div>
 
-      {!s.done && current && (
-        <div className="card pyr-current">
-          {lv.diff.cfg.perRound ? <RoundTimer left={left} total={lv.diff.cfg.perRound} /> : null}
-          <div className="pyr-cur-row">
-            <Face item={current} size={64} />
-            <div>
-              <span className="muted small">Jugador {s.idx + 1} de {SIZE}</span>
-              <b className="pyr-cur-name">{current.name}</b>
-              <span className="muted small">{current.kind === "jugador" ? current.sub : "Club"}</span>
-            </div>
+      {!s.done && (
+        <div className="card pyr-tray">
+          {total ? <RoundTimer left={left} total={total} /> : null}
+          <p className="muted small" style={{ margin: 0 }}>{full ? "Ya están todos ubicados. Tocá uno para moverlo o intercambiarlo, y confirmá." : sel ? "Ahora tocá el lugar de la pirámide donde va." : "Tocá un jugador y después el lugar donde va. Podés cambiarlos las veces que quieras."}</p>
+          <div className="pyr-tray-grid">
+            {tray.map((it) => (
+              <button key={it.id} className={`pyr-chip ${sel === it.id ? "sel" : ""}`} onClick={() => tapTray(it.id)}>
+                <Face item={it} size={44} />
+                <b>{it.name}</b>
+                <span className="muted small">{it.kind === "jugador" ? it.sub : "Club"}</span>
+              </button>
+            ))}
+            {sel && s.placed.includes(sel) && <button className="pyr-chip back" onClick={unplace}>↩ Sacar de la pirámide</button>}
           </div>
-          <p className="muted small" style={{ margin: 0 }}>Tocá el lugar de la pirámide donde va.</p>
-          <button className="btn btn-ghost pyr-help" disabled={s.helpUsed || s.idx === 0} onClick={help}>
-            🆘 {s.helpUsed ? `Ayuda usada: tenías ${s.helpSeen ?? 0} bien` : "Ayuda: ¿cuántos van bien? (1 vez)"}
-          </button>
+          <button className="btn" disabled={!full} onClick={() => confirm()}>Confirmar orden</button>
         </div>
       )}
 
@@ -158,9 +169,9 @@ export function PyramidGame({ day }: { day?: number }) {
         onClose={() => g.setShowHelp(false)}
         steps={[
           <>Arriba está la <b>consigna del día</b> (por ejemplo, “Mayor valor de mercado”).</>,
-          <>Van apareciendo <b>10 jugadores de a uno</b>. Tocá el lugar de la pirámide donde creés que va: arriba el #1, abajo el #10.</>,
-          <>Una vez ubicado, no se mueve. Con <b>{WIN_AT} o más</b> en su lugar exacto ganás el día.</>,
-          <>🆘 La <b>ayuda</b> te dice cuántos llevás bien ubicados. Se puede usar una sola vez.</>,
+          <>Ves los <b>10 jugadores desde el principio</b>. Tocá uno y después el lugar de la pirámide donde creés que va: arriba el #1, abajo el #10.</>,
+          <>Podés <b>moverlos e intercambiarlos</b> las veces que quieras. Cuando estén los 10, tocá <b>Confirmar orden</b>.</>,
+          <>Con <b>{WIN_AT} o más</b> en su lugar exacto ganás el día. No hay pistas.</>,
         ]}
       />
     </>
