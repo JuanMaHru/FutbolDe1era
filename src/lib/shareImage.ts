@@ -73,3 +73,54 @@ export async function shareCardImage(d: ShareCard, text: string): Promise<"share
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   return "downloaded";
 }
+
+export type YearCard = { year: number; name: string; played: number; won: number; days: number; best: number; points: number; favorite?: string; stickers: number; stickersTotal: number };
+
+/** Tarjeta de fin de año "Tu 2026 futbolero" (1080×1920) con lo que jugó la persona. */
+export async function renderYearCard(d: YearCard): Promise<Blob | null> {
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"); if (!c) return null;
+  await Promise.all(["900 100px 'Barlow Condensed'", "800 40px Montserrat", "700 34px Montserrat"].map((f) => document.fonts?.load(f).catch(() => null)));
+  await document.fonts?.ready;
+  const DISPLAY = "'Barlow Condensed', Impact, sans-serif", TEXT = "Montserrat, system-ui, sans-serif";
+  const g = c.createRadialGradient(W / 2, 0, 50, W / 2, 200, 1400); g.addColorStop(0, "#1d6b42"); g.addColorStop(1, "#07122a");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "rgba(255,255,255,0.03)"; for (let x = 0; x < W; x += 180) c.fillRect(x, 0, 90, H);
+  const logo = await loadImg("/brand/imagotipo.png");
+  if (logo) { const lw = 480, lh = lw * logo.height / logo.width; c.drawImage(logo, (W - lw) / 2, 100, lw, lh); }
+  c.textAlign = "center";
+  c.fillStyle = "#ffd84a"; c.font = `900 150px ${DISPLAY}`; c.fillText(`TU ${d.year}`, W / 2, 470);
+  c.fillStyle = "#fff"; c.font = `900 190px ${DISPLAY}`; c.fillText("FUTBOLERO", W / 2, 630);
+  if (d.name) { c.fillStyle = "rgba(255,255,255,0.8)"; c.font = `700 44px ${TEXT}`; c.fillText(d.name.slice(0, 26), W / 2, 700); }
+  const cells: [string, string][] = [
+    [String(d.played), "RETOS JUGADOS"], [String(d.won), "GANADOS"],
+    [`${d.best}`, "MEJOR RACHA 🔥"], [String(d.days), "DÍAS JUGANDO"],
+    [`${d.stickers}/${d.stickersTotal}`, "FIGURITAS"], [String(d.points), "PUNTOS"],
+  ];
+  cells.forEach(([v, k], i) => {
+    const x = 90 + (i % 2) * 450, y = 770 + Math.floor(i / 2) * 250;
+    c.fillStyle = "rgba(255,255,255,0.07)"; roundRect(c, x, y, 410, 210, 36); c.fill();
+    c.fillStyle = "#fff"; c.font = `900 120px ${DISPLAY}`; c.fillText(v, x + 205, y + 125);
+    c.fillStyle = "rgba(255,255,255,0.7)"; c.font = `700 30px ${TEXT}`; c.fillText(k, x + 205, y + 180);
+  });
+  if (d.favorite) { c.fillStyle = "#22D169"; c.font = `800 44px ${TEXT}`; c.fillText(`Tu juego favorito: ${d.favorite}`, W / 2, 1600); }
+  c.fillStyle = "#fff"; c.font = `900 84px ${DISPLAY}`; c.fillText("¿CUÁL ES EL TUYO?", W / 2, H - 300);
+  c.fillStyle = "#22D169"; roundRect(c, 120, H - 250, W - 240, 110, 55); c.fill();
+  c.fillStyle = "#062312"; c.font = `800 46px ${TEXT}`; c.fillText(SITE_URL.replace(/^https?:\/\//, ""), W / 2, H - 178);
+  return new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
+}
+
+export async function shareYearCard(d: YearCard, text: string): Promise<"shared" | "downloaded" | "cancel" | "fail"> {
+  const blob = await renderYearCard(d);
+  if (!blob) return "fail";
+  const file = new File([blob], `mi-${d.year}-futbolero.png`, { type: "image/png" });
+  const nav = navigator as Navigator & { canShare?: (x: ShareData) => boolean };
+  if (nav.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], text }); return "shared"; }
+    catch (e) { return (e as Error).name === "AbortError" ? "cancel" : "fail"; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return "downloaded";
+}

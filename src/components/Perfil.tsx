@@ -13,6 +13,8 @@ import { notifyProfileChange, read, write } from "@/lib/storage";
 import { play } from "@/lib/sound";
 import { Crest } from "./art/Crest";
 import { InstallApp } from "./InstallApp";
+import { shareYearCard } from "@/lib/shareImage";
+import { track } from "@/lib/metrics";
 
 interface Extra { photo?: string; club?: string }
 
@@ -115,6 +117,16 @@ export function Perfil() {
           <div key={String(l)} className="pf-stat"><b>{v}</b><span>{l}</span></div>
         ))}
       </section>
+
+      <button className="btn" style={{ width: "100%", margin: "10px 0" }} onClick={async () => {
+        const p = loadProfile(); const yr = new Date().getFullYear();
+        const days = Object.keys(p.results ?? {}).filter((k) => k.startsWith(String(yr))).length;
+        const points = Object.entries(p.results ?? {}).filter(([k]) => k.startsWith(String(yr))).reduce((a, [, r]) => a + Object.values(r).reduce((x, y) => x + (y ?? 0), 0), 0);
+        const fav = [...DAILY].sort((a, b) => (stats[b.id]?.played ?? 0) - (stats[a.id]?.played ?? 0))[0];
+        const r = await shareYearCard({ year: yr, name, played, won, days, best, points, favorite: stats[fav.id]?.played ? fav.title : undefined, stickers: album.have, stickersTotal: album.total },
+          `Mi ${yr} futbolero en Fútbol de Primera ⚽ ¿Cuál es el tuyo? https://futbol-de1era.vercel.app/?ref=anio`);
+        track("year_card", { r });
+      }}>📤 Compartir mi {new Date().getFullYear()} futbolero</button>
 
       <h2 className="section-title">Logros</h2>
       <div className="pf-logros">
