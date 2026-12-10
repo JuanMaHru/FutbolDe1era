@@ -567,10 +567,10 @@ function tfotoScript(seed: number, id: string | null): Script {
         const left = Math.max(1, Math.ceil(T - local));
         return (
           <div className="tt-photo-wrap">
-            {ph && <img className="tt-photo" style={{ filter: `blur(${Math.round(46 * (1 - k) ** 1.4)}px) saturate(${0.5 + 0.5 * k})`, transform: `scale(${1.25 - 0.25 * k})` }} src={ph.url} alt="" referrerPolicy="no-referrer" />}
+            {ph && <img className="tt-photo" style={{ filter: `blur(${Math.round(64 - 40 * k)}px) grayscale(${(1 - k).toFixed(2)}) brightness(${(0.8 + 0.2 * k).toFixed(2)})`, transform: `scale(${(2.6 - 1.5 * k).toFixed(2)})`, transformOrigin: "50% 28%" }} src={ph.url} alt="" referrerPolicy="no-referrer" />}
             <div className="tt-chips">
-              {local > 1.6 && <span className="tt-chip">{COUNTRIES[p.nationality]?.flag} {COUNTRIES[p.nationality]?.name}</span>}
-              {local > 3.4 && <span className="tt-chip">{POSITIONS[p.position]?.label ?? p.position}</span>}
+              {local > 2.4 && <span className="tt-chip">{COUNTRIES[p.nationality]?.flag} {COUNTRIES[p.nationality]?.name}</span>}
+              {local > 3.9 && <span className="tt-chip">{POSITIONS[p.position]?.label ?? p.position}</span>}
             </div>
             <div className="tt-count" key={left}>{left}</div>
           </div>
