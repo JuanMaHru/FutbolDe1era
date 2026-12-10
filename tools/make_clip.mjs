@@ -21,7 +21,7 @@ const OUT = arg("out", "clips");
 const VOICE = arg("voice", "es-AR-TomasNeural");
 const SFX = arg("efectos", "suaves");
 const RATE = arg("velocidad", "-4%"); // más lento que el normal suena menos apurado y menos robótico
-const FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy", "ttray", "tfoto"];
+const FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy", "ttray", "tfoto", "tsabes"];
 const FECHA = arg("fecha", "");
 const FORMATO = arg("formato", "mezcla");
 mkdirSync(OUT, { recursive: true });
@@ -51,6 +51,7 @@ const CAPTION = {
   trivia: ["3 preguntas de fútbol. ¿Cuántas sacaste? ⚽ Comentá tu resultado.", "#futbol #trivia #preguntasdefutbol #futbolargentino #retofutbolero #futbolde1era"],
   curiosidades: ["¿Cuál de estas no sabías? ⚽ Contalo en los comentarios.", "#futbol #curiosidades #datosdefutbol #historiadelfutbol #sabiasque #futbolde1era"],
   ttray: ["¿Quién es? Comentá antes de que te lo diga ⚽", "#futbol #quienes #adivinaeljugador #futbolargentino #quizfutbol #futbolde1era"],
+  tsabes: ["¿Cuánto sabés de fútbol? 5 preguntas, sin opciones ⚽ Comentá cuántas sacaste.", "#futbol #quizfutbol #trivia #cuantosabesdefutbol #futbolargentino #futbolde1era"],
   tfoto: ["¿A los cuántos segundos lo reconociste? ⚽ Comentá.", "#futbol #adivinaeljugador #quizfutbol #futbolargentino #futbolde1era"],
   hoy: ["Un día como hoy en el fútbol. ¿Te acordabas? ⚽", "#futbol #undiacomohoy #efemerides #historiadelfutbol #futbolargentino #futbolde1era"],
 };

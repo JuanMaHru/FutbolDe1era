@@ -2153,3 +2153,20 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .tt-cta h2 { font-size: 17vw; }
 .tt-cta p { font-size: 7vw; font-weight: 800; }
 .f-ttray .clip-bar, .f-tfoto .clip-bar { display: none; }
+
+/* TikTok "¿Cuánto sabés?" */
+.tt-qa { align-self: stretch; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; gap: 4vw; padding: 3vw 6vw 8vw; text-align: center; animation: liftFade .3s both; }
+.tt-qn { display: flex; gap: 2.4vw; }
+.tt-qn i { width: 9vw; height: 2.2vw; border-radius: 9vw; background: rgba(255,255,255,.18); }
+.tt-qn i.done { background: #22c55e; } .tt-qn i.cur { background: #ffd84a; }
+.tt-qask { margin: 0; font-family: var(--display); font-size: 14.5vw; line-height: .98; text-transform: uppercase; animation: clipWord .4s both; }
+.tt-qvis { display: grid; place-items: center; gap: 3vw; align-content: center; min-height: 0; }
+.tt-qvis svg, .tt-qvis img:not(.clip-photo) { width: 40vw; height: 40vw; }
+.tt-qsub { font-size: 7.4vw; line-height: 1.2; font-weight: 900; max-width: 86vw; }
+.tt-qtime { display: grid; justify-items: center; gap: 2vw; width: 100%; }
+.tt-qbar { display: block; width: 80vw; height: 2.4vw; border-radius: 9vw; background: rgba(255,255,255,.14); overflow: hidden; }
+.tt-qbar i { display: block; height: 100%; background: #ffd84a; }
+.tt-qtime b { font-family: var(--display); font-size: 26vw; line-height: 1; color: #ffd84a; animation: liftPop .35s ease-out both; }
+.tt-qans { position: relative; display: grid; justify-items: center; gap: 2vw; width: 100%; padding: 4vw 3vw; border-radius: 6vw; background: rgba(34,197,94,.2); border: 1vw solid #22c55e; animation: clipWord .4s both; }
+.tt-qans b { font-family: var(--display); font-size: 17vw; line-height: 1; text-transform: uppercase; color: #fff; }
+.f-tsabes .clip-bar { display: none; }
