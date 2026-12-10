@@ -2170,3 +2170,16 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .tt-qans { position: relative; display: grid; justify-items: center; gap: 2vw; width: 100%; padding: 4vw 3vw; border-radius: 6vw; background: rgba(34,197,94,.2); border: 1vw solid #22c55e; animation: clipWord .4s both; }
 .tt-qans b { font-family: var(--display); font-size: 17vw; line-height: 1; text-transform: uppercase; color: #fff; }
 .f-tsabes .clip-bar { display: none; }
+
+/* Videos de historias 3D (/historia) */
+.st { position: fixed; inset: 0; z-index: 9999; background: #07122a; overflow: hidden; font-family: var(--font); color: #fff; }
+.st-canvas, .st-canvas canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.st-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; padding-top: 6vw; z-index: 3; }
+.st-top svg, .st-top img { width: 44vw; height: auto; }
+.st-big { position: absolute; z-index: 3; left: 4vw; right: 4vw; top: 17vw; text-align: center; }
+.st-big h1 { margin: 0; font-family: var(--display); font-size: 17vw; line-height: .95; text-transform: uppercase; color: #ffd84a; text-shadow: 0 1vw 5vw rgba(0,0,0,.65), 0 0 2vw rgba(0,0,0,.5); }
+.st-big p { margin: 1vw 0 0; font-size: 6vw; font-weight: 800; color: #fff; text-shadow: 0 .6vw 3vw rgba(0,0,0,.7); }
+.st-sub { position: absolute; z-index: 3; left: 6vw; right: 6vw; bottom: 11vw; margin: 0; text-align: center; font: 900 6.2vw/1.18 var(--font); text-shadow: 0 .5vw 3vw rgba(0,0,0,.85), 0 0 1.2vw rgba(0,0,0,.9); }
+.st-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 1.2vw; background: rgba(255,255,255,.12); }
+.st-bar span { display: block; height: 100%; background: #22c55e; }
+.clip-mode .st ~ *, .clip-mode .tabbar { display: none !important; }

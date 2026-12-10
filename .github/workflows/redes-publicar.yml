@@ -7,7 +7,7 @@ name: Publicar contenido para redes
 # También se puede correr a mano con el número de una corrida anterior.
 on:
   workflow_run:
-    workflows: ["Generar clips para redes", "Generar imágenes para redes", "Probar voces"]
+    workflows: ["Generar clips para redes", "Generar historias 3D", "Generar imágenes para redes", "Probar voces"]
     types: [completed]
   workflow_dispatch:
     inputs:

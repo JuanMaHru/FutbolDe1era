@@ -1,0 +1,45 @@
+name: Generar historias 3D
+
+# Videos de historias de fútbol con escenas 3D y voz (para TikTok / Reels). Tardan unos 10 min cada uno.
+# Al terminar, quedan sueltos en https://github.com/JuanMaHru/FutbolDe1era/releases
+on:
+  workflow_dispatch:
+    inputs:
+      historia:
+        description: "Historia (todas = las 4)"
+        type: choice
+        options: [todas, pickles, dospelotas, debajocama, palermo]
+        default: todas
+      voz:
+        description: "Voz"
+        type: choice
+        options: [es-AR-TomasNeural, es-AR-ElenaNeural, es-UY-MateoNeural, es-MX-JorgeNeural, es-ES-AlvaroNeural, en-US-AndrewMultilingualNeural, none]
+        default: es-AR-TomasNeural
+      velocidad:
+        description: "Velocidad de la voz"
+        type: choice
+        options: ["-4%", "-10%", "+0%", "+10%"]
+        default: "-4%"
+
+jobs:
+  historias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: pip install edge-tts && sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run build
+      - name: Generar
+        run: |
+          (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/historia
+          node tools/make_story.mjs --base http://localhost:3000 --historia ${{ inputs.historia }} --voice ${{ inputs.voz }} --velocidad "${{ inputs.velocidad }}" --out clips
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historias
+          path: clips/
