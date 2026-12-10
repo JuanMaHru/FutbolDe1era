@@ -8,6 +8,10 @@ Todo se genera desde GitHub → **Actions** (no hace falta instalar nada):
 Al terminar cada corrida (unos 3 minutos), los archivos quedan **sueltos, listos para bajar desde el celular** en:
 **https://github.com/JuanMaHru/FutbolDe1era/releases** (lo más nuevo arriba; los textos con hashtags de cada clip están copiados ahí mismo).
 
+## Contenido automático
+
+Todos los domingos a las 20:00 se genera solo el paquete de la semana (7 clips, uno por día del calendario de abajo, más las imágenes) y queda en **Releases**. Vos solo descargás y publicás. Para pedirlo a mano: Actions → **Contenido de la semana** → Run workflow.
+
 ## Calendario semanal sugerido
 
 | Día | TikTok / Reels / Shorts | Instagram feed o historias | Para qué |

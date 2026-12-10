@@ -10,13 +10,20 @@ def _get(params):
     key = hashlib.sha1(json.dumps(params, sort_keys=True).encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
-        return json.load(open(path))
+        try:
+            cached = json.load(open(path))
+            if isinstance(cached, dict): return cached
+        except Exception:
+            pass
+        os.remove(path)  # caché dañado o vacío: se vuelve a pedir
     full = API + "?" + urllib.parse.urlencode({**params, "format": "json", "maxlag": 5})
     for i in range(12):
         try:
             req = urllib.request.Request(full, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.load(r)
+            if not isinstance(data, dict):  # a veces Wikidata devuelve vacío o "null": se reintenta
+                time.sleep(3 * (i + 1)); continue
             if "error" in data:
                 if data["error"].get("code") == "maxlag": time.sleep(5); continue
                 raise RuntimeError(data["error"].get("info"))
@@ -46,7 +53,7 @@ def entities(qids, props="claims|labels"):
     need = sorted(q for q in dict.fromkeys(qids) if q and q not in _ent)
     for i in range(0, len(need), 50):
         d = _get({"action": "wbgetentities", "ids": "|".join(need[i:i + 50]), "props": props, "languages": "es|en"})
-        for q, e in d.get("entities", {}).items():
+        for q, e in (d or {}).get("entities", {}).items():
             _ent[q] = e
             if "missing" not in e: json.dump(e, open(os.path.join(CACHE, f"e_{q}.json"), "w"))
     return {q: _ent.get(q) for q in qids if _ent.get(q)}
@@ -93,7 +100,7 @@ def by_titles(titles, site="eswiki"):
     for i in range(0, len(titles), 50):
         chunk = titles[i:i + 50]
         d = _get({"action": "wbgetentities", "sites": site, "titles": "|".join(chunk), "props": "claims|labels|sitelinks", "languages": "es|en", "sitefilter": site})
-        for q, e in d.get("entities", {}).items():
+        for q, e in (d or {}).get("entities", {}).items():
             if q.startswith("-") or "missing" in e: continue
             _ent[q] = e
             t = e.get("sitelinks", {}).get(site, {}).get("title")

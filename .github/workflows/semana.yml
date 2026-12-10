@@ -1,0 +1,36 @@
+name: Contenido de la semana
+
+# Todos los domingos a las 20:00 (Argentina) prepara el contenido de la semana siguiente:
+#   - 7 clips (uno por día, siguiendo el calendario de docs/redes.md)
+#   - las imágenes para historias y posteos
+# Todo queda suelto en https://github.com/JuanMaHru/FutbolDe1era/releases (cada corrida publica su propio paquete).
+# También se puede correr a mano: Actions → "Contenido de la semana" → Run workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 23 * * 0" # domingo 20:00 ART
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pedir los clips y las imágenes
+        run: |
+          set -e
+          # Fecha (MM-DD) del lunes que viene, para el clip y la historia de "un día como hoy".
+          LUNES=$(TZ=America/Argentina/Buenos_Aires date -d "next monday" +%m-%d)
+          clip() { gh workflow run clips.yml -R "$GITHUB_REPOSITORY" -f formato="$1" -f cantidad=1 ${2:+-f fecha="$2"}; sleep 3; }
+          clip hoy "$LUNES"      # lunes
+          clip tray              # martes
+          clip trivia            # miércoles
+          clip ordenar           # jueves
+          clip curiosidades      # viernes
+          clip quien             # sábado
+          clip vale              # domingo
+          gh workflow run imagenes.yml -R "$GITHUB_REPOSITORY" -f plantillas="hoy,dato,encuesta,reto,juegos,trofeos,carrera,album" -f fecha="$LUNES"
