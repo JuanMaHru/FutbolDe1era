@@ -4,12 +4,19 @@ import { CAREERS, type Stint } from "./careers";
 import { PLAYERS } from "./games";
 import { careerOf } from "./bios";
 import { rng } from "./daily";
+import selData from "@/data/selecciones.json";
 
 export interface Person { id: string; name: string; career: Stint[] }
 const NOW = 2026;
 const byId = new Map<string, Person>();
 for (const p of PLAYERS) { const c = careerOf(p.id); if (c.length) byId.set(p.id, { id: p.id, name: p.name, career: c }); }
 for (const c of CAREERS) if (c.kind === "jugador" && !byId.has(c.id)) byId.set(c.id, { id: c.id, name: c.name, career: c.career });
+/** Selección mayor: se suma como un "club" más (años en que jugó para el país). Si no tiene fin cargado, se corta cuando terminó su último club. */
+const SEL = selData as Record<string, { club: string; from: number; to: number | null }[]>;
+for (const p of byId.values()) {
+  const last = Math.max(0, ...p.career.map((s) => s.to ?? NOW));
+  for (const s of SEL[p.id] ?? []) p.career = [...p.career, { club: s.club, from: s.from, to: Math.min(s.to ?? last, last + 1) }];
+}
 export const PEOPLE = [...byId.values()];
 export const personOf = (id: string) => byId.get(id);
 
