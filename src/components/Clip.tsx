@@ -24,7 +24,7 @@ import { efemerides } from "@/lib/efemerides";
 import { FACTS, MORE } from "@/lib/clipfacts";
 import holData from "@/data/hol.json";
 
-export const CLIP_FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy"] as const;
+export const CLIP_FORMATS = ["tray", "quien", "ordenar", "vale", "trivia", "curiosidades", "hoy", "ttray", "tfoto"] as const;
 export type ClipFormat = (typeof CLIP_FORMATS)[number];
 type Cue = "whoosh" | "tick" | "ding" | "crowd" | "pop";
 type Scene = { id: string; dur: number };
@@ -507,10 +507,95 @@ function hoyScript(day?: string | null): Script {
   };
 }
 
+
+/* ---------- Formatos TikTok: sin voz ni subtítulos, texto grande, contador y final corto (el sonido se suma desde la app) ---------- */
+const TTCta = ({ ask, sub }: { ask: string; sub: string }) => (
+  <div className="clip-cta tt-cta"><h2>{ask}</h2><p>{sub}</p></div>
+);
+function ttrayScript(seed: number, id: string | null): Script {
+  const pool = clipPool();
+  const who = pool.find((c) => c.id === id) ?? pool[seed % pool.length];
+  const seen = new Set<string>();
+  const steps = sortedCareer(who).filter((s) => !s.loan && !seen.has(s.club) && seen.add(s.club)).slice(0, 5);
+  const per = 0.85;
+  const ph = photoOf(who.id);
+  return {
+    name: who.name, hook: ["¿Quién es", "este crack?"], noSub: () => true, lines: [], cues: [],
+    scenes: [{ id: "hook", dur: 1.3 }, { id: "clubs", dur: steps.length * per }, { id: "think", dur: 3 }, { id: "reveal", dur: 2.2 }, { id: "cta", dur: 1.6 }],
+    render: (sc, local) => {
+      if (sc === "clubs" || sc === "think") {
+        const shown = sc === "think" ? steps.length : Math.floor(local / per) + 1;
+        return (
+          <div className="clip-mid">
+            <div className="clip-clubs">
+              {steps.map((s, i) => (
+                <div key={s.club + i} className={`clip-club ${i % 2 ? "from-r" : "from-l"} ${i < shown ? "in" : ""}`}>
+                  <span className="clip-step">{i + 1}</span>
+                  <Crest club={s.club} size={110} />
+                  <div><b>{clubName(s.club)}</b><span>{yearsLabel(s)}</span></div>
+                </div>
+              ))}
+            </div>
+            {sc === "think" ? <Countdown local={local} dur={3} label="¿Quién es?" /> : <div className="tt-ask">¿Quién es?</div>}
+          </div>
+        );
+      }
+      if (sc === "reveal") return (
+        <div className="clip-reveal">
+          <span className="clip-flash" aria-hidden />
+          <Photo id={who.id} />
+          <h2>{who.name}</h2>
+          <p>{COUNTRIES[who.nationality]?.name ?? ""} · {steps.length} clubes</p>
+          {ph && <small>Foto: {ph.author} · {ph.license}</small>}
+        </div>
+      );
+      return <TTCta ask="¿Lo sacaste?" sub="Contá con qué club lo supiste 👇" />;
+    },
+  };
+}
+function tfotoScript(seed: number, id: string | null): Script {
+  const pool = famous();
+  const p = pool.find((x) => x.id === id) ?? pool[seed % pool.length];
+  const ph = photoOf(p.id);
+  const T = 5;
+  return {
+    name: p.name, hook: ["¿Quién es", "por la foto?"], noSub: () => true, lines: [], cues: [],
+    scenes: [{ id: "hook", dur: 1.2 }, { id: "photo", dur: T }, { id: "reveal", dur: 2.2 }, { id: "cta", dur: 1.6 }],
+    render: (sc, local) => {
+      if (sc === "photo") {
+        const k = Math.min(1, local / T);
+        const left = Math.max(1, Math.ceil(T - local));
+        return (
+          <div className="tt-photo-wrap">
+            {ph && <img className="tt-photo" style={{ filter: `blur(${Math.round(46 * (1 - k) ** 1.4)}px) saturate(${0.5 + 0.5 * k})`, transform: `scale(${1.25 - 0.25 * k})` }} src={ph.url} alt="" referrerPolicy="no-referrer" />}
+            <div className="tt-chips">
+              {local > 1.6 && <span className="tt-chip">{COUNTRIES[p.nationality]?.flag} {COUNTRIES[p.nationality]?.name}</span>}
+              {local > 3.4 && <span className="tt-chip">{POSITIONS[p.position]?.label ?? p.position}</span>}
+            </div>
+            <div className="tt-count" key={left}>{left}</div>
+          </div>
+        );
+      }
+      if (sc === "reveal") return (
+        <div className="clip-reveal">
+          <span className="clip-flash" aria-hidden />
+          <Photo id={p.id} />
+          <h2>{p.name}</h2>
+          <p>{COUNTRIES[p.nationality]?.name ?? ""}</p>
+          {ph && <small>Foto: {ph.author} · {ph.license}</small>}
+        </div>
+      );
+      return <TTCta ask="¿Lo sacaste?" sub="¿A los cuántos segundos? 👇" />;
+    },
+  };
+}
+
 export function buildClip(fmt: ClipFormat, seed: number, id: string | null, day?: string | null): Script {
   if (fmt === "trivia") return triviaScript(seed);
   if (fmt === "curiosidades") return curioScript(seed);
   if (fmt === "hoy") return hoyScript(day);
+  if (fmt === "ttray") return ttrayScript(seed, id);
+  if (fmt === "tfoto") return tfotoScript(seed, id);
   return fmt === "quien" ? quienScript(seed, id) : fmt === "ordenar" ? ordenarScript(seed) : fmt === "vale" ? valeScript(seed) : trayScript(seed, id);
 }
 
