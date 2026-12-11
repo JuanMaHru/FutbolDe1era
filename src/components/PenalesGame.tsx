@@ -17,12 +17,23 @@ const ball = (z: Zone, out: boolean): GoalZone | [number, number] => {
   const s = sideOf(z);
   return [s === "L" ? 26 : s === "R" ? 174 : 100, z === "BL" || z === "BR" ? 62 : 10];
 };
-const WHY: Record<string, string> = { gol: "¡GOOOL!", atajo: "¡Atajó!", afuera: "¡Se fue afuera!" };
+const WHY: Record<string, string> = { gol: "¡GOOOL!", atajo: "¡ATAJÓ!", afuera: "¡AFUERA!" };
+const KITS: [string, string][] = [["#22a95b", "#ffffff"], ["#f5c542", "#1d4ed8"]];
+const ZONE_TXT: Record<Zone, string> = { TL: "al ángulo izquierdo", TR: "al ángulo derecho", BL: "abajo a la izquierda", BR: "abajo a la derecha", C: "al medio" };
+const DIVE_TXT = (d: Dive, me: boolean) => (d === "C" ? (me ? "te quedaste en el medio" : "se quedó en el medio") : `${me ? "te tiraste" : "se tiró"} a la ${d === "L" ? "izquierda" : "derecha"}`);
+const force = (p: number) => (p < 0.35 ? "muy suave" : p < 0.55 ? "un poco floja" : p <= 0.85 ? "con potencia justa" : p <= 0.9 ? "muy fuerte" : "con toda la furia");
+/** Relato del penal, como en la tele. */
+function commentary(x: Shot, kicker: string, keeper: string, meKicker: boolean, meKeeper: boolean): string {
+  const base = `${meKicker ? "La mandaste" : `${kicker} la mandó`} ${ZONE_TXT[x.zone]}, ${force(x.power)}; ${meKeeper ? "" : `${keeper} `}${DIVE_TXT(x.dive, meKeeper)}.`;
+  if (x.why === "afuera") return `${base} ¡Se le fue por demasiado!`;
+  if (x.why === "atajo") return x.dive === (x.zone === "C" ? "C" : x.zone.endsWith("L") ? "L" : "R") ? `${base} ¡Adivinó y la sacó!` : `${base} ¡Se estiró y la tapó!`;
+  return x.dive === "C" || x.dive !== (x.zone === "C" ? "C" : x.zone.endsWith("L") ? "L" : "R") ? `${base} ¡Para el otro lado!` : `${base} ¡Adivinó pero no llegó!`;
+}
 
 function Dots({ s, seat }: { s: PenState; seat: 0 | 1 }) {
   const mine = s.shots.filter((x) => x.kicker === seat);
   const n = Math.max(REGULATION, mine.length);
-  return <span className="pn-dots">{Array.from({ length: n }).map((_, i) => <i key={i} className={mine[i] ? (mine[i].goal ? "g" : "x") : ""} />)}</span>;
+  return <span className="pn-dots">{Array.from({ length: n }).map((_, i) => <i key={i} className={`${mine[i] ? (mine[i].goal ? "g" : "x") : ""} ${mine[i] && s.shots[s.shots.length - 1] === mine[i] ? "pop" : ""}`} />)}</span>;
 }
 
 /** Barra de potencia: se mueve sola, la frenás con el botón. La zona verde es la potencia ideal. */
@@ -54,6 +65,7 @@ export function PenalesGame() {
   const [level, setLevel] = useState<BotLevel>("normal");
   const [zone, setZone] = useState<Zone | null>(null);
   const [shown, setShown] = useState<Shot | null>(null);
+  const [reveal, setReveal] = useState(false);
   const prevLen = useRef<number | null>(null);
   const s = d.id ? d.state : local;
   const me: 0 | 1 | null = d.id ? d.me : local ? 0 : null;
@@ -69,16 +81,31 @@ export function PenalesGame() {
     if (prevLen.current === null) { prevLen.current = n; return; }
     if (n > prevLen.current) {
       const last = s.shots[n - 1];
-      setShown(last); setZone(null);
-      sound(last.goal ? "hit" : "near");
-      const t = setTimeout(() => setShown(null), s.status === "done" ? 3200 : 2600);
+      setShown(last); setZone(null); setReveal(false);
+      sound("kick");
+      const t1 = setTimeout(() => {
+        setReveal(true);
+        sound(last.why === "gol" ? "goal" : last.why === "afuera" ? "out" : "save");
+        try { navigator.vibrate?.(last.goal ? [60, 40, 120] : 80); } catch { /* */ }
+      }, 650);
+      const t2 = setTimeout(() => { setShown(null); setReveal(false); }, s.status === "done" ? 4200 : 3400);
       prevLen.current = n;
-      return () => clearTimeout(t);
+      return () => { clearTimeout(t1); clearTimeout(t2); };
     }
     prevLen.current = n;
   }, [s?.shots.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { prevLen.current = null; setShown(null); setZone(null); }, [d.id]);
+  useEffect(() => { prevLen.current = null; setShown(null); setReveal(false); setZone(null); }, [d.id]);
   useEffect(() => { if (s?.status === "done") track("duel_end", { game: "penales", result: me === null ? "local" : s.winner === me ? "win" : "loss" }); }, [s?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Suspenso: latido mientras se espera el remate y tic-tac en los últimos 5 segundos de tu turno.
+  useEffect(() => {
+    if (!s || !playing || shown) return;
+    const i = setInterval(() => { if (s.cur) sound("heart"); }, 1100);
+    return () => clearInterval(i);
+  }, [s?.cur, playing, !!shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (playing && !shown && me !== null && actor === me && clock.left > 0 && clock.left <= 5) sound("tick"); }, [clock.left]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Final de la tanda: pitazo y festejo (o lamento) después de ver el último penal.
+  useEffect(() => { if (s?.status === "done" && !shown) sound(me === null || s.winner === me ? "win" : "lose"); }, [s?.status, !!shown]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Compu: piensa un poco y juega.
   useEffect(() => {
@@ -115,7 +142,6 @@ export function PenalesGame() {
     const done = s.status === "done" && !shown;
     const won = s.status === "done" && me !== null && s.winner === me;
     const sceneKeeper: Dive | "idle" = last ? last.dive : "idle";
-    const bigText = last ? WHY[last.why] : null;
     return (
       <>
         {d.err && <p className="tt-err">{d.err}</p>}
@@ -129,8 +155,9 @@ export function PenalesGame() {
             <b className={clock.left <= 8 ? "low" : ""}><Ico id="reloj" size={16} /> {clock.left}s</b>
           </div>
         )}
-        <div className="pn-scene">
+        <div className={`pn-scene ${reveal && last ? (last.goal ? "is-goal" : "is-miss") : ""}`}>
           <GoalScene
+            crowdKit={KITS[kicker]}
             keeper={sceneKeeper}
             ball={last ? ball(last.zone, last.why === "afuera") : undefined}
             result={last ? last.goal : null}
@@ -139,8 +166,14 @@ export function PenalesGame() {
             targets={iKick && !last ? ["TL", "TR", "BL", "BR", "C"] : undefined}
             onTarget={(z) => { if (iKick && !last) { sound("click"); setZone(z as Zone); } }}
           />
-          {bigText && <div className={`pn-flash ${last?.goal ? "ok" : "no"}`}>{bigText}</div>}
+          {last && reveal && (
+            <div className={`pn-flash ${last.goal ? "ok" : "no"}`} key={s.shots.length}>
+              <b>{WHY[last.why]}</b>
+              <small>{commentary(last, name(last.kicker), name((1 - last.kicker) as 0 | 1), me === last.kicker, me === 1 - last.kicker)}</small>
+            </div>
+          )}
         </div>
+        <Confetti fire={reveal && last && last.goal && (me === null || last.kicker === me) ? s.shots.length : 0} colors={KITS[last?.kicker ?? 0]} />
         {s.status === "playing" && !last && iKeep && (
           <div className="zone-grid three">
             <button className="btn zone-btn" disabled={d.busy} onClick={() => { sound("click"); act(keeperPick(s, "L")); }}>⬅ Izquierda</button>
@@ -149,7 +182,7 @@ export function PenalesGame() {
           </div>
         )}
         {s.status === "playing" && !last && iKick && !zone && <p className="muted small scene-hint">Tocá el arco para elegir a dónde patear.</p>}
-        {s.status === "playing" && !last && iKick && zone && <PowerBar key={`${s.shots.length}-${zone}`} disabled={d.busy} onKick={(p) => { sound("kick"); act(kick(s, zone, p)); }} />}
+        {s.status === "playing" && !last && iKick && zone && <PowerBar key={`${s.shots.length}-${zone}`} disabled={d.busy} onKick={(p) => act(kick(s, zone, p))} />}
         {s.status === "playing" && !last && me !== null && actor !== me && <p className="muted small scene-hint">{s.cur ? "Tu rival está por patear. ¡Ya elegiste!" : "Esperando al arquero…"}</p>}
 
         {done && (

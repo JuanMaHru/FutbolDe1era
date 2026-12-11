@@ -4,7 +4,7 @@
  */
 import { read, write } from "./storage";
 
-export type Sfx = "kick" | "flip" | "near" | "hit" | "win" | "lose" | "click" | "whistle" | "rip" | "card" | "shine" | "mythic";
+export type Sfx = "kick" | "flip" | "near" | "hit" | "win" | "lose" | "click" | "whistle" | "rip" | "card" | "shine" | "mythic" | "goal" | "save" | "out" | "tick" | "heart" | "post";
 
 let ctx: AudioContext | null = null;
 let muted: boolean | null = null;
@@ -128,6 +128,37 @@ export function play(s: Sfx) {
       tone(c, 110, t, 0.9, "sawtooth", 0.06, 440);
       [523, 659, 784, 1046, 1318].forEach((f, i) => tone(c, f, t + 0.6 + i * 0.06, 1.2, "triangle", 0.07));
       noise(c, t + 0.6, 1.4, 0.12, 6000, 1.5);
+      break;
+    case "goal": // gol: red + rugido de la hinchada + cornetas + acorde
+      noise(c, t, 0.18, 0.3, 4200, 1.2);
+      noise(c, t + 0.05, 3.0, 0.5, 800, 0.35);
+      noise(c, t + 0.3, 2.4, 0.22, 1700, 0.6);
+      tone(c, 233, t + 0.1, 0.55, "sawtooth", 0.07);
+      tone(c, 311, t + 0.1, 0.55, "sawtooth", 0.06);
+      tone(c, 349, t + 0.7, 0.7, "sawtooth", 0.07);
+      [523, 659, 784, 1046, 1318].forEach((f, i) => tone(c, f, t + 0.25 + i * 0.08, 0.6, "triangle", 0.08));
+      break;
+    case "save": // atajada: palmazo del guante + "uhhh" de la tribuna
+      tone(c, 130, t, 0.14, "sine", 0.55, 55);
+      noise(c, t, 0.07, 0.3, 2600, 1.4);
+      noise(c, t + 0.12, 1.1, 0.22, 650, 0.5);
+      tone(c, 392, t + 0.15, 0.5, "triangle", 0.05, 294);
+      break;
+    case "out": // afuera: la pelota se va y la hinchada se agarra la cabeza
+      tone(c, 520, t, 0.5, "triangle", 0.07, 160);
+      noise(c, t + 0.05, 1.3, 0.2, 500, 0.5);
+      break;
+    case "post": // palo: golpe seco metálico
+      tone(c, 880, t, 0.25, "triangle", 0.2, 600);
+      tone(c, 1320, t, 0.18, "sine", 0.08);
+      noise(c, t, 0.05, 0.25, 5000, 1.5);
+      break;
+    case "tick": // cuenta regresiva
+      tone(c, 1000, t, 0.05, "square", 0.05);
+      break;
+    case "heart": // latido de suspenso
+      tone(c, 70, t, 0.12, "sine", 0.4, 45);
+      tone(c, 62, t + 0.2, 0.14, "sine", 0.32, 40);
       break;
     case "lose": // tres pitazos finales
       whistle(c, t, 0.22);
