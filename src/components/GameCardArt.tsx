@@ -45,8 +45,9 @@ export function GameCardArt({ id }: { id: string }) {
     case "palabra":
       return (
         <div className="ga ga-palabra">
-          <div><b className="g">M</b><b className="y">E</b><b>S</b><b>S</b><b className="g">I</b></div>
-          <div><b className="g">C</b><b>R</b><b className="y">A</b><b>C</b><b>K</b></div>
+          <div><b className="n">M</b><b className="n">E</b><b className="n">S</b><b className="n">S</b><b className="n">I</b></div>
+          <div><b className="g">C</b><b className="n">L</b><b className="n">O</b><b className="g">C</b><b className="g">K</b></div>
+          <div><b className="g">C</b><b className="g">R</b><b className="g">A</b><b className="g">C</b><b className="g">K</b></div>
         </div>
       );
     case "bingo":
