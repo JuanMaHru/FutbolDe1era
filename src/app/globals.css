@@ -2192,3 +2192,49 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .pyr-chip b { font-size: 13px; line-height: 1.1; }
 .pyr-chip.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .pyr-chip.back { grid-column: 1 / -1; border-style: dashed; padding: 10px; font-weight: 800; }
+
+/* ===== Portada: tarjetas grandes de colores (una por juego) ===== */
+.hero-cta { border-bottom: 7px solid rgba(0,0,0,.28); padding: 20px 20px 22px; border-radius: 26px; margin: 8px 0 6px; }
+.hero-cta-txt b { font-size: clamp(30px, 8vw, 44px); }
+.hero-cta-go { background: #06210f; color: #fff; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
+.home-lead, .lead { margin-bottom: 14px; }
+.trapo { margin: 14px 0 0; }
+.gc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 28px 0 12px; }
+.gc-head h2 { font-family: var(--display); text-transform: uppercase; font-size: 24px; letter-spacing: .02em; margin: 0; }
+.gc-head h2 span { color: var(--muted); font-size: 16px; }
+.gc-clock { color: var(--muted); font-size: 13px; font-weight: 700; }
+.gc-clock .countdown { color: var(--chalk); }
+.gc-list { display: grid; gap: 14px; }
+@media (min-width: 720px) { .gc-list, .gc-list2 { grid-template-columns: 1fr 1fr; } }
+.gc-list2 { margin-top: 14px; }
+.gc { --c: #16a34a; --ci: #fff; position: relative; display: flex; align-items: center; gap: 10px; min-height: 128px; padding: 18px 16px 22px 20px; border-radius: 24px; background: var(--c); color: var(--ci); border-bottom: 7px solid rgba(0,0,0,.28); text-decoration: none; overflow: hidden; transition: transform .12s, filter .15s; }
+.gc:hover { filter: brightness(1.07); transform: translateY(-2px); }
+.gc:active { transform: translateY(3px); border-bottom-width: 4px; }
+.gc-g { --c: #16a34a } .gc-b { --c: #2563eb } .gc-p { --c: #7c3aed } .gc-r { --c: #e11d48 } .gc-t { --c: #0d9488 } .gc-o { --c: #ea580c } .gc-sky { --c: #0ea5e9 } .gc-m { --c: #c026d3 }
+.gc-y { --c: #f5c518; --ci: #1a1500 }
+.gc-navy { --c: var(--surface-2); --ci: var(--chalk); border: 1px solid var(--line); border-bottom: 6px solid rgba(0,0,0,.35); }
+.gc-txt { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.gc-txt b { font-family: var(--display); text-transform: uppercase; font-size: 32px; line-height: .98; letter-spacing: .005em; }
+.gc-txt small { font-size: 13.5px; line-height: 1.25; font-weight: 600; opacity: .88; }
+.gc-art { flex: none; width: 86px; height: 86px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); }
+.gc-art svg { width: 48px; height: 48px; }
+.gc-emoji { font-size: 40px; line-height: 1; }
+.gc-tag { position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; background: rgba(0,0,0,.25); border-radius: 999px; padding: 3px 9px; }
+.gc-y .gc-tag { background: rgba(0,0,0,.16); }
+.gc-txt { padding-top: 12px; }
+.gc-done { filter: saturate(.55) brightness(.85); }
+.gc-more { display: block; width: 100%; margin-top: 14px; padding: 13px; border-radius: 16px; border: 2px dashed var(--line); background: transparent; color: var(--chalk); font: 800 15px var(--font); cursor: pointer; }
+.gc-more:hover { border-color: var(--accent); color: var(--accent); }
+.gc-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gc-duel .gc-v:last-child:nth-child(odd) { grid-column: span 2; }
+.gc-v { flex-direction: column; align-items: flex-start; min-height: 150px; padding: 16px 14px 20px; }
+.gc-v .gc-art { width: 56px; height: 56px; }
+.gc-v .gc-txt { padding-top: 0; }
+.gc-v .gc-txt b { font-size: 26px; }
+.gc-sm { min-height: 100px; flex-direction: column; align-items: flex-start; padding: 14px; }
+.gc-sm .gc-art { display: none; }
+.gc-sm .gc-txt { padding-top: 0; }
+.gc-sm .gc-txt b { font-size: 24px; }
+.gc-sm .gc-tag { display: none; }
+.gc-duel2 .gc-sm { background: var(--surface-2); }
+@media (max-width: 420px) { .gc-art { width: 72px; height: 72px; } .gc-art svg { width: 40px; height: 40px; } .gc-txt b { font-size: 29px; } }

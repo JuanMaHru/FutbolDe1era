@@ -16,10 +16,8 @@ export default function Home() {
   return (
     <>
       <h1 className="hero-title">El que sabe, <span className="hl">juega.</span></h1>
-      <p className="lead">
-        Retos diarios iguales para todos. Tu conocimiento de fútbol es tu stat: cada acierto suma para tu liga y para tu carrera.
-      </p>
-      <HomeCards after={<><InstallApp /><ClubBanner /></>} />
+      <p className="lead">Un reto nuevo cada día, igual para todos.</p>
+      <HomeCards top={<ClubBanner />} after={<InstallApp />} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <section className="seo-about">
         <h2>Fútbol de Primera: juegos de fútbol todos los días</h2>

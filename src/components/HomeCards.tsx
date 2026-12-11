@@ -8,9 +8,8 @@ import { loadState, loadStats, type BaseState } from "@/lib/progress";
 import { t, type TKey } from "@/lib/i18n";
 import { play } from "@/lib/sound";
 import { Countdown } from "./Countdown";
-import { ModeArt, type ModeId } from "./art/ModeArt";
+import { type ModeId } from "./art/ModeArt";
 import { useProfile } from "./useProfile";
-import { DonateButton } from "./Donate";
 import { Efemerides } from "./Efemerides";
 import { shareResult, useToast } from "./GameParts";
 import { shareUrl } from "@/lib/site";
@@ -49,6 +48,11 @@ const MODES: Mode[] = [
   { id: "pronto", badge: "soon", desc: "Estamos armando nuevos juegos. ¡Muy pronto!" },
 ];
 
+function ModeIcon({ id }: { id: string }) {
+  const m: Record<string, string> = { tateti: "#", mejor11: "🎡", mentiroso: "🤥", carrera: "⭐", mododt: "📋" };
+  return <span className="gc-emoji">{m[id] ?? "⚽"}</span>;
+}
+
 const DUEL = new Set<ModeId>(["mejor11", "mentiroso", "tateti"]);
 
 type Status = "new" | "playing" | "won" | "lost";
@@ -67,7 +71,7 @@ function HeroCta({ ready }: { ready: boolean }) {
     <Link href={g ? g.path : "/mejor-11"} className="hero-cta" onClick={() => { play("click"); track("hero_cta", { to: g?.id ?? "duelos" }); }}>
       <span className="hero-cta-ic" aria-hidden>{g ? <GameIcon id={g.id} /> : "🏆"}</span>
       <span className="hero-cta-txt">
-        <small>{g ? (next.left === DAILY.length ? "Reto de hoy · gratis, sin registrarte" : `Seguí jugando · te quedan ${next.left} retos de hoy`) : "¡Completaste todos los retos de hoy!"}</small>
+        <small>{g ? (next.left === DAILY.length ? "Reto de hoy · gratis" : `Seguí jugando · te quedan ${next.left} retos de hoy`) : "¡Completaste todos los retos de hoy!"}</small>
         <b>{g ? g.title : "Desafiá a un amigo 1 vs 1"}</b>
       </span>
       <span className="hero-cta-go" aria-hidden>▶</span>
@@ -75,9 +79,34 @@ function HeroCta({ ready }: { ready: boolean }) {
   );
 }
 
-export function HomeCards({ after }: { after?: React.ReactNode }) {
+/** Color y frase corta de cada reto en la portada (una tarjeta grande por juego). */
+const GC: Record<string, { c: string; d: string }> = {
+  jugador: { c: "g", d: "Pistas de a poco. Menos intentos, más puntos." },
+  palabra: { c: "y", d: "Adiviná el apellido en 6 intentos." },
+  anios: { c: "p", d: "Un momento histórico. Ubicalo en el tiempo." },
+  intruso: { c: "r", d: "Tres comparten algo. Uno no." },
+  piramide: { c: "t", d: "Ordená a los 10 jugadores. Con 7 bien, ganás." },
+  masomenos: { c: "o", d: "¿Más alto, más goles, más viejo?" },
+  dt: { c: "b", d: "Adiviná al técnico por sus pistas." },
+  tray: { c: "g", d: "¿Quién es por los clubes que pasó?" },
+  traydt: { c: "t", d: "Los equipos que dirigió, de a uno." },
+  once: { c: "g", d: "Completá el 11 con consignas." },
+  bingo: { c: "p", d: "Ubicá a cada jugador en su casilla." },
+  conexion: { c: "b", d: "Uní dos jugadores por sus compañeros." },
+  club: { c: "o", d: "Colores, estadio, fundación… ¿qué club es?" },
+};
+const FIRST = ["jugador", "palabra", "anios", "intruso", "piramide", "masomenos"];
+const DUEL_C: Record<string, { c: string; d: string }> = {
+  tateti: { c: "sky", d: "Ganale con tres en línea." },
+  mejor11: { c: "m", d: "Girá la ruleta y armá tu 11." },
+  mentiroso: { c: "r", d: "Apostá cuántos sabés. Si no te creen, demostralo." },
+};
+const STATUS_TXT = { new: "Sin jugar", playing: "En juego", won: "Completado", lost: "Perdido" } as const;
+
+export function HomeCards({ top, after }: { top?: React.ReactNode; after?: React.ReactNode }) {
   const [state, setState] = useState<Record<string, { daily: BaseState; streak: number }> | null>(null);
   const [key, setKey] = useState("");
+  const [all, setAll] = useState(false);
   const profile = useProfile();
 
   useEffect(() => {
@@ -86,73 +115,67 @@ export function HomeCards({ after }: { after?: React.ReactNode }) {
     setState(Object.fromEntries(DAILY.map((g) => [g.id, { daily: loadState<BaseState>(g.id, k, { done: false, won: false }), streak: loadStats(g.id, g.max).streak }])));
   }, []);
 
-  const card = (m: (typeof MODES)[number], i: number) => {
-          // Estado del día (mismo que la lista de arriba) para las tarjetas de juegos diarios.
-          const g = DAILY.find((d) => d.path === m.href);
-          const ds = g ? state?.[g.id] : undefined;
-          const st = ds ? statusOf(ds.daily) : null;
-          const done = st === "won" || st === "lost";
-          const inner = (
-            <>
-              {st && st !== "new" ? <span className={`mode-badge mode-st chip-${st}`}>{ST_LABEL[st]}</span>
-                : m.badge && <span className={`mode-badge b-${m.badge}`}>{t(`badge.${m.badge}` as TKey)}</span>}
-              <div className="mode-art"><ModeArt mode={m.id} /></div>
-              <div className="mode-foot">
-                <span className="mode-cta">{!m.href ? "Más" : done ? "Ver resultado" : st === "playing" ? "Seguir" : "Jugar"}</span>
-                <span className="mode-name">{m.id === "pronto" ? "Próximamente" : t(`mode.${m.id}` as TKey)}</span>
-                <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
-              </div>
-            </>
-          );
-          return m.href ? (
-            <Link key={m.id} href={m.href} className={`mode ${m.id === "carrera" || m.id === "mododt" ? "mode-featured" : ""} ${st && st !== "new" ? `mode-${st}` : ""}`} style={{ animationDelay: `${i * 50}ms` }} onClick={() => play("click")}>
-              {inner}
-            </Link>
-          ) : (
-            <div key={m.id} className="mode mode-soon" style={{ animationDelay: `${i * 50}ms` }} aria-disabled>
-              {inner}
-            </div>
-          );
-        };
+  const doneCount = state ? DAILY.filter((g) => { const x = statusOf(state[g.id].daily); return x === "won" || x === "lost"; }).length : 0;
+  const first = FIRST.map((id) => DAILY.find((g) => g.id === id)!);
+  const rest = DAILY.filter((g) => !FIRST.includes(g.id));
+
+  const big = (g: DailyMeta) => {
+    const s = state?.[g.id];
+    const st = s ? statusOf(s.daily) : "new";
+    const x = GC[g.id];
+    const tag = st === "won" && s?.daily.summary ? s.daily.summary : STATUS_TXT[st];
+    return (
+      <Link key={g.id} href={g.path} className={`gc gc-${x.c} ${st === "won" || st === "lost" ? "gc-done" : ""}`} onClick={() => play("click")}>
+        <span className="gc-tag">{st === "won" ? "✓ " : ""}{tag}{s && s.streak > 1 ? ` · 🔥${s.streak}` : ""}</span>
+        <span className="gc-txt"><b>{g.title}</b><small>{x.d}</small></span>
+        <span className="gc-art" aria-hidden><GameIcon id={g.id} /></span>
+      </Link>
+    );
+  };
+  const small = (id: ModeId, href: string, c: string, desc: string, badge?: string) => (
+    <Link key={id} href={href} className={`gc gc-sm gc-${c}`} onClick={() => play("click")}>
+      {badge && <span className="gc-tag">{badge}</span>}
+      <span className="gc-art" aria-hidden><ModeIcon id={id} /></span>
+      <span className="gc-txt"><b>{t(`mode.${id}` as TKey)}</b><small>{desc}</small></span>
+    </Link>
+  );
 
   return (
     <>
       <HeroCta ready={!!state} />
-      <section className="board" aria-label={t("home.today")}>
-        <div className="board-head">
-          <span className="board-title">{t("home.today")} {key && <span className="board-num">#{dayNumber(key)}</span>}</span>
-          <span className="board-clock">{t("home.changesIn")} <Countdown /></span>
-        </div>
-        <div className="board-rows">
-          {DAILY.map((g) => {
-            const s = state?.[g.id];
-            const st = s ? statusOf(s.daily) : null;
-            return (
-              <Link key={g.id} href={g.path} className="board-row" onClick={() => play("click")}>
-                <span className="board-icon" aria-hidden><GameIcon id={g.id} /></span>
-                <span className="board-name">{g.short}</span>
-                <span className={`chip chip-${st ?? "new"}`}>
-                  {st ? (st === "won" || st === "lost") && s?.daily.summary ? s.daily.summary : t(`status.${st}` as TKey) : "…"}
-                  {st === "won" && !s?.daily.summary && ` · ${s!.daily.guesses?.length}/${g.max}`}
-                </span>
-                {s && s.streak > 0 && <span className="board-streak" title="Racha">🔥{s.streak}</span>}
-                <span className="board-go" aria-hidden>▶</span>
-              </Link>
-            );
-          })}
-        </div>
-        <DayShare state={state} dayKey={key} />
-      </section>
+      {top}
+      <div className="gc-head">
+        <h2>Retos de hoy {key && <span>#{dayNumber(key)}</span>}</h2>
+        <span className="gc-clock">cambian en <Countdown /></span>
+      </div>
+      <div className="gc-list">{first.map(big)}</div>
+      {rest.length > 0 && (
+        <>
+          <button className="gc-more" onClick={() => setAll((v) => !v)} aria-expanded={all}>
+            {all ? "Ver menos" : `Ver los otros ${rest.length} retos`}
+          </button>
+          {all && <div className="gc-list gc-list2">{rest.map(big)}</div>}
+        </>
+      )}
+      <DayShare state={state} dayKey={key} />
       {after}
 
+      <div className="gc-head"><h2>1 vs 1</h2><span className="gc-clock">con un amigo o la compu</span></div>
+      <div className="gc-duel">
+        {MODES.filter((m) => DUEL.has(m.id)).map((m) => (
+          <Link key={m.id} href={m.href!} className={`gc gc-v gc-${DUEL_C[m.id].c}`} onClick={() => play("click")}>
+            <span className="gc-art" aria-hidden><ModeIcon id={m.id} /></span>
+            <span className="gc-txt"><b>{t(`mode.${m.id}` as TKey)}</b><small>{DUEL_C[m.id].d}</small></span>
+          </Link>
+        ))}
+      </div>
 
-      <h2 className="section-title">1 vs 1 <span className="section-sub">Desafiá a un amigo por link o jugá contra la compu</span></h2>
-      <div className="modes modes-duel">{MODES.filter((m) => DUEL.has(m.id)).map((m, i) => card(m, i))}{card({ id: "pronto", badge: "soon", desc: "Más duelos 1 vs 1 muy pronto" }, 3)}</div>
-
-      <h2 className="section-title">{t("home.pick")}</h2>
-      <div className="modes">{MODES.filter((m) => !DUEL.has(m.id)).map((m, i) => card(m, i))}</div>
+      <div className="gc-head"><h2>Más para jugar</h2></div>
+      <div className="gc-duel gc-duel2">
+        {small("carrera", "/carrera", "navy", profile ? `Ya tenés ⭐ ${profile.reputation}` : "Creá tu jugador y llegá a la Selección")}
+        {small("mododt", "/modo-dt", "navy", "Dirigí un club con su plantel real")}
+      </div>
       <Efemerides />
-      <div style={{ marginTop: 22 }}><DonateButton variant="card" /></div>
     </>
   );
 }
