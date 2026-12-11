@@ -168,7 +168,7 @@ export function PenalesGame() {
           <div className="pn-row"><b>{name(0)}</b><Dots s={s} seat={0} /><span className="pn-g">{g[0]}</span></div>
           <div className="pn-row"><b>{name(1)}</b><Dots s={s} seat={1} /><span className="pn-g">{g[1]}</span></div>
         </section>
-        <div className="pn-turnslot">
+        <div className={done ? "" : "pn-turnslot"}>
         {s.status === "playing" && !last && (
           <div className={`tt-turn s${actor}`}>
             <span>{me === actor ? (s.cur ? "Te toca patear" : "Te toca atajar: elegí a dónde tirarte") : actor === kicker ? `${name(actor)} va a patear…` : `${name(actor)} está eligiendo cómo atajar…`}</span>
@@ -196,7 +196,7 @@ export function PenalesGame() {
           )}
         </div>
         <Confetti fire={reveal && v?.good ? s.shots.length : 0} colors={KITS[me === null ? (last?.kicker ?? 0) : me]} />
-        <div className="pn-ctl">
+        <div className={done ? "" : "pn-ctl"}>
         {s.status === "playing" && !last && iKeep && (
           <div className="zone-grid three">
             <button className="btn zone-btn" disabled={d.busy} onClick={() => { sound("click"); act(keeperPick(s, "L")); }}>⬅ Izquierda</button>
@@ -239,7 +239,7 @@ export function PenalesGame() {
           <button className="btn btn-primary big-cta" disabled={d.busy || !d.name.trim()} onClick={() => void d.create(fresh([d.name.trim()], "waiting"))}>Desafiar a un amigo</button>
         </>
       ) : <p className="muted small">Para jugar a distancia hacen falta las cuentas del sitio; mientras, podés jugar contra la compu.</p>}
-      <BotPicker level={level} setLevel={setLevel} onStart={() => { sound("whistle"); track("duel_bot", { game: "penales", level }); setLocal(fresh([d.name.trim() || "Vos", "La compu"], "playing", level)); }} />
+      <BotPicker level={level} setLevel={setLevel} onStart={() => { sound("whistle"); track("duel_bot", { game: "penales", level }); setLocal(fresh([d.name.trim() || "Vos", "El rival"], "playing", level)); }} />
       {d.err && <p className="tt-err">{d.err}</p>}
     </section>
   );

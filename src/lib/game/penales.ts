@@ -98,7 +98,7 @@ export function autoPlay(s: PenState, r = Math.random): PenState {
   return kick(s, zones[Math.floor(r() * zones.length)], 0.5 + r() * 0.3);
 }
 
-/** La compu juega su turno. Difícil: se tira donde más pateaste. */
+/** El rival (la compu) juega su turno. Difícil: se tira donde más pateaste. */
 export function botStep(s: PenState, r = Math.random): PenState {
   const lvl = s.bot ?? "normal";
   if (!s.cur) {
