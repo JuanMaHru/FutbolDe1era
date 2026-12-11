@@ -2323,3 +2323,15 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .ga-palabra b { width: 20px; height: 22px; font-size: 13px; }
 .ga-palabra b.n { background: #6b7280; color: #fff; }
 .gc-modeart { background: none; box-shadow: none; border-radius: 0; }
+
+/* Penales 1 vs 1 */
+.pn-score { display: grid; gap: 8px; padding: 12px 14px; }
+.pn-row { display: flex; align-items: center; gap: 10px; }
+.pn-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-g { font: 800 26px var(--display); min-width: 22px; text-align: right; }
+.pn-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.pn-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line); display: block; }
+.pn-dots i.g { background: #22c55e; border-color: #22c55e; } .pn-dots i.x { background: #ef4444; border-color: #ef4444; }
+.pn-scene { position: relative; margin: 10px 0; }
+.pn-flash { position: absolute; inset: 38% 0 auto 0; text-align: center; font: 800 44px var(--display); text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.55); animation: tile .5s cubic-bezier(.2,1.6,.4,1) both; pointer-events: none; }
+.pn-flash.ok { color: #86efac; } .pn-flash.no { color: #fca5a5; }

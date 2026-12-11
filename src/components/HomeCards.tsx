@@ -30,6 +30,7 @@ const MODES: Mode[] = [
   { id: "mododt", href: "/modo-dt", badge: "new", desc: "Dirigí un club con su plantel real: táctica, cambios, títulos y juveniles" },
   { id: "tateti", href: "/tateti", badge: "new", desc: "1 contra 1: desafiá a un amigo por link y ganale con tres en línea" },
   { id: "mejor11", href: "/mejor-11", badge: "new", desc: "Girá la ruleta, te toca un club y elegí tu jugador. ¿Quién arma el mejor 11?" },
+  { id: "penales", href: "/penales", badge: "new", desc: "1 contra 1: elegí a dónde patear o a dónde tirarte" },
   { id: "mentiroso", href: "/mentiroso", badge: "new", desc: "1 contra 1: apostá cuántos jugadores sabés. Si no te creen, demostralo" },
   { id: "jugador", href: "/jugador", badge: "daily", desc: "Club, liga, país, posición, edad y dorsal" },
   { id: "dt", href: "/dt", badge: "daily", desc: "Equipo, liga, país, edad y cómo jugaba" },
@@ -50,11 +51,11 @@ const MODES: Mode[] = [
 ];
 
 function ModeIcon({ id }: { id: string }) {
-  const m: Record<string, string> = { tateti: "#", mejor11: "🎡", mentiroso: "🤥", carrera: "⭐", mododt: "📋" };
+  const m: Record<string, string> = { tateti: "#", penales: "⚽", mejor11: "🎡", mentiroso: "🤥", carrera: "⭐", mododt: "📋" };
   return <span className="gc-emoji">{m[id] ?? "⚽"}</span>;
 }
 
-const DUEL = new Set<ModeId>(["mejor11", "mentiroso", "tateti"]);
+const DUEL = new Set<ModeId>(["mejor11", "mentiroso", "tateti", "penales"]);
 
 type Status = "new" | "playing" | "won" | "lost";
 const statusOf = (d: BaseState): Status =>
@@ -100,6 +101,7 @@ const FIRST = ["jugador", "palabra", "anios", "intruso", "piramide", "masomenos"
 const DUEL_C: Record<string, { c: string; d: string }> = {
   tateti: { c: "sky", d: "Ganale con tres en línea." },
   mejor11: { c: "m", d: "Girá la ruleta y armá tu 11." },
+  penales: { c: "g", d: "Elegí a dónde patear. O a dónde tirarte." },
   mentiroso: { c: "r", d: "Apostá cuántos sabés. Si no te creen, demostralo." },
 };
 const STATUS_TXT = { new: "Sin jugar", playing: "En juego", won: "Completado", lost: "Perdido" } as const;

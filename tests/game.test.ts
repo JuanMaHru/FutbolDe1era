@@ -125,3 +125,29 @@ test("Palabra: colores con letras repetidas", () => {
   assert.deepEqual(scoreWord("AAAAA", "AIMAR"), ["hit", "miss", "miss", "hit", "miss"]);
   for (const w of WORDS) assert.match(w.word, /^[A-Z]{4,8}$/, w.word);
 });
+
+import { decided, resolve, newPen, keeperPick, kick, keeperSeat, actorOf, type Shot, type PenState } from "../src/lib/game/penales.ts";
+const sh = (k: 0 | 1, goal: boolean): Shot => ({ kicker: k, zone: "BL", power: 0.7, dive: "L", goal, why: goal ? "gol" : "atajo" });
+test("penales: tanda definida antes de los 5 tiros", () => {
+  const shots = [sh(0, true), sh(1, false), sh(0, true), sh(1, false), sh(0, true), sh(1, false)];
+  assert.equal(decided(shots), 0);
+  assert.equal(decided([sh(0, true), sh(1, true)]), null);
+});
+test("penales: empate a 5 sigue en muerte súbita", () => {
+  const shots: Shot[] = [];
+  for (let i = 0; i < 5; i++) { shots.push(sh(0, true)); shots.push(sh(1, true)); }
+  assert.equal(decided(shots), null);
+  assert.equal(decided([...shots, sh(0, true), sh(1, false)]), 0);
+});
+test("penales: flujo arquero -> pateador y reglas de resolución", () => {
+  let s: PenState = { ...newPen(["A", "B"], "playing"), turn: 1 };
+  assert.equal(keeperSeat(s), 1);
+  s = keeperPick(s, "L");
+  assert.equal(actorOf(s), 0);
+  s = kick(s, "BR", 0.7, 0.5, 0.5);
+  assert.equal(s.shots[0].goal, true);
+  assert.equal(actorOf(s), 0); // ahora el que pateó ataja
+  assert.equal(resolve("BL", 0.7, "L", 0.5, 0.0).why, "atajo");
+  assert.equal(resolve("TL", 0.95, "C", 0.1, 0.5).why, "afuera");
+  assert.equal(resolve("C", 0.7, "C", 0.5, 0.5).goal, false);
+});

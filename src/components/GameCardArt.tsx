@@ -109,6 +109,17 @@ export function GameCardArt({ id }: { id: string }) {
           <svg viewBox="0 0 100 100" aria-hidden><g>{["#facc15", "#fff", "#22d3ee", "#fb7185", "#a3e635", "#fff", "#fb923c", "#818cf8"].map((c, i) => <path key={i} d={`M50 50 L${50 + 46 * Math.cos((i * Math.PI) / 4)} ${50 + 46 * Math.sin((i * Math.PI) / 4)} A46 46 0 0 1 ${50 + 46 * Math.cos(((i + 1) * Math.PI) / 4)} ${50 + 46 * Math.sin(((i + 1) * Math.PI) / 4)} Z`} fill={c} />)}</g><circle cx="50" cy="50" r="9" fill="#111" /><path d="M50 0v14" stroke="#111" strokeWidth="6" strokeLinecap="round" /></svg>
         </div>
       );
+    case "penales":
+      return (
+        <svg className="ga ga-pen" viewBox="0 0 120 84" aria-hidden>
+          <path d="M8 76V12h104v64" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+          <g stroke="#fff" strokeWidth="1.4" opacity=".5"><path d="M8 28h104M8 44h104M8 60h104M30 12v64M52 12v64M74 12v64M96 12v64" /></g>
+          <g transform="translate(86 46) rotate(60)"><rect x="-6" y="-3" width="34" height="6" rx="3" fill="#fde047" opacity="0" /></g>
+          <circle cx="86" cy="34" r="9" fill="#fff" stroke="#111" strokeWidth="2" /><path d="M86 28l5 3-2 6h-6l-2-6z" fill="#111" />
+          <path d="M30 72c10-26 34-30 50-36" fill="none" stroke="#fff" strokeWidth="2.5" strokeDasharray="4 5" strokeLinecap="round" />
+          <circle cx="32" cy="58" r="6" fill="#facc15" stroke="#fff" strokeWidth="2" />
+        </svg>
+      );
     case "mentiroso":
       return (
         <div className="ga ga-liar">

@@ -52,7 +52,7 @@ function MomentHead({ kind, chips = [] }: { kind: string; chips?: (string | fals
     </div>
   );
 }
-const side2 = (sd: "L" | "R") => (sd === "L" ? "tu derecha" : "tu izquierda");
+const side2 = (sd: "L" | "R") => (sd === "L" ? "tu izquierda" : "tu derecha");
 
 const KIND_LABEL: Record<ShotKind, string> = { penalty: "penales", freekick: "tiros libres", placement: "mano a mano" };
 /** Aviso de que el arquero ya te tiene estudiado. */
@@ -149,7 +149,7 @@ export function PenaltyShoot({ d, bonus, onDone, shots, fame = 50, rival, title 
   const OPTS: [Zone, string][] = [["TL", "↖ Ángulo"], ["CH", "Picar"], ["TR", "Ángulo ↗"], ["BL", "↙ Abajo"], ["C", "● Medio"], ["BR", "Abajo ↘"]];
   return (
     <div className="moment">
-      <MomentHead kind="penalty" chips={[title !== "¡Penal!" && title.replace(/:.*/, ""), showHint && `Se tira a ${side2(tendency)}`]} />
+      <MomentHead kind="penalty" chips={[title !== "¡Penal!" && title.replace(/:.*/, ""), showHint && `Suele tirarse a ${side2(tendency)}`]} />
       <Scouted kind="penalty" shots={shots} />
       <GoalScene crowdKit={kitOf(team, ["#22a95b", "#ffffff"])} keeper={keeper} ball={shot ?? undefined} result={res} keeperColor={keeperKitOf(rival)} aim={aim && !shot ? aim : undefined}
         targets={aim ? undefined : ["TL", "CH", "TR", "BL", "C", "BR"]} onTarget={choose} />
