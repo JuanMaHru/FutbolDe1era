@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useState } from "react";
+import { memo, useEffect, useId, useState } from "react";
 import { clubStyle } from "@/lib/clubs";
 
 /* Escenas ilustradas de los minijuegos: arco con tribuna, arquero, barrera, pelota y cancha vista de arriba. */
@@ -128,10 +128,11 @@ function keeperPlace(side: KeeperSide, high: boolean): KeeperPlace {
 
 /* ---------- Hinchada ---------- */
 const SKIN = ["#e8b88f", "#c98e62", "#8d5a3b", "#f1cfae", "#6b4228"];
+const DEFAULT_KIT: [string, string] = ["#22a95b", "#ffffff"];
 const rnd = (i: number) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
 const ROWS = [{ y: 31, s: 1.15, step: 7.4, off: 0 }, { y: 22.5, s: 1, step: 6.6, off: 3.2 }, { y: 14.5, s: 0.86, step: 5.8, off: 1.4 }, { y: 7.5, s: 0.74, step: 5.2, off: 3.6 }];
 /** Tribuna con hinchas que festejan (saltan, brazos arriba, papelitos) o se lamentan (manos a la cabeza). */
-function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
+const Crowd = memo(function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
   // Desenfocada y un poco más oscura, como si la cámara enfocara la jugada: se ve el festejo sin distraer.
   const fid = useId().replace(/:/g, "");
   const cls = mood === true ? "cheer" : mood === false ? "sad" : "";
@@ -179,7 +180,7 @@ function Crowd({ kit, mood }: { kit: [string, string]; mood: boolean | null }) {
       <rect width="200" height="37" fill="#0b1020" opacity="0.28" />
     </g>
   );
-}
+});
 
 export function GoalScene({
   keeper = "idle", place, ball, ballFrom = [100, 122], result, wall, wallJump, keeperColor = "#c8f03c", wallKit, targets, onTarget, small, aim, run, crowdKit, cheer,
@@ -243,7 +244,7 @@ export function GoalScene({
       </defs>
       {/* Tribuna */}
       <rect width="200" height="46" fill={`url(#st${id})`} />
-      <Crowd kit={crowdKit ?? ["#22a95b", "#ffffff"]} mood={mood ?? null} />
+      <Crowd kit={crowdKit ?? DEFAULT_KIT} mood={mood ?? null} />
       <ellipse cx="18" cy="0" rx="55" ry="34" fill={`url(#fl${id})`} />
       <ellipse cx="182" cy="0" rx="55" ry="34" fill={`url(#fl${id})`} />
       {/* Cartel LED */}
