@@ -517,11 +517,16 @@ function ttrayScript(seed: number, id: string | null): Script {
   const who = pool.find((c) => c.id === id) ?? pool[seed % pool.length];
   const seen = new Set<string>();
   const steps = sortedCareer(who).filter((s) => !s.loan && !seen.has(s.club) && seen.add(s.club)).slice(0, 5);
-  const per = 0.85;
+  const per = 0.9;
   const ph = photoOf(who.id);
+  const h0 = "¿Quién es este crack?", t0 = `Arrancó en ${clubName(steps[0].club)}…`, q0 = "¿Quién es?", r0 = `¡Es ${who.name}!`, c0 = "¿Lo sacaste? Contalo en los comentarios.";
+  const HD = Math.max(1.4, speak(h0) + 0.25), CD = Math.max(steps.length * per, speak(t0) + 0.4), TD = 3, RD = Math.max(2.2, speak(r0) + 0.5);
+  const tC = HD, tT = tC + CD, tR = tT + TD, tE = tR + RD;
   return {
-    name: who.name, hook: ["¿Quién es", "este crack?"], noSub: () => true, lines: [], cues: [],
-    scenes: [{ id: "hook", dur: 1.3 }, { id: "clubs", dur: steps.length * per }, { id: "think", dur: 3 }, { id: "reveal", dur: 2.2 }, { id: "cta", dur: 1.6 }],
+    name: who.name, hook: ["¿Quién es", "este crack?"], noSub: () => true,
+    lines: [[0.1, h0], [tC + 0.1, t0], [tT + 0.05, q0], [tR + 0.1, r0], [tE + 0.1, c0]],
+    cues: [...steps.map((_, i) => [tC + i * per, "whoosh"] as [number, Cue]), [tT, "tick"], [tT + 1, "tick"], [tT + 2, "tick"], [tR, "ding"], [tR + 0.05, "crowd"]],
+    scenes: [{ id: "hook", dur: HD }, { id: "clubs", dur: CD }, { id: "think", dur: TD }, { id: "reveal", dur: RD }, { id: "cta", dur: Math.max(2, speak(c0) + 0.4) }],
     render: (sc, local) => {
       if (sc === "clubs" || sc === "think") {
         const shown = sc === "think" ? steps.length : Math.floor(local / per) + 1;
@@ -591,7 +596,7 @@ function tfotoScript(seed: number, id: string | null): Script {
 }
 
 /* ---------- TikTok: "¿Cuánto sabés?" · 5 preguntas abiertas (sin opciones), contador y respuesta ---------- */
-type OQ = { n: string; ask: string; sub?: string; icon?: string; club?: string; photo?: string; ans: string; ansSub?: string; ansClub?: string };
+type OQ = { v?: string; tell?: string; n: string; ask: string; sub?: string; icon?: string; club?: string; photo?: string; ans: string; ansSub?: string; ansClub?: string };
 function tsabesScript(seed: number): Script {
   const r = rng(seed * 17 + 3);
   const fam = famous();
@@ -599,35 +604,53 @@ function tsabesScript(seed: number): Script {
   const usedC = new Set<string>();
   const pickClub = () => { for (let k = 0; k < 50; k++) { const c = famClubs[Math.floor(r() * famClubs.length)]; if (!usedC.has(c)) { usedC.add(c); return c; } } return famClubs[0]; };
   const make: Record<string, () => OQ | null> = {
-    anio: () => { const m = MOMENTS[Math.floor(r() * MOMENTS.length)]; return { n: "anio", ask: "¿En qué año fue?", sub: m.text, icon: m.icon, ans: String(m.year) }; },
-    escudo: () => { const c = pickClub(); return c ? { n: "escudo", ask: "¿De qué club es este escudo?", club: c, ans: clubName(c) } : null; },
-    estadio: () => { const c = pickClub(); const e = HOL_CLUBS[c]?.estadio; return c && e ? { n: "estadio", ask: "¿De qué club es este estadio?", sub: e, icon: "🏟️", ans: clubName(c), ansClub: c } : null; },
-    fundacion: () => { const c = pickClub(); const f = HOL_CLUBS[c]?.fundacion; return c && f ? { n: "fundacion", ask: "¿En qué año se fundó?", club: c, sub: clubName(c), ans: String(f) } : null; },
-    nacio: () => { const p = fam.slice(0, 80)[Math.floor(r() * 80)]; const y = yearOf(p?.birthDate); return p && y ? { n: "nacio", ask: "¿En qué año nació?", photo: p.id, sub: p.name, ans: String(y) } : null; },
+    anio: () => { const m = MOMENTS[Math.floor(r() * MOMENTS.length)]; return { n: "anio", ask: "¿En qué año fue?", sub: m.text, icon: m.icon, ans: String(m.year), v: `${noEmoji(m.text)}. ¿En qué año fue?`, tell: `Fue en ${m.year}.` }; },
+    escudo: () => { const c = pickClub(); return c ? { n: "escudo", ask: "¿De qué club es este escudo?", club: c, ans: clubName(c), v: "¿De qué club es este escudo?", tell: `Es ${clubName(c)}.` } : null; },
+    estadio: () => { const c = pickClub(); const e = HOL_CLUBS[c]?.estadio; return c && e ? { n: "estadio", ask: "¿De qué club es este estadio?", sub: e, icon: "🏟️", ans: clubName(c), ansClub: c, v: `¿De qué club es el estadio ${e}?`, tell: `Es el estadio de ${clubName(c)}.` } : null; },
+    fundacion: () => { const c = pickClub(); const f = HOL_CLUBS[c]?.fundacion; return c && f ? { n: "fundacion", ask: "¿En qué año se fundó?", club: c, sub: clubName(c), ans: String(f), v: `¿En qué año se fundó ${clubName(c)}?`, tell: `Se fundó en ${f}.` } : null; },
+    nacio: () => { const p = fam.slice(0, 80)[Math.floor(r() * 80)]; const y = yearOf(p?.birthDate); return p && y ? { n: "nacio", ask: "¿En qué año nació?", photo: p.id, sub: p.name, ans: String(y), v: `¿En qué año nació ${p.name}?`, tell: `Nació en ${y}.` } : null; },
     juntos: () => {
       const top = new Set(fam.map((p) => p.id)), people = PEOPLE.filter((p) => top.has(p.id));
       for (let k = 0; k < 400 && people.length > 2; k++) {
         const a = people[Math.floor(r() * people.length)], b = people[Math.floor(r() * people.length)];
         const sp = a.id !== b.id ? sharedSpell(a, b) : null;
         if (!sp || (sp.to >= 2026 && k < 300)) continue;
-        return { n: "juntos", ask: "¿En qué club jugaron juntos?", sub: `${a.name} y ${b.name}`, icon: "🤝", ans: clubName(sp.club), ansClub: sp.club };
+        return { n: "juntos", ask: "¿En qué club jugaron juntos?", sub: `${a.name} y ${b.name}`, icon: "🤝", ans: clubName(sp.club), ansClub: sp.club, v: `¿En qué club jugaron juntos ${a.name} y ${b.name}?`, tell: `Jugaron juntos en ${clubName(sp.club)}.` };
       }
       return null;
     },
   };
   const qs: OQ[] = [];
   for (const k of shuffled(Object.keys(make), Math.floor(r() * 1e9))) { const q = make[k](); if (q) qs.push(q); if (qs.length === 5) break; }
-  const QD = 4, AD = 1.9, HD = 1.3;
+  // Cada pregunta: se lee en voz alta, después corre el contador (3 s) y por último se dice la respuesta.
+  const THINK = 3.2;
+  const h0 = "¿Cuánto sabés de fútbol? Cinco preguntas.", HD = Math.max(1.6, speak(h0) + 0.25);
+  const lines: [number, string][] = [[0.1, h0]];
+  const cues: [number, Cue][] = [];
   const scenes: Scene[] = [{ id: "hook", dur: HD }];
-  qs.forEach((_, i) => scenes.push({ id: `q${i}`, dur: QD }, { id: `a${i}`, dur: AD }));
-  scenes.push({ id: "cta", dur: 1.8 });
+  const vq: number[] = [], qdur: number[] = [];
+  let t = HD, cover = 0;
+  qs.forEach((q, i) => {
+    const say = noEmoji(q.v ?? q.ask), tell = noEmoji(q.tell ?? q.ans);
+    const v = speak(say) + 0.15, dq = v + THINK, da = Math.max(2, speak(tell) + 0.45);
+    vq.push(v); qdur.push(dq);
+    scenes.push({ id: `q${i}`, dur: dq }, { id: `a${i}`, dur: da });
+    lines.push([t + 0.1, say], [t + dq + 0.1, tell]);
+    cues.push([t, "whoosh"], [t + v + 0.25, "tick"], [t + v + 1.25, "tick"], [t + v + 2.25, "tick"], [t + dq, "ding"]);
+    if (!i) cover = t + dq + 0.5;
+    t += dq + da;
+  });
+  cues.push([t - 0.6, "crowd"]);
+  const c0 = "¿Cuántas sacaste? Contalo en los comentarios.";
+  scenes.push({ id: "cta", dur: Math.max(2.2, speak(c0) + 0.4) });
+  lines.push([t + 0.1, c0]);
   return {
-    name: `cuanto-sabes-${seed}`, hook: ["¿Cuánto sabés", "de fútbol?"], noSub: () => true, lines: [], cues: [], scenes, cover: HD + QD + 0.4,
+    name: `cuanto-sabes-${seed}`, hook: ["¿Cuánto sabés", "de fútbol?"], noSub: () => true, lines, cues, scenes, cover,
     render: (sc, local) => {
       const m = sc.match(/^([qa])(\d)$/);
       if (!m) return <TTCta ask="¿Cuántas sacaste?" sub="Contalo en los comentarios 👇" />;
       const i = Number(m[2]), q = qs[i], ans = m[1] === "a";
-      const left = Math.max(1, Math.ceil(QD - local));
+      const QD = qdur[i], left = Math.max(1, Math.ceil(THINK - 0.2 - Math.max(0, local - vq[i]))), thinking = local >= vq[i], tl = Math.max(0, local - vq[i]);
       return (
         <div className="tt-qa" key={i}>
           <div className="tt-qn">{qs.map((_, k) => <i key={k} className={k < i ? "done" : k === i ? "cur" : ""} />)}</div>
@@ -638,7 +661,7 @@ function tsabesScript(seed: number): Script {
             {q.club && q.sub?.includes(clubName(q.club)) && <><Crest club={q.club} size={260} /><b className="tt-qsub">{q.sub}</b></>}
             {!q.club && q.sub && <b className="tt-qsub">{q.icon ? `${q.icon} ` : ""}{q.sub}</b>}
           </div>
-          {!ans ? <div className="tt-qtime"><span className="tt-qbar"><i style={{ width: `${Math.max(0, (1 - local / QD) * 100)}%` }} /></span><b key={left}>{left}</b></div>
+          {!ans ? <div className="tt-qtime"><span className="tt-qbar"><i style={{ width: `${thinking ? Math.max(0, (1 - tl / THINK) * 100) : 100}%` }} /></span>{thinking ? <b key={left}>{left}</b> : <b className="tt-wait">…</b>}</div>
             : <div className="tt-qans"><span className="clip-flash" aria-hidden />{q.ansClub && <Crest club={q.ansClub} size={150} />}<b>{q.ans}</b></div>}
         </div>
       );

@@ -18,6 +18,9 @@ on:
       fecha:
         description: "Para 'hoy': día y mes (MM-DD). Vacío = hoy"
         required: false
+      semilla:
+        description: "Número para repetir el mismo clip con otra voz (vacío = al azar)"
+        required: false
       voz:
         description: "Voz"
         type: choice
@@ -51,9 +54,10 @@ jobs:
       - name: Generar
         env:
           FECHA: ${{ inputs.fecha }}
+          SEMILLA: ${{ inputs.semilla }}
         run: |
           (npx next start -p 3000 &) && npx wait-on -t 60000 http://localhost:3000/clip
-          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --velocidad "${{ inputs.velocidad }}" --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} ${FECHA:+--fecha "$FECHA"} --out clips
+          node tools/make_clip.mjs --base http://localhost:3000 --n ${{ inputs.cantidad }} --voice ${{ inputs.voz }} --velocidad "${{ inputs.velocidad }}" --efectos ${{ inputs.efectos }} --formato ${{ inputs.formato }} ${FECHA:+--fecha "$FECHA"} ${SEMILLA:+--seed "$SEMILLA"} --out clips
       - uses: actions/upload-artifact@v4
         with:
           name: clips
