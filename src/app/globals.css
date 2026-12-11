@@ -2353,3 +2353,8 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 
 .pn-flash { pointer-events: auto; cursor: pointer; }
 .pn-flash i { font-style: normal; font-size: 11px; opacity: .7; margin-top: 4px; }
+
+/* Penales: alturas fijas para que el pie de página no suba y baje */
+.pn-turnslot { min-height: 62px; }
+.pn-turnslot .tt-turn { margin: 0; }
+.pn-ctl { min-height: 150px; }

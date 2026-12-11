@@ -12,7 +12,7 @@ export function Confetti({ fire, colors: custom }: { fire: number; colors?: stri
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-calm")) return;
     const cv = ref.current;
     if (!cv) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     cv.width = window.innerWidth * dpr;
     cv.height = window.innerHeight * dpr;
     const g = cv.getContext("2d");
@@ -23,7 +23,7 @@ export function Confetti({ fire, colors: custom }: { fire: number; colors?: stri
     const colors = (custom?.length ? custom : [css.getPropertyValue("--club-1"), css.getPropertyValue("--club-2"), css.getPropertyValue("--accent")])
       .map((c) => c.trim()).filter(Boolean).concat(["#ffffff"]);
     const W = window.innerWidth;
-    const parts = Array.from({ length: 140 }, () => ({
+    const parts = Array.from({ length: 80 }, () => ({
       x: W / 2 + (Math.random() - 0.5) * 80,
       y: window.innerHeight * 0.35,
       vx: (Math.random() - 0.5) * 14,
@@ -51,11 +51,11 @@ export function Confetti({ fire, colors: custom }: { fire: number; colors?: stri
         g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         g.restore();
       }
-      if (now - start < 2600) raf = requestAnimationFrame(step);
+      if (now - start < 1900) raf = requestAnimationFrame(step);
       else g.clearRect(0, 0, W, window.innerHeight);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); };
   }, [fire, mounted]);
   // Portal al body: un ancestro animado (transform) haría que position:fixed se ensanche la página.
   return mounted ? createPortal(<canvas ref={ref} className="confetti" aria-hidden />, document.body) : null;

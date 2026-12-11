@@ -168,12 +168,14 @@ export function PenalesGame() {
           <div className="pn-row"><b>{name(0)}</b><Dots s={s} seat={0} /><span className="pn-g">{g[0]}</span></div>
           <div className="pn-row"><b>{name(1)}</b><Dots s={s} seat={1} /><span className="pn-g">{g[1]}</span></div>
         </section>
+        <div className="pn-turnslot">
         {s.status === "playing" && !last && (
           <div className={`tt-turn s${actor}`}>
             <span>{me === actor ? (s.cur ? "Te toca patear" : "Te toca atajar: elegí a dónde tirarte") : actor === kicker ? `${name(actor)} va a patear…` : `${name(actor)} está eligiendo cómo atajar…`}</span>
             <b className={clock.left <= 8 ? "low" : ""}><Ico id="reloj" size={16} /> {clock.left}s</b>
           </div>
         )}
+        </div>
         <div className={`pn-scene ${reveal && last ? (v?.good ? "is-goal" : "is-miss") : ""}`}>
           <Scene
             crowdKit={KITS[kicker]}
@@ -194,6 +196,7 @@ export function PenalesGame() {
           )}
         </div>
         <Confetti fire={reveal && v?.good ? s.shots.length : 0} colors={KITS[me === null ? (last?.kicker ?? 0) : me]} />
+        <div className="pn-ctl">
         {s.status === "playing" && !last && iKeep && (
           <div className="zone-grid three">
             <button className="btn zone-btn" disabled={d.busy} onClick={() => { sound("click"); act(keeperPick(s, "L")); }}>⬅ Izquierda</button>
@@ -204,6 +207,7 @@ export function PenalesGame() {
         {s.status === "playing" && !last && iKick && !zone && <p className="muted small scene-hint">Tocá el arco para elegir a dónde patear.</p>}
         {s.status === "playing" && !last && iKick && zone && <PowerBar key={`${s.shots.length}-${zone}`} disabled={d.busy} onKick={(p) => act(kick(s, zone, p))} />}
         {s.status === "playing" && !last && me !== null && actor !== me && <p className="muted small scene-hint">{s.cur ? "Tu rival está por patear. ¡Ya elegiste!" : "Esperando al arquero…"}</p>}
+        </div>
 
         {done && (
           <section className="card tt-result">
