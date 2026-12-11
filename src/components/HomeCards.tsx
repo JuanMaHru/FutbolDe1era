@@ -1,5 +1,6 @@
 "use client";
 import { GameIcon } from "./GameIcon";
+import { GameCardArt } from "./GameCardArt";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DAILY } from "@/lib/game/daily-games";
@@ -128,7 +129,7 @@ export function HomeCards({ top, after }: { top?: React.ReactNode; after?: React
       <Link key={g.id} href={g.path} className={`gc gc-${x.c} ${st === "won" || st === "lost" ? "gc-done" : ""}`} onClick={() => play("click")}>
         <span className="gc-tag">{st === "won" ? "✓ " : ""}{tag}{s && s.streak > 1 ? ` · 🔥${s.streak}` : ""}</span>
         <span className="gc-txt"><b>{g.title}</b><small>{x.d}</small></span>
-        <span className="gc-art" aria-hidden><GameIcon id={g.id} /></span>
+        <span className="gc-art gc-art-x" aria-hidden><GameCardArt id={g.id} /></span>
       </Link>
     );
   };
@@ -164,7 +165,7 @@ export function HomeCards({ top, after }: { top?: React.ReactNode; after?: React
       <div className="gc-duel">
         {MODES.filter((m) => DUEL.has(m.id)).map((m) => (
           <Link key={m.id} href={m.href!} className={`gc gc-v gc-${DUEL_C[m.id].c}`} onClick={() => play("click")}>
-            <span className="gc-art" aria-hidden><ModeIcon id={m.id} /></span>
+            <span className="gc-art gc-art-x" aria-hidden><GameCardArt id={m.id} /></span>
             <span className="gc-txt"><b>{t(`mode.${m.id}` as TKey)}</b><small>{DUEL_C[m.id].d}</small></span>
           </Link>
         ))}
