@@ -156,9 +156,9 @@ export function MasOMenosGame({ day }: { day?: number }) {
         </>
       )}
 
-      <section className="card mm-free">
-        <h2 style={{ margin: "0 0 6px" }}>Modo libre</h2>
-        <p className="muted small" style={{ marginTop: 0 }}>Elegí una temática y jugá sin límite. No suma a la liga.</p>
+      <details className="card mm-free" open={free ? true : undefined}>
+        <summary style={{ cursor: "pointer", fontWeight: 800 }}>Modo libre <span className="muted small">· sin límite, no suma a la liga</span></summary>
+        <div style={{ marginTop: 10 }} />
         {free ? (
           <>
             <p className="small">Temática: <b>{themeOf(free.theme).label}</b> · Racha: <b>{freeStreak}</b> · Récord: <b>{best[free.theme] ?? 0}</b></p>
@@ -177,7 +177,7 @@ export function MasOMenosGame({ day }: { day?: number }) {
             ))}
           </div>
         )}
-      </section>
+      </details>
 
       <HelpDialog
         open={g.showHelp}

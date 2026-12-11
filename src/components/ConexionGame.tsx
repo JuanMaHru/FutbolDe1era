@@ -86,7 +86,7 @@ export function ConexionGame({ day }: { day?: number }) {
     <>
       <Confetti fire={confetti} />
       <GameTop title="¿Quién jugó con quién?" mode={g.mode} day={g.day} dateLabel={fmtKey(g.key)} onHelp={() => g.setShowHelp(true)} extra={<><span className="tag">{LIVES - s.errors} ❤️</span>{lv.badge}</>} />
-      <p className="cx-goal">Uní a <b>{A.name}</b> con <b>{B.name}</b> usando compañeros de equipo. Se puede en <b>{optimal}</b> {optimal === 1 ? "paso" : "pasos"}.</p>
+      <p className="cx-goal">Uní a <b>{A.name}</b> con <b>{B.name}</b> · mínimo <b>{optimal}</b> {optimal === 1 ? "paso" : "pasos"}</p>
 
       <div className="cx-chain">
         {finalChain.map((p, i) => (

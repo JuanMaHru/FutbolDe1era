@@ -30,13 +30,13 @@ export function DifficultyPicker({ game, onChoose }: { game: GameId; onChoose: (
   return (
     <section className="card diff-pick">
       <h2 style={{ margin: 0 }}>Elegí el nivel</h2>
-      <p className="muted small" style={{ margin: "2px 0 10px" }}>Los dos niveles tienen el mismo reto del día: en Crack hay menos intentos y reloj, y suma más puntos para la liga.</p>
+      <p className="muted small" style={{ margin: "2px 0 10px" }}>Mismo reto para los dos. Crack suma más puntos.</p>
       <div className="diff-options">
         {LEVELS.map((l) => (
           <button key={l} className={`diff-opt diff-${l} ${pref === l ? "pref" : ""}`} onClick={() => { play("click"); onChoose(l); }}>
             <span className="diff-name"><GameIcon id={l} size={20} /> {LEVEL_LABEL[l]}</span>
             <span className="diff-desc">{describe(game, l)}</span>
-            <span className="diff-mult">×{MULT[l]} puntos</span>
+            {l === "medio" && <span className="diff-mult">+ puntos</span>}
           </button>
         ))}
       </div>
