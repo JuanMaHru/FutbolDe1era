@@ -2313,3 +2313,6 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .ga-bub { display: grid; gap: 6px; }
 .ga-liar span { position: static; }
 .ga-liar .b2 { align-self: end; }
+.gc-more-modes { grid-template-columns: 1fr; }
+.gc-more-modes .mode-featured { grid-column: auto; }
+.gc-more-modes .mode-art { aspect-ratio: 16 / 8; }

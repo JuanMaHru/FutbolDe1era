@@ -9,7 +9,7 @@ import { loadState, loadStats, type BaseState } from "@/lib/progress";
 import { t, type TKey } from "@/lib/i18n";
 import { play } from "@/lib/sound";
 import { Countdown } from "./Countdown";
-import { type ModeId } from "./art/ModeArt";
+import { ModeArt, type ModeId } from "./art/ModeArt";
 import { useProfile } from "./useProfile";
 import { Efemerides } from "./Efemerides";
 import { shareResult, useToast } from "./GameParts";
@@ -172,9 +172,17 @@ export function HomeCards({ top, after }: { top?: React.ReactNode; after?: React
       </div>
 
       <div className="gc-head"><h2>Más para jugar</h2></div>
-      <div className="gc-duel gc-duel2">
-        {small("carrera", "/carrera", "navy", profile ? `Ya tenés ⭐ ${profile.reputation}` : "Creá tu jugador y llegá a la Selección")}
-        {small("mododt", "/modo-dt", "navy", "Dirigí un club con su plantel real")}
+      <div className="modes gc-more-modes">
+        {MODES.filter((m) => m.id === "carrera" || m.id === "mododt").map((m) => (
+          <Link key={m.id} href={m.href!} className="mode mode-featured" onClick={() => play("click")}>
+            <div className="mode-art"><ModeArt mode={m.id} /></div>
+            <div className="mode-foot">
+              <span className="mode-cta">Jugar</span>
+              <span className="mode-name">{t(`mode.${m.id}` as TKey)}</span>
+              <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
+            </div>
+          </Link>
+        ))}
       </div>
       <Efemerides />
     </>
