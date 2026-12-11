@@ -172,15 +172,11 @@ export function HomeCards({ top, after }: { top?: React.ReactNode; after?: React
       </div>
 
       <div className="gc-head"><h2>Más para jugar</h2></div>
-      <div className="modes gc-more-modes">
+      <div className="gc-list">
         {MODES.filter((m) => m.id === "carrera" || m.id === "mododt").map((m) => (
-          <Link key={m.id} href={m.href!} className="mode mode-featured" onClick={() => play("click")}>
-            <div className="mode-art"><ModeArt mode={m.id} /></div>
-            <div className="mode-foot">
-              <span className="mode-cta">Jugar</span>
-              <span className="mode-name">{t(`mode.${m.id}` as TKey)}</span>
-              <span className="mode-desc">{m.id === "carrera" && profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : m.desc}</span>
-            </div>
+          <Link key={m.id} href={m.href!} className={`gc ${m.id === "carrera" ? "gc-t" : "gc-b"}`} onClick={() => play("click")}>
+            <span className="gc-txt"><b>{t(`mode.${m.id}` as TKey)}</b><small>{m.id === "carrera" ? (profile ? `Ya tenés ⭐ ${profile.reputation} de reputación` : "Creá tu jugador y llegá a la Selección") : "Dirigí un club con su plantel real"}</small></span>
+            <span className="gc-art gc-modeart" aria-hidden><ModeArt mode={m.id} /></span>
           </Link>
         ))}
       </div>

@@ -2316,3 +2316,6 @@ html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-
 .gc-more-modes { grid-template-columns: 1fr; }
 .gc-more-modes .mode-featured { grid-column: auto; }
 .gc-more-modes .mode-art { aspect-ratio: 16 / 8; }
+.gc-modeart { width: 150px; height: 104px; border-radius: 18px; margin-top: 14px; overflow: hidden; background: radial-gradient(circle at 50% 40%, var(--glow), var(--bg-2) 80%); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.gc-modeart .art, .gc-modeart svg { width: 100%; height: 100%; }
+@media (max-width: 420px) { .gc-modeart { width: 124px; height: 90px; } }
