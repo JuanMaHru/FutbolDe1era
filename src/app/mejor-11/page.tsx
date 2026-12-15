@@ -1,3 +1,4 @@
+import { GameGuide } from "@/components/GameGuide";
 import { Mejor11Game } from "@/components/Mejor11Game";
 import { BackLink } from "@/components/GameParts";
 
@@ -13,6 +14,7 @@ export default function Page() {
       <BackLink />
       <h1 className="hero-title tt-title">El mejor <span className="hl">11</span></h1>
       <Mejor11Game />
+      <GameGuide id="mejor-11" />
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function Home() {
         <p>
           Adiviná el jugador misterioso y el DT del día, descubrí de quién es la trayectoria, completá el bingo futbolero y armá tu once.
           Desafiá a tus amigos al <Link href="/tateti">tateti futbolero</Link> o al <Link href="/mentiroso">Mentiroso</Link>, jugá tu propia carrera
-          y llená el álbum de figuritas. Gratis, sin apuestas y sin instalar nada. Mirá también las <Link href="/jugadores">trayectorias de jugadores y clubes</Link>.
+          y llená el álbum de figuritas. Gratis, sin apuestas y sin instalar nada. Mirá también las <Link href="/jugadores">trayectorias de jugadores y clubes</Link> y nuestras <Link href="/guias">guías y trucos</Link> para jugar mejor.
         </p>
       </section>
     </>

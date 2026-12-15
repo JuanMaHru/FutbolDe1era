@@ -1,3 +1,4 @@
+import { GameGuide } from "@/components/GameGuide";
 import { MentirosoGame } from "@/components/MentirosoGame";
 import { BackLink } from "@/components/GameParts";
 
@@ -13,6 +14,7 @@ export default function Page() {
       <BackLink />
       <h1 className="hero-title tt-title">Mentiroso <span className="hl">1 vs 1</span></h1>
       <MentirosoGame />
+      <GameGuide id="mentiroso" />
     </div>
   );
 }
