@@ -294,6 +294,14 @@ export function GuessGame({ gameId, day }: { gameId: GuessGameId; day?: number }
 
       {!done && <GuessInput items={items} used={used} placeholder={`${t("game.placeholder")} ${game.noun}…`} onPick={onPick} />}
 
+      {rows.length > 0 && rows.length <= 3 && !done && (
+        <p className="mini-legend" aria-label="Cómo leer los colores y las flechas">
+          <span><i className="sw hit" /><span><span className="cb-off">Verde</span><span className="cb-on">Naranja</span>: igual</span></span>
+          <span><i className="sw near" /><span><span className="cb-off">Amarillo</span><span className="cb-on">Azul</span>: cerca</span></span>
+          <span><i className="sw arrow">▲▼</i><span>el misterioso tiene un número <b>mayor / menor</b> que el tuyo</span></span>
+        </p>
+      )}
+
       <div className={`grid-wrap ${shake ? "shake" : ""}`}>
         {rows.length > 0 && (
           <div className="grid-labels" aria-hidden>
